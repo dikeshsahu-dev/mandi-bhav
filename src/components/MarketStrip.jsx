@@ -35,7 +35,7 @@ export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
   const isUp = index.changePct >= 0
 
   useEffect(() => {
-    const timer = window.setInterval(() => setStatus(getIstMarketStatus()), 30000)
+    const timer = window.setInterval(() => setStatus(getIstMarketStatus()), 1000)
     return () => window.clearInterval(timer)
   }, [])
 
@@ -95,8 +95,13 @@ export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
             />
             {t(status.isOpen ? 'market.open' : 'market.closed')}
           </span>
-          <p className="font-mono text-xs tabular-nums text-[#1A1A1A] mt-1.5">
-            <Ltr>{t('market.istTime', { time: status.timeLabel })}</Ltr>
+          <p className="font-mono text-xs tabular-nums text-[#1A1A1A] mt-1.5 whitespace-nowrap">
+            <span aria-hidden="true">
+              <Ltr>{t('market.istTime', { time: status.timeLabelWithSeconds })}</Ltr>
+            </span>
+            <span className="sr-only">
+              {t('market.istTime', { time: status.timeLabel })}
+            </span>
           </p>
         </div>
       </div>

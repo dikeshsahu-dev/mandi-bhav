@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatChangePct, formatDateDMY } from '../utils/format'
+import { formatChangePct, formatIstDateDMY } from '../utils/format'
 import Ltr from './Ltr'
 import BrandLockup from './BrandLockup'
+import LiveClock from './LiveClock'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
   BarChartIcon,
@@ -68,16 +69,18 @@ export default function Header({
   const isUp = marketAvgChange >= 0
   const tabs =
     role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
-  const todayLabel = formatDateDMY()
+  const todayLabel = formatIstDateDMY()
 
   return (
     <header className="bg-[#FFFFFF] text-[#1A1A1A]">
       {/* iGOD top line: date, edition, role/source */}
       <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
-          <span className="font-mono tabular-nums">
-            <Ltr>{todayLabel}</Ltr>
-            <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
+          <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+            <span className="font-mono tabular-nums whitespace-nowrap">
+              <Ltr>{todayLabel}</Ltr>
+            </span>
+            <LiveClock className="text-[#0B5F94]" />
           </span>
           <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
           <span className="inline-flex items-center gap-2">

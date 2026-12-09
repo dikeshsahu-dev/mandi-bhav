@@ -80,12 +80,16 @@ export function getIstMarketStatus(now = new Date()) {
     timeZone: 'Asia/Kolkata',
     hour: '2-digit',
     minute: '2-digit',
+    second: '2-digit',
     hourCycle: 'h23',
   }).formatToParts(now)
   const hour = Number(parts.find((part) => part.type === 'hour')?.value || 0)
   const minute = Number(parts.find((part) => part.type === 'minute')?.value || 0)
+  const second = Number(parts.find((part) => part.type === 'second')?.value || 0)
+  const timeLabel = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
   return {
     isOpen: hour >= 6 && hour < 14,
-    timeLabel: `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`,
+    timeLabel,
+    timeLabelWithSeconds: `${timeLabel}:${String(second).padStart(2, '0')}`,
   }
 }

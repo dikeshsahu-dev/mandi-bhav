@@ -7,6 +7,8 @@ import {
   formatChangePct,
   formatDisplayDate,
   formatINR,
+  formatIstDateDMY,
+  formatIstTime,
   formatSignedINR,
   getChangePercent,
 } from '../utils/format'
@@ -287,6 +289,14 @@ describe('sabji index and market status', () => {
     expect(getIstMarketStatus(morningIst).isOpen).toBe(true)
     expect(getIstMarketStatus(morningIst).timeLabel).toBe('08:00')
     expect(getIstMarketStatus(eveningIst).isOpen).toBe(false)
+    expect(getIstMarketStatus(morningIst).timeLabelWithSeconds).toBe('08:00:00')
+  })
+
+  it('formats live IST clock and date regardless of device timezone', () => {
+    const instant = new Date('2026-12-09T15:31:05+05:30')
+    expect(formatIstTime(instant)).toBe('15:31:05')
+    expect(formatIstTime(instant, { seconds: false })).toBe('15:31')
+    expect(formatIstDateDMY(instant)).toBe('09/12/2026')
   })
 })
 

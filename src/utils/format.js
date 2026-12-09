@@ -55,6 +55,34 @@ export function formatDateDMY(date = new Date()) {
   return `${day}/${month}/${date.getFullYear()}`
 }
 
+const istPartsFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kolkata',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hourCycle: 'h23',
+})
+
+function istParts(date = new Date()) {
+  return Object.fromEntries(
+    istPartsFormatter.formatToParts(date).map((part) => [part.type, part.value]),
+  )
+}
+
+export function formatIstDateDMY(date = new Date()) {
+  const parts = istParts(date)
+  return `${parts.day}/${parts.month}/${parts.year}`
+}
+
+export function formatIstTime(date = new Date(), { seconds = true } = {}) {
+  const parts = istParts(date)
+  const base = `${parts.hour}:${parts.minute}`
+  return seconds ? `${base}:${parts.second}` : base
+}
+
 export function maskGovId(idType, rawValue) {
   const cleaned = String(rawValue || '').trim()
   if (idType === 'aadhaar') {

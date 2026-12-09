@@ -531,3 +531,23 @@ input[type='range']::-moz-range-thumb {
   /* Long unbroken strings (keys, URLs) wrap instead of overflowing */
   main a, main p, main li, main dd { overflow-wrap: anywhere; }
 }
+
+/* Footer must never force horizontal scroll on narrow phones (320-430px):
+   columns, long links, email and the embedded request form all shrink/wrap. */
+.site-footer { max-width: 100%; overflow-x: clip; }
+.site-footer :where(div, nav, section, ul, li, p, h3, h4, span, form, label) {
+  min-width: 0;
+  max-width: 100%;
+}
+.site-footer :where(p, li, h3, h4, span, a, button, label) {
+  overflow-wrap: anywhere;
+}
+.site-footer :where(a, button) {
+  max-width: 100%;
+  white-space: normal;
+}
+.site-footer :where(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+.site-footer :where(img, svg) { max-width: 100%; }

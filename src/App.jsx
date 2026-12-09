@@ -20,7 +20,7 @@ import {
 import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
 import { canonicalVegetableKey } from './utils/localizedNames'
-import { formatDateDMY, getChangePercent } from './utils/format'
+import { formatIstDateDMY, getChangePercent } from './utils/format'
 import {
   addAgentSubmission,
   loadAgentSubmissions,
@@ -576,10 +576,10 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="bg-[#263645] text-white print:hidden">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 text-sm">
+      <footer className="site-footer w-full max-w-full overflow-x-clip bg-[#263645] text-white print:hidden">
+        <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 py-7 sm:py-8 grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 text-[13px] sm:text-sm leading-relaxed [&>*]:min-w-0 [&>*]:max-w-full">
           <div>
-            <div className="bg-white rounded-lg px-3 py-2 inline-block">
+            <div className="bg-white rounded-lg px-3 py-2 inline-block max-w-full">
               <BrandLockup variant="horizontal" size="sm" />
             </div>
             <p className="mt-3 leading-relaxed text-[#D6EEFA]">{t('footer.purpose')}</p>
@@ -613,7 +613,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateTab(tabId)}
-                    className="inline-flex items-center min-h-[48px] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                    className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                   >
                     {t(labelKey)}
                   </button>
@@ -623,7 +623,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}
-                  className="inline-flex items-center min-h-[48px] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                  className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                 >
                   {t('common.help')}
                 </button>
@@ -633,7 +633,7 @@ export default function App() {
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Feedback&body=Namaste%20DigiMandi%20Team%2C%0A%0AMeri%20pratikriya%3A%0A"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[48px] text-left text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                  className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                 >
                   {t('footer.feedback')}
                 </a>
@@ -655,7 +655,7 @@ export default function App() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[48px] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                    className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                   >
                     {t(labelKey)}
                   </a>
@@ -672,7 +672,7 @@ export default function App() {
                   type="button"
                   onClick={() => setFooterRequestOpen((value) => !value)}
                   aria-expanded={footerRequestOpen}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                  className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                 >
                   {t('footer.missingMandi')}
                 </button>
@@ -684,7 +684,7 @@ export default function App() {
                     if (role !== 'agent') navigateTab('board')
                     else setHelpOpen(true)
                   }}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                  className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                 >
                   {t('footer.reportPrice')}
                 </button>
@@ -693,19 +693,19 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                  className="flex w-full max-w-full items-center min-h-[48px] py-1 text-left whitespace-normal [overflow-wrap:anywhere] text-[#D6EEFA] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
                 >
                   {t('common.help')}
                 </button>
               </li>
             </ul>
-            <p className="mt-3 text-[#D6EEFA]">
+            <p className="mt-3 min-w-0 max-w-full [overflow-wrap:anywhere] text-[#D6EEFA]">
               {t('footer.contactUs')}:{' '}
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Support&body=Namaste%20DigiMandi%20Team%2C%0A%0A"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
+                className="inline-block max-w-full break-all text-white underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
               >
                 support@digimandi.in
               </a>
@@ -716,7 +716,7 @@ export default function App() {
         </div>
 
         {footerRequestOpen ? (
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-6">
+          <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 pb-6 [&>*]:min-w-0 [&>*]:max-w-full">
             <MissingMandiRequest
               defaultRole={role === 'agent' ? 'agent' : role === 'visitor' ? 'visitor' : 'farmer'}
               idPrefix="footer-mandi-request"
@@ -725,18 +725,21 @@ export default function App() {
         ) : null}
 
         <div className="border-t border-white/25">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap gap-x-5 gap-y-1 text-xs text-[#D6EEFA]">
+          <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs leading-relaxed text-[#D6EEFA] [&>*]:min-w-0 [&>*]:max-w-full [&>*]:[overflow-wrap:anywhere]">
             <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
             <span>{t('notice.short')}</span>
-            <span>
-              {t('footer.lastUpdated')}: <Ltr>{formatDateDMY()}</Ltr>
+            <span className="inline-flex flex-wrap items-baseline gap-x-1">
+              <span>{t('footer.lastUpdated')}:</span>
+              <span className="font-mono tabular-nums whitespace-nowrap">
+                <Ltr>{formatIstDateDMY()}</Ltr>
+              </span>
             </span>
             {['privacy', 'terms', 'accessibility', 'disclaimer'].map((policy) => (
               <button
                 key={policy}
                 type="button"
                 onClick={() => setPolicyOpen(policy)}
-                className="underline-offset-4 hover:text-white hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
+                className="text-left underline-offset-4 hover:text-white hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg"
               >
                 {t(`policy.${policy}`)}
               </button>
