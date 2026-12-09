@@ -56,3 +56,20 @@ describe('Chhattisgarh mandi directory data', () => {
     expect(cgDistrictNames()).toContain('Khairagarh Chhuikhadan Gandai')
   })
 })
+
+describe('Chhattisgarh mandi directory collapsed by default', () => {
+  it('shows only the dropdown button, not the location list', async () => {
+    const { createElement } = await import('react')
+    const { renderToString } = await import('react-dom/server')
+    const { LanguageProvider } = await import('../i18n/LanguageContext')
+    const { default: CgMandiDirectory } = await import('../components/CgMandiDirectory')
+    const html = renderToString(
+      createElement(LanguageProvider, null, createElement(CgMandiDirectory, {})),
+    )
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain('aria-controls="cg-mandi-directory-panel"')
+    expect(html.replace(/<!-- -->/g, '')).toContain(`(${cgMandiCounts().mandis})`)
+    expect(html).not.toContain('cg-mandi-search')
+    expect(html).not.toContain('cg-mandi-district')
+  })
+})

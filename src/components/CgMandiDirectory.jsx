@@ -25,6 +25,7 @@ export default function CgMandiDirectory({
   const [justAdded, setJustAdded] = useState(null)
   const [districtQuery, setDistrictQuery] = useState('')
   const [showMandiRequest, setShowMandiRequest] = useState(false)
+  const [open, setOpen] = useState(false)
 
   const counts = cgMandiCounts()
   const districts = cgDistrictNames()
@@ -68,18 +69,36 @@ export default function CgMandiDirectory({
   return (
     <section
       aria-label={t('cgDir.title')}
-      className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-3.5 sm:p-4 space-y-3"
+      className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg overflow-hidden"
     >
-      <div>
-        <span className="section-label block">{t('cgDir.section')}</span>
-        <h3 className="font-serif text-xl font-bold text-[#1A1A1A] mt-1">{t('cgDir.title')}</h3>
-        <p className="text-xs text-[#595959] mt-1 max-w-2xl">{t('cgDir.sub')}</p>
-        <p className="font-mono text-xs font-semibold text-[#1A1A1A] mt-2 tabular-nums">
-          <Ltr>
-            {t('cgDir.count', { mandis: results.length, districts: counts.districts })}
-          </Ltr>
-        </p>
-      </div>
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-controls="cg-mandi-directory-panel"
+        className="w-full min-h-[52px] px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 text-left cursor-pointer bg-[#FFFFFF] hover:bg-[#EAF6FD] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#147CBD]"
+      >
+        <span className="min-w-0">
+          <span className="block font-serif text-base sm:text-lg font-bold text-[#1A1A1A] truncate">
+            {t('cgDir.title')} <Ltr>({counts.mandis})</Ltr>
+          </span>
+          <span className="block text-xs text-[#595959] truncate">{t('cgDir.sub')}</span>
+        </span>
+        <span
+          aria-hidden="true"
+          className={`shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#5B9CC4] bg-[#EAF6FD] text-[#0B5F94] text-base font-bold transition-transform ${open ? 'rotate-180' : ''}`}
+        >
+          ▾
+        </span>
+      </button>
+
+      {open ? (
+      <div id="cg-mandi-directory-panel" className="p-3.5 sm:p-4 pt-0 sm:pt-0 space-y-3">
+      <p className="font-mono text-xs font-semibold text-[#1A1A1A] tabular-nums">
+        <Ltr>
+          {t('cgDir.count', { mandis: results.length, districts: counts.districts })}
+        </Ltr>
+      </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
         <div className="relative">
@@ -189,7 +208,8 @@ export default function CgMandiDirectory({
           idPrefix="cg-mandi-request"
         />
       ) : null}
-
+      </div>
+      ) : null}
     </section>
   )
 }
