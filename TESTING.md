@@ -1,0 +1,19 @@
+# Testing
+
+## Commands
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Coverage areas
+- Deterministic net-realization engine and confidence.
+- Analysis rankings and seasonal calculations.
+- Voice intent parsing in Hindi, roman Hindi and English.
+- Role division, price trust, units and availability sanitizers.
+- Favourites, price alerts, decision history, sharing, CSV and submission freshness.
+- Government record normalization, target-market filtering, URL filters and mocked no-key, invalid-key, network, empty and success states.
+
+## Manual checks before release
+Open the deployed site on a phone, test farmer, visitor and agent roles, check Urdu RTL numbers, test with and without a data.gov.in key, and confirm demo, agent and government labels never mix silently.

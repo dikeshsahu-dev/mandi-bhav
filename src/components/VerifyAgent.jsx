@@ -48,19 +48,19 @@ export default function VerifyAgent({ mandis,
   const handleStep1Next = (e) => {
     e.preventDefault()
     if (agentName.trim().length < 2) {
-      setError('Please enter your full name (minimum 2 characters).')
+      setError(t('verify.nameError'))
       return
     }
     if (idType === 'aadhaar') {
       const digits = govIdInput.replace(/\D/g, '')
       if (digits.length !== 12) {
-        setError('Please enter a 12-digit demo Aadhaar number (e.g. 4512 8890 1234).')
+        setError(t('verify.aadhaarError'))
         return
       }
     } else {
       const compact = govIdInput.replace(/\s+/g, '')
       if (compact.length < 6) {
-        setError('Please enter a Mandi License number (at least 6 characters, e.g. CG-BH-2026-4812).')
+        setError(t('verify.licenseError'))
         return
       }
     }
@@ -71,11 +71,11 @@ export default function VerifyAgent({ mandis,
   const handleStep2Verify = (e) => {
     e.preventDefault()
     if (otpInput.trim() !== '1234') {
-      setError('Enter the 4-digit demo OTP code "1234" shown below.')
+      setError(t('verify.otpError'))
       return
     }
     if (!consent) {
-      setError('Please confirm the demo verification checkbox.')
+      setError(t('verify.consentError'))
       return
     }
     setError('')
@@ -206,7 +206,7 @@ export default function VerifyAgent({ mandis,
                 }`}
               >
                 <IdCardIcon className="w-4 h-4" />
-                <span>Aadhaar Card</span>
+                <span>{t('verify.aadhaarCard')}</span>
               </button>
               <button
                 type="button"
@@ -222,7 +222,7 @@ export default function VerifyAgent({ mandis,
                 }`}
               >
                 <ShieldCheckIcon className="w-4 h-4" />
-                <span>Mandi License</span>
+                <span>{t('verify.mandiLicense')}</span>
               </button>
             </div>
           </div>
@@ -230,7 +230,7 @@ export default function VerifyAgent({ mandis,
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label htmlFor="gov-id-input" className="text-xs font-semibold text-[#101828]">
-                {idType === 'aadhaar' ? 'Aadhaar Number (12 digits)' : 'Mandi License Number'}
+                {idType === 'aadhaar' ? `${t('verify.aadhaarCard')} (12)` : `${t('verify.mandiLicense')}`}
               </label>
               <button
                 type="button"
@@ -328,7 +328,7 @@ export default function VerifyAgent({ mandis,
               className="mt-0.5 h-4 w-4 rounded-[4px] border-[#E4E7EC] accent-[#0B3D2E]"
             />
             <span>
-              I confirm this is a simulated offline demo verification to badge my Mandi Bhav posts.
+              {t('verify.consent')}
             </span>
           </label>
 
@@ -351,14 +351,14 @@ export default function VerifyAgent({ mandis,
               className="min-h-[48px] px-3 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
               <ArrowLeftIcon className="w-3.5 h-3.5" />
-              <span>Back</span>
+              <span>{t('verify.backShort')}</span>
             </button>
             <button
               type="submit"
               className="col-span-2 min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
               <CheckIcon className="w-4 h-4" />
-              <span>Verify &amp; Issue Badge</span>
+              <span>{t('verify.issueBadge')}</span>
             </button>
           </div>
         </form>
@@ -374,7 +374,7 @@ export default function VerifyAgent({ mandis,
                 </div>
                 <div>
                   <span className="section-label block text-[#15803D]">
-                    VERIFIED MANDI AGENT
+                    {t('verify.verifiedAgent')}
                   </span>
                   <h3 className="font-serif text-xl font-bold text-[#101828] mt-0.5">
                     {agentProfile.agentName}
@@ -382,25 +382,25 @@ export default function VerifyAgent({ mandis,
                 </div>
               </div>
               <span className="px-2 py-0.5 rounded-full border border-[#E8590C] text-[#E8590C] font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0">
-                DEMO BADGE
+                {t('verify.demoBadge')}
               </span>
             </div>
 
             <div className="bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] p-3.5 space-y-1.5">
               <span className="section-label block text-[10px]">
-                MASKED GOVERNMENT ID
+                {t('verify.maskedId')}
               </span>
               <p className="font-mono text-sm font-bold tracking-wide text-[#0B3D2E] tabular-nums">
                 {agentProfile.maskedId}
               </p>
               <div className="flex items-center justify-between text-[11px] text-[#475467] pt-2 border-t border-[#E4E7EC] font-mono">
-                <span>Primary Mandi: {agentProfile.mandi}</span>
+                <span>{t('verify.primaryMandi')}: {agentProfile.mandi}</span>
                 <span><Ltr>{agentProfile.verifiedAt}</Ltr></span>
               </div>
             </div>
 
             <p className="text-xs text-[#475467] leading-relaxed">
-              Your posts in <strong className="text-[#101828]">Bhav Daalo</strong> now automatically carry the verified credential badge across the live terminal and market board.
+{t('verify.successBody')}
             </p>
           </div>
 
@@ -410,7 +410,7 @@ export default function VerifyAgent({ mandis,
               onClick={onGoPost}
               className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
-              <span>Post in Bhav Daalo</span>
+              <span>{t('verify.postBhav')}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
             </button>
             <button
@@ -419,7 +419,7 @@ export default function VerifyAgent({ mandis,
               className="min-h-[48px] px-4 rounded-[6px] bg-[#FFFFFF] border border-[#E4E7EC] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
-              <span>Switch / Reset ID</span>
+              <span>{t('verify.resetId')}</span>
             </button>
           </div>
         </div>

@@ -228,7 +228,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       <td className="py-3.5 px-4 text-right font-sans min-w-[230px]">
                         <QuoteSource entry={entry} />
                         <span className="block font-mono text-[10px] text-[#475467] mt-1">
-                          {entry.isDemo ? 'DEMO' : 'LIVE'} &middot; <Ltr>{formatDisplayDate(entry.date)}</Ltr>
+                          {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')} &middot; <Ltr>{formatDisplayDate(entry.date)}</Ltr>
                         </span>
                       </td>
                     </tr>

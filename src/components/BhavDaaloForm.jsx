@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { getTodayISO } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatDisplayDate, formatINR } from '../utils/format'
-import { getQuoteModal, validatePriceSubmission } from '../utils/priceTrust'
+import { formatUpdatedAt, getQuoteModal, validatePriceSubmission } from '../utils/priceTrust'
+import { submissionStaleLevel } from '../utils/productTools'
 import {
   PRICE_UNITS,
   convertFromPerQuintal,
@@ -30,6 +31,9 @@ export default function BhavDaaloForm({
   onAddMandi,
   onAddVegetable,
   prefillVegetableId,
+  prefillSubmission,
+  submissions = [],
+  onCorrectSubmission,
   agentProfile,
   justPublished,
   onDismissPublished,
@@ -59,6 +63,18 @@ export default function BhavDaaloForm({
       setVegetableId(prefillVegetableId)
     }
   }, [prefillVegetableId, vegetables])
+
+  useEffect(() => {
+    if (!prefillSubmission) return
+    setVegetableId(prefillSubmission.vegetableId)
+    setMandi(prefillSubmission.mandi)
+    setUnitId('quintal')
+    setKgPerUnitInput('')
+    setMinPrice(String(prefillSubmission.minPrice))
+    setModalPrice(String(prefillSubmission.modalPrice))
+    setMaxPrice(String(prefillSubmission.maxPrice))
+    setError('')
+  }, [prefillSubmission])
 
   const selectedVeg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const currentQuote = quotes.find(
@@ -602,6 +618,44 @@ export default function BhavDaaloForm({
         </button>
         </fieldset>
       </form>
+
+      <div className="mt-6 pt-5 border-t border-[#E4E7EC]">
+        <span className="section-label block">{t('submissions.title')}</span>
+        {submissions.length === 0 ? (
+          <p className="text-sm text-[#475467] mt-2">{t('submissions.empty')}</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+            {submissions.map((submission) => {
+              const staleLevel = submissionStaleLevel(submission)
+              return (
+                <li key={submission.id} className="px-3 py-3 bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-sm text-[#101828] min-w-0">
+                    <strong>{submission.vegetableLabel}</strong> · {submission.mandi}
+                    <span className="block text-xs text-[#475467] mt-0.5">
+                      <Ltr>{formatINR(submission.minPrice)}–{formatINR(submission.maxPrice)}</Ltr>
+                      {' · '}{t('compare.modal')} <Ltr>{formatINR(submission.modalPrice)}</Ltr>
+                      {' · '}{t('submissions.submittedAt')} <Ltr>{formatUpdatedAt(submission.submittedAt)}</Ltr>
+                    </span>
+                    <span className={`inline-flex mt-1.5 px-2 py-1 rounded-[4px] border font-mono text-[10px] font-semibold ${staleLevel === 'fresh' ? 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]' : 'border-[#B91C1C] text-[#B91C1C] bg-[#FFF1E6]'}`}>
+                      {t(staleLevel === 'fresh' ? 'submissions.fresh' : staleLevel === 'stale' ? 'submissions.stale' : 'submissions.expired')}
+                    </span>
+                    {staleLevel !== 'fresh' ? (
+                      <span className="block text-xs font-medium text-[#B91C1C] mt-1">{t('submissions.warning')}</span>
+                    ) : null}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onCorrectSubmission?.(submission)}
+                    className="min-h-[48px] px-3 rounded-[6px] border border-[#0B3D2E] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                  >
+                    {t('submissions.correct')}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </div>
     </section>
   )
 }

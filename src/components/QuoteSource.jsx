@@ -11,6 +11,9 @@ export default function QuoteSource({ entry, compact = false }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px] leading-relaxed">
       <span className="text-[#475467]">{t('price.source')}:</span>
+      <span className="inline-flex items-center font-mono text-[10px] font-semibold text-[#0B3D2E] bg-[#F7F8F7] border border-[#0B3D2E]/30 px-1.5 py-0.5 rounded-[4px]">
+        {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
+      </span>
       {entry.isVerified ? (
         <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#F7F8F7] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px]">
           <ShieldCheckIcon className="w-3 h-3" aria-hidden="true" />

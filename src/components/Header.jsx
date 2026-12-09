@@ -5,6 +5,7 @@ import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
   BarChartIcon,
   BellIcon,
+  HelpIcon,
   PlusSquareIcon,
   RotateCcwIcon,
   ScaleIcon,
@@ -51,6 +52,7 @@ export default function Header({
   onToggleContrast,
   unreadNotifications = 0,
   onOpenNotifications,
+  onOpenHelp,
 }) {
   const { t } = useLanguage()
   const isUp = marketAvgChange >= 0
@@ -70,15 +72,9 @@ export default function Header({
               <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-none text-white">
                 Sabji ka Sensex
               </h1>
-              {hasDemoEntries ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-[#E8590C] text-[#FFD8A8] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
-                  DEMO
-                </span>
-              ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-white/40 text-white font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
-                  LIVE
-                </span>
-              )}
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-[#E8590C] text-[#FFD8A8] font-mono text-[10px] font-semibold leading-none">
+                {t(hasDemoEntries ? 'board.sourceDemo' : 'board.sourceAgent')}
+              </span>
               <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-white/40 text-white font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
                 {role === 'agent'
                   ? t('header.roleAgent')
@@ -109,7 +105,7 @@ Bhilai &middot; Raipur &middot; Durg
 
           <span
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-white/25 text-[11px] font-mono text-white/90"
-            title="Offline local storage enabled"
+            title={t('header.offlineReady')}
           >
             {isOnline ? (
               <WifiIcon className="w-3.5 h-3.5" />
@@ -151,7 +147,7 @@ Bhilai &middot; Raipur &middot; Durg
               type="button"
               onClick={onResetDemo}
               className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border border-white/30 hover:bg-[#083023] text-white text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              title="Reset rates to sample demo data"
+              title={t('header.resetDemo')}
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
               <span>{t('header.resetDemo')}</span>
@@ -174,6 +170,14 @@ Bhilai &middot; Raipur &middot; Durg
               highContrast={highContrast}
               onToggleContrast={onToggleContrast}
             />
+            <button
+              type="button"
+              onClick={onOpenHelp}
+              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              <HelpIcon className="w-4 h-4" />
+              {t('common.help')}
+            </button>
             <button
               type="button"
               onClick={onChangeRole}
@@ -211,7 +215,7 @@ Bhilai &middot; Raipur &middot; Durg
                 {tab.secondary ? (
                   <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/25 px-1.5 py-0.5 text-[9px] font-medium normal-case tracking-normal text-white/75">
                     <span className="w-1 h-1 rounded-full bg-[#E8590C]" aria-hidden="true" />
-                    {t('tab.terminalLive')}
+                    {t('tab.terminalWork')}
                   </span>
                 ) : null}
                 {tab.id === 'verify' && agentProfile?.isVerified ? (

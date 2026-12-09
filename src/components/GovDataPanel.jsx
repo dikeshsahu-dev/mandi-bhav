@@ -1,0 +1,200 @@
+import { useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
+import {
+  clearGovApiKey,
+  fetchGovPrices,
+  filterTargetMarkets,
+  loadGovApiKey,
+  saveGovApiKey,
+} from '../services/govData'
+import { formatDisplayDate, formatINR } from '../utils/format'
+import Ltr from './Ltr'
+
+const CACHE_KEY = 'mandi_bhav_govt_prices_cache_v1'
+
+function loadCache() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(CACHE_KEY) || 'null')
+    if (parsed && Array.isArray(parsed.records)) return parsed
+  } catch {
+    // Ignore malformed cache.
+  }
+  return { records: [], fetchedAt: null }
+}
+
+export default function GovDataPanel() {
+  const { t } = useLanguage()
+  const [apiKey, setApiKey] = useState(() => loadGovApiKey())
+  const [keyInput, setKeyInput] = useState('')
+  const [status, setStatus] = useState(() => (loadGovApiKey() ? 'ready' : 'no-key'))
+  const [cache, setCache] = useState(loadCache)
+  const [fetching, setFetching] = useState(false)
+  const targetRecords = filterTargetMarkets(cache.records)
+
+  const handleSaveKey = () => {
+    const saved = saveGovApiKey(keyInput)
+    setApiKey(saved)
+    setKeyInput('')
+    setStatus(saved ? 'key-saved' : 'no-key')
+  }
+
+  const handleRemoveKey = () => {
+    clearGovApiKey()
+    setApiKey('')
+    setStatus('no-key')
+  }
+
+  const handleFetch = async () => {
+    setFetching(true)
+    const result = await fetchGovPrices({ apiKey, state: 'Chhattisgarh', limit: 100 })
+    setFetching(false)
+    setStatus(result.status)
+    if (result.status === 'ok') {
+      const nextCache = { records: result.records, fetchedAt: Date.now() }
+      setCache(nextCache)
+      try {
+        window.localStorage.setItem(CACHE_KEY, JSON.stringify(nextCache))
+      } catch {
+        // Cache is optional.
+      }
+    }
+  }
+
+  const statusText = {
+    'no-key': t('gov.noKey'),
+    ready: t('gov.ready'),
+    'key-saved': t('gov.keySaved'),
+    'invalid-key': t('gov.invalidKey'),
+    'network-error': t('gov.networkError'),
+    empty: t('gov.empty'),
+    ok: t('gov.success', { count: targetRecords.length }),
+  }[status]
+
+  return (
+    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4 space-y-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <span className="section-label block">{t('gov.section')}</span>
+          <h3 className="font-serif text-xl font-bold text-[#0B3D2E] mt-1">{t('gov.title')}</h3>
+          <p className="text-xs text-[#475467] mt-1 max-w-2xl">{t('gov.sub')}</p>
+        </div>
+        <span className="px-2 py-1 rounded-[4px] border border-[#0B3D2E] text-[#0B3D2E] bg-[#F7F8F7] font-mono text-[10px] font-semibold">
+          AGMARKNET
+        </span>
+      </div>
+
+      <details className="border border-[#E4E7EC] rounded-[6px] bg-[#F7F8F7]">
+        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C]">
+          {t('gov.stepsTitle')}
+        </summary>
+        <div className="px-3 pb-3 space-y-3">
+          <p className="text-sm leading-relaxed text-[#475467]">{t('gov.steps')}</p>
+          <a
+            href="https://data.gov.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B3D2E] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            {t('gov.getKey')}
+          </a>
+          <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
+            <div>
+              <label htmlFor="gov-api-key" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                {t('gov.keyLabel')}
+              </label>
+              <input
+                id="gov-api-key"
+                type="password"
+                autoComplete="off"
+                value={keyInput}
+                onChange={(event) => setKeyInput(event.target.value)}
+                placeholder={apiKey ? t('gov.keySavedPlaceholder') : t('gov.keyPlaceholder')}
+                className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleSaveKey}
+              disabled={!keyInput.trim()}
+              className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              {t('gov.saveKey')}
+            </button>
+            {apiKey ? (
+              <button
+                type="button"
+                onClick={handleRemoveKey}
+                className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              >
+                {t('gov.removeKey')}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </details>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={handleFetch}
+          disabled={!apiKey || fetching}
+          className="min-h-[48px] px-4 rounded-[6px] bg-[#E8590C] text-[#101828] text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+        >
+          {fetching ? t('gov.fetching') : t('gov.fetch')}
+        </button>
+        <p role="status" aria-live="polite" className="text-sm text-[#475467]">
+          {statusText}
+        </p>
+      </div>
+
+      {targetRecords.length > 0 ? (
+        <div className="overflow-x-auto border border-[#E4E7EC] rounded-[6px]">
+          <table className="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr className="bg-[#0B3D2E] text-white text-[11px] font-mono uppercase">
+                <th className="px-3 py-2.5">{t('gov.commodity')}</th>
+                <th className="px-3 py-2.5">{t('gov.market')}</th>
+                <th className="px-3 py-2.5">{t('gov.district')}</th>
+                <th className="px-3 py-2.5 text-right">{t('compare.rangePerQuintal')}</th>
+                <th className="px-3 py-2.5 text-right">{t('compare.modalPerQuintal')}</th>
+                <th className="px-3 py-2.5">{t('gov.arrivalDate')}</th>
+                <th className="px-3 py-2.5">{t('gov.source')}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E4E7EC] text-sm">
+              {targetRecords.map((record) => (
+                <tr key={record.id} className="bg-[#FFFFFF]">
+                  <td className="px-3 py-3 font-semibold text-[#101828]">
+                    {record.vegetableLabel}
+                    {record.variety ? <span className="block text-xs font-normal text-[#475467]">{record.variety}</span> : null}
+                  </td>
+                  <td className="px-3 py-3">{record.market}</td>
+                  <td className="px-3 py-3">{record.district}</td>
+                  <td className="px-3 py-3 text-right font-mono tabular-nums">
+                    <Ltr>{formatINR(record.minPrice)}–{formatINR(record.maxPrice)}</Ltr>
+                  </td>
+                  <td className="px-3 py-3 text-right font-mono font-bold text-[#0B3D2E] tabular-nums">
+                    <Ltr>{formatINR(record.modalPrice)}</Ltr>
+                  </td>
+                  <td className="px-3 py-3 font-mono tabular-nums">
+                    <Ltr>{formatDisplayDate(record.arrivalDate)}</Ltr>
+                  </td>
+                  <td className="px-3 py-3">
+                    <span className="px-2 py-1 rounded-[4px] bg-[#0B3D2E] text-white font-mono text-[10px] font-semibold">
+                      {t('board.sourceGovt')}
+                    </span>
+                    <span className="block text-[11px] text-[#475467] mt-1">{record.sourceLabel}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="text-xs text-[#475467] border border-dashed border-[#E4E7EC] rounded-[6px] px-3 py-3">
+          {t('gov.demoStill')}
+        </p>
+      )}
+    </section>
+  )
+}

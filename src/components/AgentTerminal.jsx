@@ -14,6 +14,15 @@ import {
   TerminalIcon,
 } from './Icons'
 import Ltr from './Ltr'
+import {
+  addDecisionHistory,
+  buildDecisionShareText,
+  loadDecisionHistory,
+  saveDecisionHistory,
+  whatsappShareUrl,
+} from '../utils/productTools'
+import { formatUpdatedAt } from '../utils/priceTrust'
+import { ShareIcon } from './Icons'
 
 const LOT_PRESETS = [10, 25, 50, 100]
 
@@ -29,6 +38,7 @@ export default function AgentTerminal({
   onOriginChange,
   runSignal,
   onOpenBoardForVeg,
+  preferredPlace,
 }) {
   const { t } = useLanguage()
   const [visibleStepsCount, setVisibleStepsCount] = useState(0)
@@ -36,6 +46,7 @@ export default function AgentTerminal({
   const [analysisSnapshot, setAnalysisSnapshot] = useState(null)
   const [whatIfMandi, setWhatIfMandi] = useState(mandis[0])
   const [whatIfDelta, setWhatIfDelta] = useState(0)
+  const [decisionHistory, setDecisionHistory] = useState(() => loadDecisionHistory())
 
   const timersRef = useRef([])
   const lotQuintalsRef = useRef(lotQuintals)
@@ -96,6 +107,25 @@ export default function AgentTerminal({
     runAgent(selectedVegId, lotQuintalsRef.current, originIdRef.current)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [runSignal])
+
+  useEffect(() => {
+    if (status !== 'complete' || !analysisSnapshot) return
+    setDecisionHistory((current) => {
+      const next = addDecisionHistory(current, {
+        vegetableId: analysisSnapshot.vegetable.id,
+        vegetableLabel: `${analysisSnapshot.vegetable.hindi} / ${analysisSnapshot.vegetable.english}`,
+        quantity: analysisSnapshot.lotQuintals,
+        originLabel: preferredPlace
+          ? `${preferredPlace} · ${analysisSnapshot.origin.label}`
+          : analysisSnapshot.origin.label,
+        winnerMandi: analysisSnapshot.best.mandi,
+        netRealization: analysisSnapshot.best.netRealization,
+        netPerQuintal: analysisSnapshot.best.netPerQuintal,
+      })
+      if (next !== current) saveDecisionHistory(next)
+      return next
+    })
+  }, [status, analysisSnapshot, preferredPlace])
 
   const handleRunClick = (e) => {
     e.preventDefault()
@@ -161,6 +191,11 @@ export default function AgentTerminal({
             <p className="text-xs text-[#475467] mt-0.5">
               {t('terminal.sub')}
             </p>
+            {preferredPlace ? (
+              <p className="text-xs font-medium text-[#0B3D2E] mt-1">
+                {t('place.originNote', { place: preferredPlace })}
+              </p>
+            ) : null}
           </div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] text-[#475467] tabular-nums">
@@ -266,8 +301,8 @@ export default function AgentTerminal({
             <button
               type="button"
               onClick={handleClear}
-              title="Clear terminal output"
-              aria-label="Clear terminal output"
+              title={t('terminal.clearLog')}
+              aria-label={t('terminal.clearLog')}
               className="min-h-[48px] min-w-[48px] px-2.5 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
@@ -300,7 +335,7 @@ export default function AgentTerminal({
                       : 'border-white/20 text-[#98A2B3]'
                 }`}
               >
-                {status === 'running' ? 'RUNNING' : status === 'complete' ? 'COMPLETE' : 'IDLE'}
+                {t(status === 'running' ? 'terminal.running' : status === 'complete' ? 'terminal.complete' : 'terminal.idle')}
               </span>
             </div>
           </div>
@@ -313,12 +348,10 @@ export default function AgentTerminal({
             {visibleLogs.length === 0 ? (
               <div className="h-full flex flex-col justify-center text-left py-8 px-2 border border-dashed border-white/15 rounded-[4px]">
                 <p className="text-xs font-semibold text-white">
-                  Mandi Agent terminal is standing by.
+                  {t('terminal.idleTitle')}
                 </p>
                 <p className="text-[11px] text-[#98A2B3] mt-1.5 leading-relaxed">
-                  Select a vegetable, set quintal volume and dispatch origin above, then click{' '}
-                  <span className="text-[#FFA94D]">Run Agent</span> to stream live quote lookups,
-                  transport cost calculations, and arbitrage ranking.
+                  {t('terminal.idleBody')}
                 </p>
               </div>
             ) : (
@@ -368,8 +401,8 @@ export default function AgentTerminal({
             <span>sabji-sensex@mandi-agent:~$</span>
             <span className="tabular-nums">
               {analysisSnapshot
-                ? `Unit: ₹ per quintal · ${analysisSnapshot.lotQuintals} quintals`
-                : 'Awaiting dispatch'}
+                ? `₹/quintal · ${analysisSnapshot.lotQuintals}`
+                : t('terminal.idle')}
             </span>
           </div>
         </div>
@@ -427,11 +460,6 @@ export default function AgentTerminal({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E4E7EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p dir="ltr" className="text-sm text-[#101828] leading-relaxed text-left">
-                    {analysisSnapshot.reasoning}
-                  </p>
-                </div>
 
                 {confidence ? (
                   <div className="rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] px-4 py-3">
@@ -471,6 +499,38 @@ export default function AgentTerminal({
                         })}
                       </p>
                     ) : null}
+                  </div>
+                ) : null}
+
+                {analysisSnapshot.rows.length > 1 ? (
+                  <div className="rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3">
+                    <span className="section-label block">{t('terminal.whyNotTitle')}</span>
+                    <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[#101828]">
+                      {analysisSnapshot.rows.slice(1).map((row) => (
+                        <li key={`why-not-${row.id}`}>
+                          {t(row.modalPrice > analysisSnapshot.best.modalPrice ? 'terminal.whyNotHigher' : 'terminal.whyNotLower', {
+                            mandi: row.mandi,
+                            best: analysisSnapshot.best.mandi,
+                            amount: `\u2066${formatINR(analysisSnapshot.best.netRealization - row.netRealization)}\u2069`,
+                            deductions: `\u2066${formatINR(row.totalDeductions)}\u2069`,
+                          })}
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={whatsappShareUrl(buildDecisionShareText({
+                        vegetable: analysisSnapshot.vegetable,
+                        quantity: analysisSnapshot.lotQuintals,
+                        originLabel: preferredPlace || analysisSnapshot.origin.label,
+                        best: analysisSnapshot.best,
+                      }))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 min-h-[48px] px-4 rounded-[6px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    >
+                      <ShareIcon className="w-4 h-4" />
+                      {t('terminal.shareDecision')}
+                    </a>
                   </div>
                 ) : null}
 
@@ -589,7 +649,7 @@ export default function AgentTerminal({
                               ) : null}
                             </div>
                             <span className="block text-[11px] text-[#475467]">
-                              <Ltr>{row.distanceKm} km</Ltr> &middot; {row.isDemo ? 'DEMO' : 'LIVE'}
+                              <Ltr>{row.distanceKm} km</Ltr> &middot; {t(row.source === 'govt' ? 'board.sourceGovt' : row.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
                             </span>
                           </td>
                           <td className="py-3 px-3 text-right text-[#101828] whitespace-nowrap">
@@ -747,6 +807,43 @@ export default function AgentTerminal({
             </div>
           ) : null}
         </div>
+      </div>
+
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="section-label">{t('terminal.history')}</span>
+          {decisionHistory.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => {
+                setDecisionHistory([])
+                saveDecisionHistory([])
+              }}
+              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              {t('terminal.historyClear')}
+            </button>
+          ) : null}
+        </div>
+        {decisionHistory.length === 0 ? (
+          <p className="text-sm text-[#475467] mt-2">{t('terminal.historyEmpty')}</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+            {decisionHistory.map((item) => (
+              <li key={item.id} className="px-3 py-3 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
+                <span className="text-sm text-[#101828]">
+                  <strong>{item.vegetableLabel}</strong> · <Ltr>{item.quantity}</Ltr> · {item.originLabel}
+                  <span className="block text-xs text-[#475467]">
+                    {item.winnerMandi} · <Ltr>{formatINR(item.netRealization)}</Ltr> (<Ltr>{formatINR(item.netPerQuintal)}</Ltr> {t('common.perQuintal')})
+                  </span>
+                </span>
+                <time className="font-mono text-[11px] text-[#475467] tabular-nums" dateTime={new Date(item.createdAt).toISOString()}>
+                  <Ltr>{formatUpdatedAt(item.createdAt)}</Ltr>
+                </time>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   )

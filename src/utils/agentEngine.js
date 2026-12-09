@@ -121,8 +121,8 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
 
   const minModal = Math.min(...rows.map((r) => r.modalPrice))
   const maxModal = Math.max(...rows.map((r) => r.modalPrice))
-  const minFreight = Math.min(...rows.map((r) => r.freightPerQuintal))
-  const maxFreight = Math.max(...rows.map((r) => r.freightPerQuintal))
+  const minBhada = Math.min(...rows.map((r) => r.freightPerQuintal))
+  const maxBhada = Math.max(...rows.map((r) => r.freightPerQuintal))
 
   const baseDate = new Date()
   const stepTime = (offsetMs) => formatTimeStamp(new Date(baseDate.getTime() + offsetMs))
@@ -133,78 +133,65 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
       time: stepTime(0),
       type: 'info',
       tag: 'INIT',
-      text: `Dispatch session started: ${veg.hindi} (${veg.code}) · ${qty} quintals · Origin: ${origin.label}`,
+      text: `Hisaab shuru: ${veg.hindi} (${veg.code}) · ${qty} quintal · Shuruaat: ${origin.label}`,
     },
     {
-      id: 'tool-quotes',
+      id: 'step-quotes',
       time: stepTime(180),
       type: 'tool_call',
-      tag: 'TOOL_CALL',
-      text: `query_mandi_quotes({ crop: "${veg.id}", mandis: ["Bhilai", "Raipur", "Durg"], unit: "per quintal" })`,
+      tag: 'STEP',
+      text: `Bhav dekhe: ${veg.hindi} · Bhilai, Raipur, Durg · ₹/quintal`,
     },
     {
       id: 'res-quotes',
       time: stepTime(410),
       type: 'success',
       tag: 'OK',
-      text: `Loaded ${rows.length} wholesale quotes — modal spread ${formatINR(minModal)} to ${formatINR(maxModal)} per quintal`,
+      text: `${rows.length} mandi bhav mile — modal bhav ${formatINR(minModal)} to ${formatINR(maxModal)} per quintal`,
     },
     {
-      id: 'tool-trend',
+      id: 'step-trend',
       time: stepTime(620),
       type: 'tool_call',
-      tag: 'TOOL_CALL',
-      text: `evaluate_day_change({ baseline: "prior_day_modal" })`,
+      tag: 'STEP',
+      text: 'Kal ke modal bhav se badlav dekha',
     },
     {
       id: 'res-trend',
       time: stepTime(860),
       type: 'success',
       tag: 'OK',
-      text: `${best.mandi} change since yesterday ${formatChangePct(best.changePct)}; quote verified by ${best.agentName} (${best.isDemo ? 'DEMO' : 'AGENT LIVE'})`,
+      text: `${best.mandi} kal se badlav ${formatChangePct(best.changePct)}; bhav dene wala ${best.agentName} (${best.isDemo ? 'DEMO' : 'AGENT SUBMITTED'})`,
     },
     {
-      id: 'tool-logistics',
+      id: 'step-costs',
       time: stepTime(1080),
       type: 'tool_call',
-      tag: 'TOOL_CALL',
-      text: `calc_net_realization({ origin: "${origin.id}", quintals: ${qty}, shulkPct: 1.5, commissionPct: 2, hamaliPerQtl: ${HAMALI_PER_QUINTAL}, spoilage: "${best.spoilageRisk}" })`,
+      tag: 'STEP',
+      text: `Net hisaab: ${origin.label} se ${qty} quintal · shulk 1.5% · commission 2% · hamali ₹${HAMALI_PER_QUINTAL}/quintal`,
     },
     {
       id: 'res-logistics',
       time: stepTime(1310),
       type: 'success',
       tag: 'OK',
-      text: `Freight ${formatINR(minFreight)}–${formatINR(maxFreight)} per quintal + hamali, 1.5% shulk, 2% commission and spoilage deducted across ${rows.length} routes`,
+      text: `Bhada ${formatINR(minBhada)}–${formatINR(maxBhada)} per quintal + hamali, 1.5% shulk, 2% commission aur kharab hone ka kharcha kaat kar ${rows.length} mandi compare kiye`,
     },
     {
-      id: 'tool-rank',
+      id: 'step-rank',
       time: stepTime(1510),
       type: 'tool_call',
-      tag: 'TOOL_CALL',
-      text: `rank_arbitrage_spread({ optimize: "net_realization", unit: "per quintal" })`,
+      tag: 'STEP',
+      text: 'Sabse zyada net bachat wali mandi chuni',
     },
     {
       id: 'res-final',
       time: stepTime(1740),
       type: 'success',
       tag: 'DECISION',
-      text: `RECOMMENDED: ${best.mandi} (${MANDI_DETAILS[best.mandi]?.market || best.mandi}) -> Net ${formatINR(best.netRealization)} (+${formatINR(profitGain)} vs ${baseline.mandi})`,
+      text: `SUJHAAV: ${best.mandi} (${MANDI_DETAILS[best.mandi]?.market || best.mandi}) -> Net ${formatINR(best.netRealization)} (+${formatINR(profitGain)} vs ${baseline.mandi})`,
     },
   ]
-
-  const bestMeta = MANDI_DETAILS[best.mandi]
-  const momentumNote =
-    best.changePct > 0.04
-      ? `up ${formatChangePct(best.changePct)} from yesterday's modal rate`
-      : best.changePct < -0.04
-        ? `softened ${formatChangePct(best.changePct)} from yesterday`
-        : 'steady against yesterday'
-
-  const reasoning =
-    profitGain > 0
-      ? `Dispatching ${qty} quintals of ${veg.hindi} (${veg.english}) from ${origin.label} to ${best.mandi} (${bestMeta?.market || best.mandi}) yields a net realization of ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal net). Even after deducting ${formatINR(best.freightPerQuintal)} per quintal freight (${best.distanceKm} km), ₹${HAMALI_PER_QUINTAL} per quintal hamali, 1.5% mandi shulk, 2% commission and ${best.spoilagePct}% spoilage risk, ${best.mandi} outperforms ${baseline.mandi} by ${formatINR(profitGain)} (+${formatINR(gainPerQuintal)} per quintal)${runnerUp ? ` and leads runner-up ${runnerUp.mandi} by ${formatINR(edgeOverSecond)}` : ''}. Wholesale pricing at ${best.mandi} is ${momentumNote}.`
-      : `All mandis yield comparable net returns for ${qty} quintals of ${veg.hindi} from ${origin.label}. ${best.mandi} leads marginally at ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal net) with ${best.distanceKm} km haulage.`
 
   return {
     vegetable: veg,
@@ -219,7 +206,6 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
     confidence: calculateConfidence({ best, runnerUp, now }),
     rows: enrichedRows,
     steps,
-    reasoning,
     ranAt: formatTimeStamp(baseDate),
   }
 }

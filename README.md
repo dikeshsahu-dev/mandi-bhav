@@ -6,7 +6,7 @@ University** (GDG On Campus Rungta, Google for Developers, Hack2skill).
 
 **Author:** Dikesh Sahu
 
-**Live demo:** https://mandi-bhav-drab.vercel.app
+**Deployed demo:** https://mandi-bhav-drab.vercel.app
 
 ## Core objective
 
@@ -27,7 +27,7 @@ Meanwhile the agents who know the rates have no simple, trusted way to
 publish them.
 
 Sabji ka Sensex treats vegetable prices like a stock index: a Sabji Index
-with gainers and losers, a live ticker, a price board with 7-day trends,
+with gainers and losers, a price ticker, a price board with 7-day trends,
 a decision agent that ranks mandis by net realization per quintal, and a
 voice agent a farmer can simply talk to.
 
@@ -51,22 +51,24 @@ right. So every number in this app carries its evidence:
   quintal, with min ≤ modal ≤ max, and the date cannot be in the future.
   Stored data is sanitized on load, so malformed localStorage can never
   break a screen or inject a fake quote.
-- **Demo data is labelled.** All prices, agents and numbers in this build
-  are sample data, marked DEMO everywhere they appear.
+- **Source is labelled.** Demo, agent-submitted and government prices are
+  labelled separately and never mixed silently. Government prices appear
+  only after a successful data.gov.in response, with AGMARKNET source and
+  arrival date.
 
 ## Features
 
 - **Role entry with strict division.** The app first asks
   "Aap yahan kya karne aaye hain?" A farmer lands on Aaj ke Bhav and sees
   Compare, Analysis, the Agent Directory, and a small Agent Desk corner tab for
-  transparency — whoever wants to watch the live working can open it. A
+  transparency — whoever wants to see how the agent works can open it. A
   mandi agent sees only Bhav Daalo (post today's approximate price) and
   Verify ID. A visitor who only wants prices sees Aaj ke Bhav and Compare
   only: no directory, no phone numbers, no Agent Desk, no voice agent.
   The role is remembered and can be changed anytime from the header.
 - **Sabji Index strip.** An index value derived from the average modal
   price change, a 7-day spark chart, the top two gainers and losers, and
-  a market open/closed pill with a live IST clock (demo timing
+  a market open/closed pill with an IST clock (demo timing
   06:00–14:00 IST).
 - **Voice agent for farmers who cannot read.** One large mic button starts
   a hands-free conversation in the selected language: "Tamatar ka bhav kya
@@ -83,7 +85,7 @@ right. So every number in this app carries its evidence:
   mandi wins, and a full per-mandi cost breakdown: gross, freight,
   hamali, shulk, commission, spoilage, net.
 - **What-if analysis.** Pick a mandi and move its price from −500 to
-  +500 ₹/quintal; the winner is recomputed live and the app states
+  +500 ₹/quintal; the winner is recomputed immediately and the app states
   whether the recommendation changes. Deterministic arithmetic only.
 - **Spoilage risk.** Per-vegetable perishability (palak and mirchi high,
   aaloo and pyaaz low) multiplied by haul distance gives a kam / madhyam /
@@ -118,7 +120,7 @@ right. So every number in this app carries its evidence:
   targets, inspired by india.gov.in. Muted text meets WCAG AA contrast.
 - **Price board and ticker.** Ten vegetables across three mandis, modal
   price and range per quintal, 7-day sparklines, search and mandi
-  filters, and a scrolling live bhav ticker that pauses on hover.
+  filters, and a scrolling bhav ticker that pauses on hover.
 - **Agent posting and verification.** Verified agents publish today's
   min / modal / max range per quintal, which updates the ticker, board
   and decision engine instantly. A simulated 3-step government ID
@@ -131,7 +133,7 @@ right. So every number in this app carries its evidence:
   rejected.
 - **Price entry in trading units.** Agents can post prices per quintal,
   per kg, per dozen (with an editable kg-per-dozen assumption shown in
-  the form), per panni of 15 kg or 12 kg, or a custom unit. A live
+  the form), per panni of 15 kg or 12 kg, or a custom unit. An immediate
   preview shows the converted ₹ per quintal, storage stays per quintal,
   the abnormal-price guard runs after conversion, and the price card
   notes the original unit (for example "₹45 per kg se dala gaya").
@@ -151,6 +153,35 @@ right. So every number in this app carries its evidence:
   are lazy-loaded, and each of the 14 language dictionaries is its own
   chunk loaded on demand (only Hindi + English ship upfront), so the
   first screen stays lean on slow networks.
+
+- **Farmer tools.** Star favourites, a Pasandida filter, WhatsApp price and
+  decision sharing, CSV download, device-only price alerts, preferred
+  village, suspicious-price reporting and a plain-language help centre with
+  official AGMARKNET, e-NAM, data.gov.in and IMD links.
+- **Agent Desk transparency.** Every non-recommended mandi gets a one-line
+  why-not explanation. The last five decisions are saved on the device and
+  can be cleared.
+- **Agent submissions.** Agents see their posted prices with fresh, stale or
+  expired status, a warning after six hours, and correct/repost prefill.
+- **Government data, honestly.** A user can paste their own free
+  data.gov.in API key to fetch Chhattisgarh mandi prices from the AGMARKNET
+  resource. The key stays in localStorage on that device and is sent only to
+  api.data.gov.in. No key, an invalid key, a network failure or empty records
+  each show a clear state; official prices are never fabricated. See
+  [API.md](API.md) for registration, licensing and source notes.
+
+## Product documents
+
+- [PRD.md](PRD.md): users, five pillars and trust rules.
+- [FEATURES.md](FEATURES.md): P0, P1 and P2 inventory.
+- [ARCHITECTURE.md](ARCHITECTURE.md): current and production architecture.
+- [DATABASE.md](DATABASE.md): production schema plan.
+- [API.md](API.md): data.gov.in and AGMARKNET integration.
+- [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): visual and interaction rules.
+- [SECURITY.md](SECURITY.md): privacy, verification and DPDP notes.
+- [TESTING.md](TESTING.md): commands and coverage.
+- [ROADMAP.md](ROADMAP.md): pilot to scale phases.
+- [AI_RULES.md](AI_RULES.md): deterministic calculation and no fabricated prices.
 
 ## Architecture: today vs production
 
@@ -187,7 +218,7 @@ right. So every number in this app carries its evidence:
    explainable cost breakdown, spoilage risk and what-if analysis.
    (Done in this build.)
 3. **Real integration.** Backend, database, real agent onboarding,
-   maps/distance and weather data, live rate publishing from mandis.
+   maps/distance and weather data, verified rate publishing from mandis.
 4. **AI and regional access.** Voice-first access in more dialects,
    spoken daily summary, price alerts, and AI explanations of the
    deterministic decision in simple local language.

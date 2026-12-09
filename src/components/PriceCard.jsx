@@ -2,6 +2,9 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatDisplayDate, formatINR, getChangePercent } from '../utils/format'
 import {
   ArrowDownRightIcon,
+  FlagIcon,
+  ShareIcon,
+  StarIcon,
   ArrowRightIcon,
   ArrowUpRightIcon,
   CalendarIcon,
@@ -10,9 +13,19 @@ import {
 } from './Icons'
 import Ltr from './Ltr'
 import QuoteSource from './QuoteSource'
+import { buildPriceShareText, whatsappShareUrl } from '../utils/productTools'
 import Sparkline from './Sparkline'
 
-export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
+export default function PriceCard({
+  vegetable,
+  entry,
+  onAnalyzeInTerminal,
+  isFavourite = false,
+  onToggleFavourite,
+  onReportPrice,
+  reportCount = 0,
+  reportThanks = false,
+}) {
   const { t } = useLanguage()
   const pct = getChangePercent(entry)
   const isUp = pct > 0.04
@@ -50,6 +63,19 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           </div>
         </div>
 
+        <div className="flex items-center gap-1 shrink-0">
+        {onToggleFavourite ? (
+          <button
+            type="button"
+            onClick={() => onToggleFavourite(vegetable.id, entry.mandi)}
+            aria-pressed={isFavourite}
+            aria-label={t(isFavourite ? 'fav.remove' : 'fav.add')}
+            title={t(isFavourite ? 'fav.remove' : 'fav.add')}
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-[#E8590C] hover:border-[#E8590C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            <StarIcon className="w-5 h-5" filled={isFavourite} />
+          </button>
+        ) : null}
         <span
           className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-[4px] border font-mono text-xs font-semibold tabular-nums shrink-0 ${badgeTone}`}
         >
@@ -62,6 +88,7 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           )}
           <Ltr>{formatChangePct(pct)}</Ltr>
         </span>
+        </div>
       </div>
 
       <div className="mt-3 pt-3 border-t border-[#E4E7EC] flex flex-wrap items-center justify-between gap-3">
@@ -108,19 +135,34 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
         <QuoteSource entry={entry} />
 
         <div className="flex items-center gap-2 shrink-0">
-          {entry.isDemo ? (
-            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-mono font-semibold text-[10px]">
-              DEMO
-            </span>
-          ) : (
-            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#0B3D2E] text-white font-mono font-semibold text-[10px]">
-              LIVE
-            </span>
-          )}
+          <span className={`px-1.5 py-0.5 rounded-[4px] border font-mono font-semibold text-[10px] ${entry.source === 'govt' ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]' : entry.isDemo ? 'bg-[#FFF1E6] text-[#101828] border-[#E8590C]/40' : 'bg-[#F7F8F7] text-[#0B3D2E] border-[#0B3D2E]/40'}`}>
+            {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
+          </span>
           <span className="inline-flex items-center gap-1 text-[#475467] font-mono tabular-nums">
             <CalendarIcon className="w-3 h-3" />
             <Ltr>{formatDisplayDate(entry.date)}</Ltr>
           </span>
+          <a
+            href={whatsappShareUrl(buildPriceShareText({ vegetable, entry }))}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t('board.shareWhatsApp')}
+            title={t('board.shareWhatsApp')}
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#0B3D2E] hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            <ShareIcon className="w-4 h-4" />
+          </a>
+          {onReportPrice ? (
+            <button
+              type="button"
+              onClick={() => onReportPrice(entry)}
+              aria-label={t('board.reportPrice')}
+              title={t('board.reportPrice')}
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#475467] hover:border-[#B91C1C] hover:text-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              <FlagIcon className="w-4 h-4" />
+            </button>
+          ) : null}
           {onAnalyzeInTerminal ? (
             <button
               type="button"
@@ -133,6 +175,11 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           ) : null}
         </div>
       </div>
+      {reportThanks || reportCount > 0 ? (
+        <p role="status" aria-live="polite" className="mt-2 text-[11px] font-medium text-[#475467]">
+          {reportThanks ? t('board.reportThanks') : ''}{reportCount > 0 ? ` ${t('board.reportCount', { count: reportCount })}` : ''}
+        </p>
+      ) : null}
     </article>
   )
 }

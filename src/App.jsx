@@ -2,13 +2,20 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import AajKeBhavBoard from './components/AajKeBhavBoard'
 import BhavDaaloForm from './components/BhavDaaloForm'
 import Header from './components/Header'
-import LiveTicker from './components/LiveTicker'
+import PriceTicker from './components/PriceTicker'
 import NotificationsPanel from './components/NotificationsPanel'
 import MandiCompare from './components/MandiCompare'
 import RoleEntry from './components/RoleEntry'
 import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
 import { getChangePercent } from './utils/format'
+import {
+  addAgentSubmission,
+  loadAgentSubmissions,
+  loadPreferredPlace,
+  saveAgentSubmissions,
+  savePreferredPlace,
+} from './utils/productTools'
 import { tabsForRole } from './utils/roles'
 import {
   AVAILABILITY_EVENT,
@@ -42,6 +49,7 @@ const CONTRAST_KEY = 'mandi_bhav_contrast'
 
 const Analysis = lazy(() => import('./components/Analysis'))
 const AgentDirectory = lazy(() => import('./components/AgentDirectory'))
+const HelpCentre = lazy(() => import('./components/HelpCentre'))
 const AgentTerminal = lazy(() => import('./components/AgentTerminal'))
 const VerifyAgent = lazy(() => import('./components/VerifyAgent'))
 const VoiceAgent = lazy(() => import('./components/VoiceAgent'))
@@ -118,6 +126,27 @@ export default function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [badgeClearedAt, setBadgeClearedAt] = useState(0)
   const [prefillVegetableId, setPrefillVegetableId] = useState(null)
+  const [prefillSubmission, setPrefillSubmission] = useState(null)
+  const [preferredPlace, setPreferredPlace] = useState(() => loadPreferredPlace())
+  const [helpOpen, setHelpOpen] = useState(false)
+  const [agentSubmissions, setAgentSubmissions] = useState(() => {
+    const saved = loadAgentSubmissions()
+    if (saved.length > 0) return saved
+    return quotes
+      .filter((quote) => !quote.isDemo)
+      .map((quote) => ({
+        id: `existing-${quote.id}-${quote.updatedAt}`,
+        vegetableId: quote.vegetableId,
+        vegetableLabel: quote.vegetableId,
+        mandi: quote.mandi,
+        minPrice: quote.minPrice,
+        modalPrice: quote.modalPrice,
+        maxPrice: quote.maxPrice,
+        agentName: quote.agentName,
+        date: quote.date,
+        submittedAt: quote.updatedAt,
+      }))
+  })
   const [textScale, setTextScale] = useState(() => loadTextScale())
   const [highContrast, setHighContrast] = useState(() => loadContrast())
   const [isOnline, setIsOnline] = useState(() =>
@@ -293,6 +322,13 @@ export default function App() {
     const { nextQuotes } = upsertQuote(quotes, submission)
     setQuotes(nextQuotes)
     const veg = allVegetables.find((v) => v.id === submission.vegetableId)
+    const nextSubmissions = addAgentSubmission(agentSubmissions, {
+      ...submission,
+      vegetableLabel: veg ? `${veg.hindi} / ${veg.english}` : submission.vegetableId,
+    })
+    setAgentSubmissions(nextSubmissions)
+    saveAgentSubmissions(nextSubmissions)
+    setPrefillSubmission(null)
     setJustPublished({
       vegLabel: veg ? `${veg.hindi} / ${veg.english}` : submission.vegetableId,
       mandi: submission.mandi,
@@ -366,8 +402,9 @@ export default function App() {
           onToggleContrast={() => setHighContrast((v) => !v)}
           unreadNotifications={badgeCount}
           onOpenNotifications={handleOpenNotifications}
+          onOpenHelp={() => setHelpOpen(true)}
         />
-        <LiveTicker quotes={quotes} />
+        <PriceTicker quotes={quotes} />
       </div>
 
       <main
@@ -400,6 +437,7 @@ export default function App() {
             onOriginChange={setTerminalOriginId}
             runSignal={terminalRunSignal}
             onOpenBoardForVeg={handleOpenBoardForVeg}
+            preferredPlace={preferredPlace}
           />
           </Suspense>
         ) : null}
@@ -413,10 +451,11 @@ export default function App() {
             onSelectMandi={setSelectedMandi}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
-            justPublished={null}
-            onDismissPublished={() => setJustPublished(null)}
             onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
             onSubmitAvailability={role === 'farmer' ? handleSubmitAvailability : undefined}
+            role={role}
+            preferredPlace={preferredPlace}
+            onPreferredPlaceChange={(place) => setPreferredPlace(savePreferredPlace(place))}
           />
         ) : null}
 
@@ -455,6 +494,13 @@ export default function App() {
             onAddMandi={handleAddMandi}
             onAddVegetable={handleAddVegetable}
             prefillVegetableId={prefillVegetableId}
+            prefillSubmission={prefillSubmission}
+            submissions={agentSubmissions}
+            onCorrectSubmission={(submission) => {
+              setPrefillSubmission(submission)
+              navigateTab('post')
+              window.scrollTo({ top: 0, behavior: 'instant' })
+            }}
             agentProfile={agentProfile}
             justPublished={justPublished}
             onDismissPublished={() => setJustPublished(null)}
@@ -490,9 +536,22 @@ export default function App() {
       <footer className="border-t border-[#E4E7EC] bg-[#FFFFFF] py-3 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#475467]">
           <span>{t('footer.demo')}</span>
+          <button
+            type="button"
+            onClick={() => setHelpOpen(true)}
+            className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            {t('common.help')}
+          </button>
           <span className="font-mono text-[11px] text-[#475467]">{t('footer.rates')}</span>
         </div>
       </footer>
+
+      {helpOpen ? (
+        <Suspense fallback={null}>
+          <HelpCentre onClose={() => setHelpOpen(false)} />
+        </Suspense>
+      ) : null}
 
       {role === 'farmer' ? (
         <Suspense fallback={null}>

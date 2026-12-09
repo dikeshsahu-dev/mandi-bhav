@@ -1,10 +1,22 @@
+import { Suspense, lazy, useMemo, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatINR } from '../utils/format'
 import { CloseIcon, SearchIcon, SlidersIcon } from './Icons'
 import Ltr from './Ltr'
 import AvailabilityForm from './AvailabilityForm'
+import BoardTools from './BoardTools'
+import {
+  addSuspiciousReport,
+  favouriteKey,
+  loadFavourites,
+  loadSuspiciousReports,
+  saveFavourites,
+  saveSuspiciousReports,
+  toggleFavourite,
+} from '../utils/productTools'
 import MarketStrip from './MarketStrip'
 import PriceCard from './PriceCard'
+
+const GovDataPanel = lazy(() => import('./GovDataPanel'))
 
 export default function AajKeBhavBoard({
   quotes,
@@ -14,12 +26,17 @@ export default function AajKeBhavBoard({
   onSelectMandi,
   searchQuery,
   onSearchChange,
-  justPublished,
-  onDismissPublished,
   onAnalyzeInTerminal,
   onSubmitAvailability,
+  role,
+  preferredPlace,
+  onPreferredPlaceChange,
 }) {
   const { t } = useLanguage()
+  const [favourites, setFavourites] = useState(() => loadFavourites())
+  const [favouritesOnly, setFavouritesOnly] = useState(false)
+  const [reports, setReports] = useState(() => loadSuspiciousReports())
+  const [reportedQuoteId, setReportedQuoteId] = useState(null)
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
   const matchingVegetables = vegetables.filter((veg) => {
@@ -32,7 +49,7 @@ export default function AajKeBhavBoard({
     )
   })
 
-  const cards = matchingVegetables
+  const allCards = matchingVegetables
     .map((veg) => {
       const vegQuotes = quotes.filter((q) => q.vegetableId === veg.id)
       if (selectedMandi === 'All') {
@@ -52,38 +69,47 @@ export default function AajKeBhavBoard({
       }
     })
     .filter(Boolean)
+  const cards = useMemo(
+    () =>
+      favouritesOnly
+        ? allCards.filter(({ vegetable, entry }) =>
+            favourites.includes(favouriteKey(vegetable.id, entry.mandi)),
+          )
+        : allCards,
+    [allCards, favourites, favouritesOnly],
+  )
+
+  const handleToggleFavourite = (vegetableId, mandi) => {
+    const next = toggleFavourite(favourites, vegetableId, mandi)
+    setFavourites(next)
+    saveFavourites(next)
+  }
+
+  const handleReportPrice = (entry) => {
+    const next = addSuspiciousReport(reports, entry.id)
+    setReports(next)
+    saveSuspiciousReports(next)
+    setReportedQuoteId(entry.id)
+  }
 
   return (
     <section aria-label={t('board.heading')} className="space-y-4">
-      {justPublished ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
-        >
-          <div className="text-xs leading-relaxed">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFD8A8] block font-semibold">
-              BHAV PUBLISHED &middot; भाव अपडेट हुआ
-            </span>
-            <span className="mt-0.5 block">
-              {justPublished.vegLabel} ({justPublished.mandi}):{' '}
-              <strong className="font-mono tabular-nums">
-                <Ltr>{formatINR(justPublished.minPrice)}–{formatINR(justPublished.maxPrice)}</Ltr> {t('common.perQuintal')}
-              </strong>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={onDismissPublished}
-            aria-label={t('post.dismiss')}
-            className="p-1.5 rounded-[4px] text-white/80 hover:text-white hover:bg-[#083023] cursor-pointer shrink-0"
-          >
-            <CloseIcon className="w-4 h-4" />
-          </button>
-        </div>
-      ) : null}
-
       <MarketStrip quotes={quotes} />
+
+      <BoardTools
+        role={role}
+        quotes={quotes}
+        vegetables={vegetables}
+        mandis={mandis}
+        favouritesOnly={favouritesOnly}
+        onToggleFavouritesOnly={() => setFavouritesOnly((value) => !value)}
+        preferredPlace={preferredPlace}
+        onPreferredPlaceChange={onPreferredPlaceChange}
+      />
+
+      <Suspense fallback={null}>
+        <GovDataPanel />
+      </Suspense>
 
       {onSubmitAvailability ? (
         <AvailabilityForm onSubmitAvailability={onSubmitAvailability} />
@@ -124,7 +150,10 @@ export default function AajKeBhavBoard({
             {searchQuery ? (
               <button
                 type="button"
-                onClick={() => onSearchChange('')}
+                onClick={() => {
+                onSearchChange('')
+                setFavouritesOnly(false)
+              }}
                 aria-label={t('board.clearSearch')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[4px] text-[#475467] hover:text-[#101828] cursor-pointer"
               >
@@ -163,7 +192,7 @@ export default function AajKeBhavBoard({
         <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center space-y-2.5">
           <span className="section-label block">{t('board.noMatch')}</span>
           <p className="font-serif text-lg font-bold text-[#101828]">
-            {t('board.noMatch')} &ldquo;{searchQuery}&rdquo;
+            {favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}
           </p>
           <p className="text-xs text-[#475467] max-w-md mx-auto">
             {t('board.noMatchHint')}
@@ -171,7 +200,10 @@ export default function AajKeBhavBoard({
           <div className="pt-1">
             <button
               type="button"
-              onClick={() => onSearchChange('')}
+              onClick={() => {
+                onSearchChange('')
+                setFavouritesOnly(false)
+              }}
               className="inline-flex items-center min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
               {t('board.showAll')}
@@ -186,6 +218,11 @@ export default function AajKeBhavBoard({
               vegetable={vegetable}
               entry={entry}
               onAnalyzeInTerminal={onAnalyzeInTerminal}
+              isFavourite={favourites.includes(favouriteKey(vegetable.id, entry.mandi))}
+              onToggleFavourite={handleToggleFavourite}
+              onReportPrice={handleReportPrice}
+              reportCount={reports[entry.id] || 0}
+              reportThanks={reportedQuoteId === entry.id}
             />
           ))}
         </div>
