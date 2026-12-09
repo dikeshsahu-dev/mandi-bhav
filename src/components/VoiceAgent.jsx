@@ -1,0 +1,443 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { findAgentByPlace, findAgentForMandi, phoneDigits } from '../data/agents'
+import { DISPATCH_ORIGINS, VEGETABLES } from '../data/seedData'
+import { useLanguage } from '../i18n/LanguageContext'
+import { analyzeMandiLot } from '../utils/agentEngine'
+import { getChangePercent, getMidPrice } from '../utils/format'
+import { parseVoiceIntent } from '../utils/voiceIntent'
+import { CloseIcon, MicIcon, PhoneIcon, VolumeIcon } from './Icons'
+
+function getRecognitionCtor() {
+  if (typeof window === 'undefined') return null
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null
+}
+
+function formatSpokenNumber(value) {
+  return Math.round(Number(value) || 0).toLocaleString('en-IN')
+}
+
+export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavigateTab }) {
+  const { t, language, languageMeta } = useLanguage()
+  const [open, setOpen] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [speaking, setSpeaking] = useState(false)
+  const [transcript, setTranscript] = useState('')
+  const [reply, setReply] = useState('')
+  const [callAgent, setCallAgent] = useState(null)
+  const [typed, setTyped] = useState('')
+  const [notice, setNotice] = useState('')
+
+  const activeRef = useRef(false)
+  const recognitionRef = useRef(null)
+  const noSpeechCountRef = useRef(0)
+  const tRef = useRef(t)
+  const speechLangRef = useRef(languageMeta.speech)
+  const languageRef = useRef(language)
+  const quotesRef = useRef(quotes)
+
+  tRef.current = t
+  speechLangRef.current = languageMeta.speech
+  languageRef.current = language
+  quotesRef.current = quotes
+
+  const recognitionSupported = Boolean(getRecognitionCtor())
+  const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window
+
+  const speak = useCallback(
+    (text) =>
+      new Promise((resolve) => {
+        if (!ttsSupported || !text) {
+          resolve()
+          return
+        }
+        const synth = window.speechSynthesis
+        synth.cancel()
+        const utterance = new SpeechSynthesisUtterance(text)
+        utterance.lang = speechLangRef.current
+        utterance.rate = 0.95
+        const voices = synth.getVoices()
+        const voice =
+          voices.find((v) => v.lang === speechLangRef.current) ||
+          voices.find((v) => v.lang?.startsWith(speechLangRef.current.split('-')[0]))
+        if (voice) utterance.voice = voice
+        let settled = false
+        const done = () => {
+          if (settled) return
+          settled = true
+          setSpeaking(false)
+          resolve()
+        }
+        utterance.onend = done
+        utterance.onerror = done
+        setSpeaking(true)
+        synth.speak(utterance)
+        // Safety net: some browsers never fire onend for long text.
+        window.setTimeout(done, Math.max(4000, text.length * 220))
+      }),
+    [ttsSupported],
+  )
+
+  const listenOnce = useCallback(
+    () =>
+      new Promise((resolve) => {
+        const Ctor = getRecognitionCtor()
+        if (!Ctor) {
+          resolve({ error: 'unsupported' })
+          return
+        }
+        const recognition = new Ctor()
+        recognitionRef.current = recognition
+        recognition.lang = speechLangRef.current
+        recognition.interimResults = false
+        recognition.maxAlternatives = 1
+        recognition.continuous = false
+        let settled = false
+        const done = (result) => {
+          if (settled) return
+          settled = true
+          setListening(false)
+          resolve(result)
+        }
+        recognition.onresult = (event) => {
+          const text = event.results?.[0]?.[0]?.transcript || ''
+          done({ transcript: text })
+        }
+        recognition.onerror = (event) => {
+          done({ error: event.error || 'no-speech' })
+        }
+        recognition.onend = () => {
+          done({ error: 'no-speech' })
+        }
+        setListening(true)
+        try {
+          recognition.start()
+        } catch {
+          done({ error: 'no-speech' })
+        }
+      }),
+    [],
+  )
+
+  const vegDisplayName = useCallback((veg) => {
+    const lang = languageRef.current
+    if (lang === 'en') return veg.english
+    if (['hi', 'cg', 'mr'].includes(lang)) return veg.hindiDevanagari
+    return veg.hindi
+  }, [])
+
+  const processQuestion = useCallback(
+    (question) => {
+      const translate = tRef.current
+      const intent = parseVoiceIntent(question)
+      setCallAgent(null)
+
+      if (intent.type === 'greeting') {
+        return translate('voice.greeting')
+      }
+      if (intent.type === 'help') {
+        return translate('voice.help')
+      }
+      if (intent.type === 'navigate') {
+        onNavigateTab(intent.target)
+        return translate('voice.opening', { screen: translate(`tab.${intent.target}`) })
+      }
+      if (intent.type === 'agentNumber') {
+        const agent = intent.place
+          ? findAgentByPlace(intent.place)
+          : intent.mandi
+            ? findAgentForMandi(intent.mandi)
+            : null
+        if (agent) {
+          setCallAgent(agent)
+          return translate('voice.agentReply', {
+            place: agent.place,
+            name: agent.name,
+            phone: phoneDigits(agent.phone).split('').join(' '),
+          })
+        }
+        onNavigateTab('directory')
+        return translate('voice.agentNotFound')
+      }
+      if (intent.type === 'sell') {
+        const veg = VEGETABLES.find((v) => v.id === intent.vegetableId)
+        const qty = intent.quantity || 25
+        const result = analyzeMandiLot({
+          quotes: quotesRef.current,
+          vegetableId: intent.vegetableId,
+          lotQuintals: qty,
+          originId: DISPATCH_ORIGINS[0].id,
+        })
+        if (veg && result) {
+          onShowTerminal(intent.vegetableId, qty)
+          return translate('voice.sellReply', {
+            qty,
+            veg: vegDisplayName(veg),
+            mandi: result.best.mandi,
+            netPerQ: formatSpokenNumber(result.best.netPerQuintal),
+            total: formatSpokenNumber(result.best.netRealization),
+          })
+        }
+        return translate('voice.notUnderstood')
+      }
+      if (intent.type === 'price') {
+        const veg = VEGETABLES.find((v) => v.id === intent.vegetableId)
+        const vegQuotes = quotesRef.current.filter(
+          (q) => q.vegetableId === intent.vegetableId,
+        )
+        const entry = intent.mandi
+          ? vegQuotes.find((q) => q.mandi === intent.mandi)
+          : [...vegQuotes].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0]
+        if (veg && entry) {
+          const modal = Math.round(getMidPrice(entry.minPrice, entry.maxPrice))
+          const pct = getChangePercent(entry)
+          const trend =
+            pct > 0.04
+              ? translate('voice.trendUp', { pct: Math.abs(pct).toFixed(1) })
+              : pct < -0.04
+                ? translate('voice.trendDown', { pct: Math.abs(pct).toFixed(1) })
+                : translate('voice.trendSteady')
+          onShowBoard(veg.hindi, entry.mandi)
+          return translate('voice.priceReply', {
+            veg: vegDisplayName(veg),
+            mandi: entry.mandi,
+            modal: formatSpokenNumber(modal),
+            min: formatSpokenNumber(entry.minPrice),
+            max: formatSpokenNumber(entry.maxPrice),
+            trend,
+          })
+        }
+        return translate('voice.notUnderstood')
+      }
+      return translate('voice.notUnderstood')
+    },
+    [onNavigateTab, onShowBoard, onShowTerminal, vegDisplayName],
+  )
+
+  const stopConversation = useCallback(() => {
+    activeRef.current = false
+    setListening(false)
+    setSpeaking(false)
+    try {
+      recognitionRef.current?.abort()
+    } catch {
+      // Recognition already stopped
+    }
+    if (ttsSupported) window.speechSynthesis.cancel()
+  }, [ttsSupported])
+
+  const startConversation = useCallback(async () => {
+    setOpen(true)
+    setNotice('')
+    if (!recognitionSupported) {
+      setNotice(tRef.current('voice.unsupported'))
+      const greeting = tRef.current('voice.greeting')
+      setReply(greeting)
+      await speak(greeting)
+      return
+    }
+    if (activeRef.current) return
+    activeRef.current = true
+    noSpeechCountRef.current = 0
+    const greeting = tRef.current('voice.greeting')
+    setReply(greeting)
+    await speak(greeting)
+
+    while (activeRef.current) {
+      const result = await listenOnce()
+      if (!activeRef.current) break
+
+      if (result.error === 'not-allowed' || result.error === 'service-not-allowed') {
+        setNotice(tRef.current('voice.micDenied'))
+        setReply(tRef.current('voice.micDenied'))
+        activeRef.current = false
+        break
+      }
+      if (result.error || !result.transcript?.trim()) {
+        noSpeechCountRef.current += 1
+        const guidance = tRef.current('voice.noSpeech')
+        setReply(guidance)
+        await speak(guidance)
+        if (noSpeechCountRef.current >= 2) {
+          activeRef.current = false
+          break
+        }
+        continue
+      }
+
+      noSpeechCountRef.current = 0
+      setTranscript(result.transcript)
+      const answer = processQuestion(result.transcript)
+      setReply(answer)
+      await speak(answer)
+    }
+    setListening(false)
+  }, [listenOnce, processQuestion, recognitionSupported, speak])
+
+  const handleMicButton = () => {
+    if (open && activeRef.current) {
+      stopConversation()
+      setOpen(false)
+      return
+    }
+    if (open && !activeRef.current) {
+      startConversation()
+      return
+    }
+    startConversation()
+  }
+
+  const handleTypedSubmit = async (e) => {
+    e.preventDefault()
+    const question = typed.trim()
+    if (!question) return
+    setTyped('')
+    setTranscript(question)
+    const answer = processQuestion(question)
+    setReply(answer)
+    await speak(answer)
+  }
+
+  useEffect(
+    () => () => {
+      activeRef.current = false
+      try {
+        recognitionRef.current?.abort()
+      } catch {
+        // Recognition already stopped
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    },
+    [],
+  )
+
+  return (
+    <>
+      {open ? (
+        <div
+          role="dialog"
+          aria-label={t('voice.title')}
+          className="fixed bottom-24 right-4 sm:right-5 z-40 w-[min(92vw,384px)] bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden"
+        >
+          <div className="bg-[#0B3D2E] text-white px-4 py-3 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-2 font-semibold text-sm">
+              <VolumeIcon className="w-4 h-4 text-[#E8590C]" />
+              {t('voice.title')}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                stopConversation()
+                setOpen(false)
+              }}
+              aria-label={t('post.dismiss')}
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              <CloseIcon className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="p-4 space-y-3 max-h-[62vh] overflow-y-auto">
+            {listening ? (
+              <p
+                role="status"
+                className="inline-flex items-center gap-2 text-base font-semibold text-[#0B3D2E]"
+              >
+                <span
+                  className="voice-listening-dot w-3 h-3 rounded-full bg-[#E8590C] shrink-0"
+                  aria-hidden="true"
+                />
+                {t('voice.listening')}
+              </p>
+            ) : null}
+
+            {notice ? (
+              <p role="alert" className="text-sm text-[#B91C1C] leading-relaxed">
+                {notice}
+              </p>
+            ) : null}
+
+            {transcript ? (
+              <div>
+                <span className="section-label block">{t('voice.youSaid')}</span>
+                <p className="text-lg font-medium text-[#101828] leading-snug mt-1">
+                  {transcript}
+                </p>
+              </div>
+            ) : null}
+
+            {reply ? (
+              <div aria-live="polite">
+                <span className="section-label block">{t('voice.agentSays')}</span>
+                <p className="text-lg text-[#101828] leading-relaxed mt-1">{reply}</p>
+              </div>
+            ) : null}
+
+            {callAgent ? (
+              <a
+                href={`tel:+91${phoneDigits(callAgent.phone)}`}
+                aria-label={`${t('voice.callNow')}: ${callAgent.name}, ${callAgent.phone}`}
+                className="min-h-[56px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              >
+                <PhoneIcon className="w-5 h-5" />
+                <span>
+                  {t('voice.callNow')}: {callAgent.name} · {callAgent.phone}
+                </span>
+              </a>
+            ) : null}
+
+            <div className="bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] p-3">
+              <ul className="text-sm text-[#475467] space-y-1 leading-relaxed">
+                <li>{t('voice.example1')}</li>
+                <li>{t('voice.example2')}</li>
+                <li>{t('voice.example3')}</li>
+              </ul>
+            </div>
+
+            <form onSubmit={handleTypedSubmit} className="flex gap-2">
+              <label htmlFor="voice-typed-input" className="sr-only">
+                {t('voice.typePlaceholder')}
+              </label>
+              <input
+                id="voice-typed-input"
+                type="text"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                placeholder={t('voice.typePlaceholder')}
+                className="flex-1 min-w-0 min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              />
+              <button
+                type="submit"
+                className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              >
+                {t('voice.ask')}
+              </button>
+            </form>
+
+            {listening || speaking ? (
+              <button
+                type="button"
+                onClick={stopConversation}
+                className="w-full min-h-[48px] px-4 rounded-[6px] border border-[#B91C1C] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#B91C1C] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              >
+                {t('voice.stop')}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
+      <button
+        type="button"
+        onClick={handleMicButton}
+        aria-label={`${t('voice.title')}: ${t('voice.tapToTalk')}`}
+        aria-expanded={open}
+        title={`${t('voice.title')}: ${t('voice.tapToTalk')}`}
+        className={`fixed bottom-5 right-4 sm:right-5 z-40 w-16 h-16 min-w-[64px] min-h-[64px] rounded-full bg-[#E8590C] hover:bg-[#C24E0A] text-white flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0B3D2E] ${
+          listening ? 'voice-listening-pulse' : ''
+        }`}
+      >
+        <MicIcon className="w-7 h-7" />
+      </button>
+    </>
+  )
+}

@@ -27,7 +27,7 @@ export default function Sparkline({ data = [], isPositive = true, isNeutral = fa
     .map((p) => `${p.x},${p.y}`)
     .join(' L ')} L ${lastPoint.x},${height - 1} Z`
 
-  const strokeColor = isNeutral ? '#78716C' : isPositive ? '#15803D' : '#B91C1C'
+  const strokeColor = isNeutral ? '#475467' : isPositive ? '#15803D' : '#B91C1C'
 
   return (
     <div className="flex flex-col items-end">
@@ -55,7 +55,7 @@ export default function Sparkline({ data = [], isPositive = true, isNeutral = fa
           strokeWidth="1.25"
         />
       </svg>
-      <span className="font-mono text-[10px] text-[#78716C] tabular-nums leading-none mt-1">
+      <span className="font-mono text-[10px] text-[#475467] tabular-nums leading-none mt-1">
         7d: {formatINR(min)}–{formatINR(max)}
       </span>
     </div>

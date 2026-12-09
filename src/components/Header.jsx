@@ -1,4 +1,6 @@
+import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct } from '../utils/format'
+import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
   PlusSquareIcon,
   RotateCcwIcon,
@@ -6,19 +8,26 @@ import {
   ShieldCheckIcon,
   TerminalIcon,
   TrendLineIcon,
+  UsersIcon,
   WifiIcon,
   WifiOffIcon,
 } from './Icons'
 
-const TABS = [
-  { id: 'terminal', label: 'Agent Desk', icon: TerminalIcon },
-  { id: 'board', label: 'Aaj ke Bhav', icon: TrendLineIcon },
-  { id: 'post', label: 'Bhav Daalo', icon: PlusSquareIcon },
-  { id: 'compare', label: 'Compare', icon: ScaleIcon },
-  { id: 'verify', label: 'Verify ID', icon: ShieldCheckIcon },
+const FARMER_TABS = [
+  { id: 'terminal', labelKey: 'tab.terminal', icon: TerminalIcon },
+  { id: 'board', labelKey: 'tab.board', icon: TrendLineIcon },
+  { id: 'compare', labelKey: 'tab.compare', icon: ScaleIcon },
+  { id: 'directory', labelKey: 'tab.directory', icon: UsersIcon },
+]
+
+const AGENT_TABS = [
+  { id: 'post', labelKey: 'tab.post', icon: PlusSquareIcon },
+  { id: 'verify', labelKey: 'tab.verify', icon: ShieldCheckIcon },
 ]
 
 export default function Header({
+  role,
+  onChangeRole,
   activeTab,
   onChangeTab,
   marketAvgChange,
@@ -27,8 +36,14 @@ export default function Header({
   isOnline,
   agentProfile,
   onResetDemo,
+  textScale,
+  onTextScale,
+  highContrast,
+  onToggleContrast,
 }) {
+  const { t } = useLanguage()
   const isUp = marketAvgChange >= 0
+  const tabs = role === 'agent' ? AGENT_TABS : FARMER_TABS
   const todayLabel = new Date().toLocaleDateString('en-IN', {
     day: '2-digit',
     month: 'short',
@@ -36,11 +51,11 @@ export default function Header({
   })
 
   return (
-    <header className="bg-[#14532D] text-white border-b border-[#0E3E22]">
+    <header className="bg-[#0B3D2E] text-white border-b border-[#06281D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 rounded-[4px] border border-white/25 bg-[#0F3F22] flex items-center justify-center shrink-0">
-            <TrendLineIcon className="w-5 h-5 text-[#D97706]" />
+          <div className="w-9 h-9 rounded-[4px] border border-white/25 bg-[#083023] flex items-center justify-center shrink-0">
+            <TrendLineIcon className="w-5 h-5 text-[#E8590C]" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -48,7 +63,7 @@ export default function Header({
                 Sabji ka Sensex
               </h1>
               {hasDemoEntries ? (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-[#D97706] text-[#FDE68A] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-[#E8590C] text-[#FFD8A8] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
                   DEMO
                 </span>
               ) : (
@@ -56,15 +71,19 @@ export default function Header({
                   LIVE
                 </span>
               )}
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-white/40 text-white font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
+                {role === 'agent' ? t('header.roleAgent') : t('header.roleFarmer')}
+              </span>
             </div>
             <p className="text-[11px] text-white/75 mt-1 tracking-wide">
-              Mandi Bhav Terminal &middot; सब्ज़ी का सेंसेक्स &middot; Bhilai &middot; Raipur &middot; Durg
+              Mandi Bhav Terminal &middot; सब्ज़ी का सेंसेक्स &middot; Bhilai &middot; Raipur
+              &middot; Durg
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#0F3F22] border border-white/15">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[4px] bg-[#083023] border border-white/15">
             <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-white/70">
               SABJI INDEX
             </span>
@@ -81,15 +100,19 @@ export default function Header({
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-white/25 text-[11px] font-mono text-white/90"
             title="Offline local storage enabled"
           >
-            {isOnline ? <WifiIcon className="w-3.5 h-3.5" /> : <WifiOffIcon className="w-3.5 h-3.5 text-[#FDE68A]" />}
-            <span>{isOnline ? 'OFFLINE READY' : 'OFFLINE'}</span>
+            {isOnline ? (
+              <WifiIcon className="w-3.5 h-3.5" />
+            ) : (
+              <WifiOffIcon className="w-3.5 h-3.5 text-[#FFD8A8]" />
+            )}
+            <span>{isOnline ? t('header.offlineReady') : t('header.offline')}</span>
           </span>
 
-          {agentProfile?.isVerified ? (
+          {role === 'agent' && agentProfile?.isVerified ? (
             <button
               type="button"
               onClick={() => onChangeTab('verify')}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#D97706] hover:bg-[#B45309] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] bg-[#E8590C] hover:bg-[#C24E0A] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <ShieldCheckIcon className="w-3.5 h-3.5" />
               <span>{agentProfile.agentName}</span>
@@ -100,11 +123,11 @@ export default function Header({
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-white/30 hover:bg-[#0F3F22] text-white text-[11px] font-mono transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border border-white/30 hover:bg-[#083023] text-white text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               title="Reset rates to sample demo data"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
-              <span>Reset Demo</span>
+              <span>{t('header.resetDemo')}</span>
             </button>
           ) : null}
 
@@ -114,12 +137,30 @@ export default function Header({
         </div>
       </div>
 
-      <nav
-        aria-label="Terminal workspace tabs"
-        className="border-t border-white/15 bg-[#0F3F22]"
-      >
+      <div className="bg-[#FFFFFF] border-b border-[#E4E7EC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <LanguageSelect id="header-language-select" />
+          <div className="flex items-center gap-2 flex-wrap">
+            <AccessibilityControls
+              textScale={textScale}
+              onTextScale={onTextScale}
+              highContrast={highContrast}
+              onToggleContrast={onToggleContrast}
+            />
+            <button
+              type="button"
+              onClick={onChangeRole}
+              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              {t('header.changeRole')}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label={t('header.navLabel')} className="border-t border-white/15 bg-[#083023]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center overflow-x-auto gap-1">
-          {TABS.map((tab) => {
+          {tabs.map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
             return (
@@ -127,16 +168,17 @@ export default function Header({
                 key={tab.id}
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#14532D] ${
+                aria-current={active ? 'page' : undefined}
+                className={`inline-flex items-center gap-1.5 min-h-[48px] px-3.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#0B3D2E] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C] ${
                   active
-                    ? 'border-[#D97706] text-white bg-[#14532D]'
-                    : 'border-transparent text-white/70 hover:text-white hover:bg-[#14532D]/60'
+                    ? 'border-[#E8590C] text-white bg-[#0B3D2E]'
+                    : 'border-transparent text-white/70 hover:text-white hover:bg-[#0B3D2E]/60'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
-                <span>{tab.label}</span>
+                <span>{t(tab.labelKey)}</span>
                 {tab.id === 'verify' && agentProfile?.isVerified ? (
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]" aria-hidden="true" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#E8590C]" aria-hidden="true" />
                 ) : null}
               </button>
             )

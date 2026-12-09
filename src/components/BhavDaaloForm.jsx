@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { MANDIS, VEGETABLES, getTodayISO } from '../data/seedData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { formatINR } from '../utils/format'
 import {
   AlertIcon,
   CalendarIcon,
   CheckIcon,
+  CloseIcon,
   MapPinIcon,
   ShieldCheckIcon,
   UserIcon,
@@ -13,9 +15,12 @@ import {
 export default function BhavDaaloForm({
   quotes,
   agentProfile,
+  justPublished,
+  onDismissPublished,
   onSubmitQuote,
   onGoVerify,
 }) {
+  const { t } = useLanguage()
   const [agentName, setAgentName] = useState(agentProfile?.agentName || '')
   const [vegetableId, setVegetableId] = useState(VEGETABLES[0].id)
   const [mandi, setMandi] = useState(agentProfile?.mandi || MANDIS[0])
@@ -78,24 +83,50 @@ export default function BhavDaaloForm({
 
   return (
     <section aria-label="Bhav Daalo form" className="max-w-2xl mx-auto space-y-4">
-      <div className="bg-[#FFFFFF] border border-[#E5DFD3] rounded-[6px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
         <span className="section-label block">BHAV DAALO · भाव डालो</span>
-        <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#14532D] mt-1">
-          Submit Wholesale Mandi Quote
+        <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
+          {t('post.heading')}
         </h2>
-        <p className="text-xs text-[#78716C] mt-1">
-          Publish today&apos;s wholesale range in ₹ per quintal. Updates the live ticker, market board, and Mandi Agent calculations immediately.
-        </p>
+        <p className="text-xs text-[#475467] mt-1">{t('post.sub')}</p>
       </div>
 
+      {justPublished ? (
+        <div
+          role="status"
+          className="bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
+        >
+          <div className="text-sm leading-relaxed">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFD8A8] block font-semibold">
+              {t('post.publishedTitle')}
+            </span>
+            <span className="mt-0.5 block">
+              {t('post.publishedBody', {
+                veg: justPublished.vegLabel,
+                mandi: justPublished.mandi,
+                range: `${formatINR(justPublished.minPrice)}–${formatINR(justPublished.maxPrice)}`,
+              })}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onDismissPublished}
+            aria-label={t('post.dismiss')}
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            <CloseIcon className="w-4 h-4" />
+          </button>
+        </div>
+      ) : null}
+
       {agentProfile?.isVerified ? (
-        <div className="bg-[#14532D] text-white rounded-[6px] p-4 border border-[#0E3E22] flex items-center justify-between gap-3">
+        <div className="bg-[#0B3D2E] text-white rounded-[6px] p-4 border border-[#06281D] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-[4px] bg-[#0F3F22] border border-white/20 flex items-center justify-center shrink-0">
-              <ShieldCheckIcon className="w-5 h-5 text-[#D97706]" />
+            <div className="w-9 h-9 rounded-[4px] bg-[#083023] border border-white/20 flex items-center justify-center shrink-0">
+              <ShieldCheckIcon className="w-5 h-5 text-[#E8590C]" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wider font-semibold text-[#FDE68A]">
+              <p className="font-mono text-[10px] uppercase tracking-wider font-semibold text-[#FFD8A8]">
                 VERIFIED MANDI AGENT &middot; सत्यापित एजेंट
               </p>
               <p className="text-xs text-white font-medium mt-0.5 break-words">
@@ -104,17 +135,17 @@ export default function BhavDaaloForm({
               </p>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded-[4px] bg-[#D97706] text-white font-mono text-[10px] font-semibold shrink-0">
+          <span className="px-2 py-0.5 rounded-[4px] bg-[#E8590C] text-white font-mono text-[10px] font-semibold shrink-0">
             VERIFIED
           </span>
         </div>
       ) : (
-        <div className="bg-[#FEF3C7] border border-[#D97706] rounded-[6px] p-3.5 flex items-center justify-between gap-3">
+        <div className="bg-[#FFF1E6] border border-[#E8590C] rounded-[6px] p-3.5 flex items-center justify-between gap-3">
           <div className="flex items-start gap-2.5 min-w-0">
-            <AlertIcon className="w-4 h-4 text-[#D97706] mt-0.5 shrink-0" />
-            <div className="text-xs text-[#1C1917] leading-snug">
+            <AlertIcon className="w-4 h-4 text-[#E8590C] mt-0.5 shrink-0" />
+            <div className="text-xs text-[#101828] leading-snug">
               <span className="font-semibold block">Unverified Demo Mode</span>
-              <span className="text-[11px] text-[#78716C]">
+              <span className="text-[11px] text-[#475467]">
                 Quotes publish immediately; complete 3-step verification to carry a Verified badge.
               </span>
             </div>
@@ -122,7 +153,7 @@ export default function BhavDaaloForm({
           <button
             type="button"
             onClick={onGoVerify}
-            className="px-3 py-1.5 rounded-[6px] bg-[#14532D] hover:bg-[#0F3F22] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+            className="min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
           >
             Verify ID
           </button>
@@ -131,15 +162,15 @@ export default function BhavDaaloForm({
 
       <form
         onSubmit={handleSubmit}
-        className="bg-[#FFFFFF] rounded-[6px] border border-[#E5DFD3] p-5 space-y-4"
+        className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4"
         noValidate
       >
         <div>
           <label
             htmlFor="agent-name-input"
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#1C1917] mb-1.5"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5"
           >
-            <UserIcon className="w-3.5 h-3.5 text-[#14532D]" />
+            <UserIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
             <span>Agent Name &middot; एजेंट का नाम</span>
           </label>
           <input
@@ -148,13 +179,13 @@ export default function BhavDaaloForm({
             value={agentName}
             onChange={(e) => setAgentName(e.target.value)}
             placeholder="e.g. Rajesh Verma"
-            className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] text-sm font-medium text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+            className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           />
         </div>
 
         <div>
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-[#1C1917] mb-1.5">
-            <MapPinIcon className="w-3.5 h-3.5 text-[#14532D]" />
+          <span className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5">
+            <MapPinIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
             <span>Mandi &middot; मंडी चुनें</span>
           </span>
           <div className="grid grid-cols-3 gap-2">
@@ -165,10 +196,10 @@ export default function BhavDaaloForm({
                   key={m}
                   type="button"
                   onClick={() => setMandi(m)}
-                  className={`py-2.5 px-2 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`min-h-[48px] px-2 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
                     active
-                      ? 'bg-[#14532D] text-white border-[#14532D]'
-                      : 'bg-[#FAF7F0] text-[#1C1917] border-[#E5DFD3] hover:border-[#14532D]'
+                      ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
+                      : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
                   }`}
                 >
                   {m}
@@ -181,7 +212,7 @@ export default function BhavDaaloForm({
         <div>
           <label
             htmlFor="veg-select"
-            className="block text-xs font-semibold text-[#1C1917] mb-1.5"
+            className="block text-xs font-semibold text-[#101828] mb-1.5"
           >
             Commodity &middot; सब्ज़ी चुनें
           </label>
@@ -189,7 +220,7 @@ export default function BhavDaaloForm({
             id="veg-select"
             value={vegetableId}
             onChange={(e) => setVegetableId(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] text-sm font-medium text-[#1C1917] focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+            className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           >
             {VEGETABLES.map((veg) => (
               <option key={veg.id} value={veg.id}>
@@ -199,17 +230,17 @@ export default function BhavDaaloForm({
           </select>
 
           {currentQuote ? (
-            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#78716C]">
+            <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#475467]">
               <span>
                 Current {mandi} rate:{' '}
-                <strong className="font-mono text-[#14532D] tabular-nums">
+                <strong className="font-mono text-[#0B3D2E] tabular-nums">
                   {formatINR(currentQuote.minPrice)} – {formatINR(currentQuote.maxPrice)} per quintal
                 </strong>
               </span>
               <button
                 type="button"
                 onClick={handleUseCurrentAsHint}
-                className="font-mono font-semibold text-[#14532D] hover:underline cursor-pointer"
+                className="font-mono font-semibold text-[#0B3D2E] hover:underline cursor-pointer"
               >
                 Copy current
               </button>
@@ -221,7 +252,7 @@ export default function BhavDaaloForm({
           <div>
             <label
               htmlFor="min-price-input"
-              className="block text-xs font-semibold text-[#1C1917] mb-1.5"
+              className="block text-xs font-semibold text-[#101828] mb-1.5"
             >
               Min Price (₹ per quintal)
             </label>
@@ -235,14 +266,14 @@ export default function BhavDaaloForm({
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
               placeholder="e.g. 2400"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] font-mono text-base font-bold text-[#14532D] tabular-nums placeholder:text-[#78716C] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base font-bold text-[#0B3D2E] tabular-nums placeholder:text-[#475467] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
           </div>
 
           <div>
             <label
               htmlFor="max-price-input"
-              className="block text-xs font-semibold text-[#1C1917] mb-1.5"
+              className="block text-xs font-semibold text-[#101828] mb-1.5"
             >
               Max Price (₹ per quintal)
             </label>
@@ -256,7 +287,7 @@ export default function BhavDaaloForm({
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
               placeholder="e.g. 3200"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] font-mono text-base font-bold text-[#14532D] tabular-nums placeholder:text-[#78716C] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base font-bold text-[#0B3D2E] tabular-nums placeholder:text-[#475467] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
           </div>
         </div>
@@ -264,9 +295,9 @@ export default function BhavDaaloForm({
         <div>
           <label
             htmlFor="bhav-date-input"
-            className="flex items-center gap-1.5 text-xs font-semibold text-[#1C1917] mb-1.5"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5"
           >
-            <CalendarIcon className="w-3.5 h-3.5 text-[#14532D]" />
+            <CalendarIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
             <span>Date &middot; तारीख़</span>
           </label>
           <input
@@ -274,14 +305,14 @@ export default function BhavDaaloForm({
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] font-mono text-sm text-[#1C1917] tabular-nums focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+            className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           />
         </div>
 
         {error ? (
           <div
             role="alert"
-            className="bg-[#FAF7F0] border border-[#B91C1C] text-[#B91C1C] text-xs font-medium rounded-[4px] px-3 py-2.5"
+            className="bg-[#F7F8F7] border border-[#B91C1C] text-[#B91C1C] text-xs font-medium rounded-[4px] px-3 py-2.5"
           >
             {error}
           </div>
@@ -289,7 +320,7 @@ export default function BhavDaaloForm({
 
         <button
           type="submit"
-          className="w-full py-3 px-4 rounded-[6px] bg-[#14532D] hover:bg-[#0F3F22] active:bg-[#0B331B] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:ring-offset-2"
+          className="w-full min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] active:bg-[#052118] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
         >
           <CheckIcon className="w-4 h-4" />
           <span>Publish {selectedVeg.hindi} Bhav (per quintal)</span>

@@ -1,0 +1,187 @@
+import { useMemo, useState } from 'react'
+import { AGENTS, phoneDigits } from '../data/agents'
+import { MANDIS } from '../data/seedData'
+import { useLanguage } from '../i18n/LanguageContext'
+import {
+  MapPinIcon,
+  MessageCircleIcon,
+  PhoneIcon,
+  SearchIcon,
+  ShieldCheckIcon,
+} from './Icons'
+
+const PLACE_TYPE_KEYS = {
+  Gaon: 'directory.gaon',
+  Kasba: 'directory.kasba',
+  Shahar: 'directory.shahar',
+}
+
+export default function AgentDirectory() {
+  const { t } = useLanguage()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [selectedMandi, setSelectedMandi] = useState('All')
+
+  const filteredAgents = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase()
+    return AGENTS.filter((agent) => {
+      if (selectedMandi !== 'All' && agent.mandi !== selectedMandi) return false
+      if (!query) return true
+      return (
+        agent.name.toLowerCase().includes(query) ||
+        agent.place.toLowerCase().includes(query) ||
+        agent.mandi.toLowerCase().includes(query) ||
+        agent.specialization.toLowerCase().includes(query)
+      )
+    })
+  }, [searchQuery, selectedMandi])
+
+  return (
+    <section aria-label={t('directory.heading')} className="space-y-4">
+      <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
+        <div className="pb-3 border-b border-[#E4E7EC]">
+          <span className="section-label block">AGENT DIRECTORY · एजेंट सूची</span>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
+            {t('directory.heading')}
+          </h2>
+          <p className="text-xs text-[#475467] mt-0.5">{t('directory.sub')}</p>
+        </div>
+
+        <div className="pt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div className="md:col-span-6 relative">
+            <SearchIcon className="w-4 h-4 text-[#475467] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              inputMode="search"
+              role="searchbox"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('directory.searchPlaceholder')}
+              aria-label={t('directory.searchPlaceholder')}
+              className="w-full min-h-[48px] pl-9 pr-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
+            />
+          </div>
+
+          <div className="md:col-span-6 flex flex-wrap items-center gap-2 md:justify-end">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
+              {t('board.mandiFilter')}
+            </span>
+            {['All', ...MANDIS].map((mandi) => {
+              const active = selectedMandi === mandi
+              return (
+                <button
+                  key={mandi}
+                  type="button"
+                  onClick={() => setSelectedMandi(mandi)}
+                  aria-pressed={active}
+                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                    active
+                      ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
+                      : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+                  }`}
+                >
+                  {mandi === 'All' ? t('directory.allMandis') : mandi}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
+      <div
+        role="note"
+        className="bg-[#FFF1E6] border border-[#E8590C] rounded-[6px] px-4 py-3 text-xs text-[#101828]"
+      >
+        <strong className="font-mono uppercase tracking-wider text-[11px] mr-1.5">
+          DEMO:
+        </strong>
+        {t('directory.demoNote')}
+      </div>
+
+      {filteredAgents.length === 0 ? (
+        <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center">
+          <p className="text-sm font-medium text-[#101828]">{t('directory.noResults')}</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {filteredAgents.map((agent) => {
+            const digits = phoneDigits(agent.phone)
+            return (
+              <article
+                key={agent.id}
+                className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition-colors hover:border-[#0B3D2E]/40"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#101828] leading-tight">
+                      {agent.name}
+                    </h3>
+                    {agent.verified ? (
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#F7F8F7] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px] shrink-0">
+                        <ShieldCheckIcon className="w-3 h-3" />
+                        {t('directory.verified')}
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#475467] bg-[#F7F8F7] border border-[#E4E7EC] px-1.5 py-0.5 rounded-[4px] shrink-0">
+                        {t('directory.notVerified')}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-[#475467] mt-1.5 flex items-center gap-1.5 flex-wrap">
+                    <MapPinIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
+                    <span className="font-medium text-[#101828]">{agent.place}</span>
+                    <span>({t(PLACE_TYPE_KEYS[agent.placeType])})</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>
+                      {agent.mandi} {t('board.mandiFilter').replace(':', '')}
+                    </span>
+                  </p>
+                  <dl className="mt-3 space-y-1 text-xs">
+                    <div className="flex gap-1.5">
+                      <dt className="text-[#475467] shrink-0">
+                        {t('directory.specialization')}:
+                      </dt>
+                      <dd className="font-medium text-[#101828]">{agent.specialization}</dd>
+                    </div>
+                    <div className="flex gap-1.5">
+                      <dt className="text-[#475467] shrink-0">{t('directory.languages')}:</dt>
+                      <dd className="font-medium text-[#101828]">
+                        {agent.languages.join(', ')}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 font-mono text-base font-bold tracking-wide text-[#0B3D2E] tabular-nums">
+                    {agent.phone}
+                    <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-semibold text-[10px] align-middle">
+                      DEMO
+                    </span>
+                  </p>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#E4E7EC] grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:+91${digits}`}
+                    aria-label={`${t('directory.call')}: ${agent.name}, ${agent.phone}`}
+                    className="min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                  >
+                    <PhoneIcon className="w-4 h-4" />
+                    <span>{t('directory.call')}</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/91${digits}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp: ${agent.name}, ${agent.phone}`}
+                    className="min-h-[48px] px-3 rounded-[6px] border border-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                  >
+                    <MessageCircleIcon className="w-4 h-4" />
+                    <span>{t('directory.whatsapp')}</span>
+                  </a>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      )}
+    </section>
+  )
+}

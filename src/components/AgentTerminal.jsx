@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { findAgentForMandi, phoneDigits } from '../data/agents'
 import { DISPATCH_ORIGINS, MANDI_DETAILS, VEGETABLES } from '../data/seedData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { useCountUp } from '../hooks/useCountUp'
 import { analyzeMandiLot } from '../utils/agentEngine'
 import { formatChangePct, formatINR, formatSignedINR } from '../utils/format'
 import {
   CheckIcon,
   MapPinIcon,
+  PhoneIcon,
   PlayIcon,
   RotateCcwIcon,
   ShieldCheckIcon,
@@ -18,9 +21,12 @@ export default function AgentTerminal({
   quotes,
   selectedVegId,
   onSelectVegId,
+  lotQuintals,
+  onLotQuintalsChange,
+  runSignal,
   onOpenBoardForVeg,
 }) {
-  const [lotQuintals, setLotQuintals] = useState(25)
+  const { t } = useLanguage()
   const [originId, setOriginId] = useState(DISPATCH_ORIGINS[0].id)
   const [visibleStepsCount, setVisibleStepsCount] = useState(0)
   const [status, setStatus] = useState('idle') // 'idle' | 'running' | 'complete'
@@ -78,6 +84,13 @@ export default function AgentTerminal({
     return () => clearTimers()
   }, [selectedVegId, quotes, runAgent, clearTimers])
 
+  const firstRunSignalRef = useRef(runSignal)
+  useEffect(() => {
+    if (runSignal === firstRunSignalRef.current) return
+    runAgent(selectedVegId, lotQuintalsRef.current, originIdRef.current)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [runSignal])
+
   const handleRunClick = (e) => {
     e.preventDefault()
     runAgent(selectedVegId, lotQuintals, originId)
@@ -116,17 +129,17 @@ export default function AgentTerminal({
       {/* Control / Dispatch Bar */}
       <form
         onSubmit={handleRunClick}
-        className="bg-[#FFFFFF] border border-[#E5DFD3] rounded-[6px] p-4"
+        className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5DFD3]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">AGENT DISPATCH · मंडी एजेंट नियंत्रण</span>
-            <p className="text-xs text-[#78716C] mt-0.5">
-              Evaluate wholesale rates per quintal, route freight, and mandi shulk across Bhilai, Raipur &amp; Durg
+            <p className="text-xs text-[#475467] mt-0.5">
+              {t('terminal.sub')}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-[#78716C] tabular-nums">
+            <span className="font-mono text-[11px] text-[#475467] tabular-nums">
               Fee: 1.5% shulk + ₹25 per quintal hamali
             </span>
           </div>
@@ -136,7 +149,7 @@ export default function AgentTerminal({
           <div className="md:col-span-4">
             <label
               htmlFor="terminal-veg-select"
-              className="block text-xs font-medium text-[#1C1917] mb-1"
+              className="block text-xs font-medium text-[#101828] mb-1"
             >
               Commodity (Sabji)
             </label>
@@ -144,7 +157,7 @@ export default function AgentTerminal({
               id="terminal-veg-select"
               value={selectedVegId}
               onChange={(e) => onSelectVegId(e.target.value)}
-              className="w-full h-10 px-3 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] text-sm font-medium text-[#1C1917] focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             >
               {VEGETABLES.map((veg) => (
                 <option key={veg.id} value={veg.id}>
@@ -158,7 +171,7 @@ export default function AgentTerminal({
             <div className="flex items-center justify-between mb-1">
               <label
                 htmlFor="terminal-lot-input"
-                className="text-xs font-medium text-[#1C1917]"
+                className="text-xs font-medium text-[#101828]"
               >
                 Lot Volume (Quintals)
               </label>
@@ -168,13 +181,13 @@ export default function AgentTerminal({
                     key={preset}
                     type="button"
                     onClick={() => {
-                      setLotQuintals(preset)
+                      onLotQuintalsChange(preset)
                       runAgent(selectedVegId, preset, originId)
                     }}
                     className={`px-1.5 py-0.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors ${
                       Number(lotQuintals) === preset
-                        ? 'bg-[#14532D] text-white border-[#14532D]'
-                        : 'bg-[#FAF7F0] text-[#78716C] border-[#E5DFD3] hover:text-[#1C1917]'
+                        ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
+                        : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC] hover:text-[#101828]'
                     }`}
                   >
                     {preset}
@@ -188,15 +201,15 @@ export default function AgentTerminal({
               min="1"
               max="500"
               value={lotQuintals}
-              onChange={(e) => setLotQuintals(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
-              className="w-full h-10 px-3 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] font-mono text-sm font-semibold text-[#1C1917] tabular-nums focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+              onChange={(e) => onLotQuintalsChange(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
+              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
           </div>
 
           <div className="md:col-span-3">
             <label
               htmlFor="terminal-origin-select"
-              className="block text-xs font-medium text-[#1C1917] mb-1"
+              className="block text-xs font-medium text-[#101828] mb-1"
             >
               Dispatch Origin
             </label>
@@ -208,7 +221,7 @@ export default function AgentTerminal({
                 setOriginId(nextOrigin)
                 runAgent(selectedVegId, lotQuintals, nextOrigin)
               }}
-              className="w-full h-10 px-3 rounded-[4px] bg-[#FAF7F0] border border-[#E5DFD3] text-sm font-medium text-[#1C1917] focus:outline-none focus:border-[#14532D] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             >
               {DISPATCH_ORIGINS.map((origin) => (
                 <option key={origin.id} value={origin.id}>
@@ -221,17 +234,17 @@ export default function AgentTerminal({
           <div className="md:col-span-2 flex items-center gap-2">
             <button
               type="submit"
-              className="flex-1 h-10 px-3 rounded-[6px] bg-[#14532D] hover:bg-[#0F3F22] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
+              className="flex-1 min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
             >
               <PlayIcon className="w-3.5 h-3.5" />
-              <span>Run Agent</span>
+              <span>{t('terminal.runAgent')}</span>
             </button>
             <button
               type="button"
               onClick={handleClear}
               title="Clear terminal output"
               aria-label="Clear terminal output"
-              className="h-10 px-2.5 rounded-[6px] border border-[#E5DFD3] bg-[#FFFFFF] hover:bg-[#FAF7F0] text-[#78716C] hover:text-[#1C1917] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#14532D]"
+              className="min-h-[48px] min-w-[48px] px-2.5 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
             </button>
@@ -241,26 +254,26 @@ export default function AgentTerminal({
 
       {/* Main Structured 12-Col Terminal Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        {/* CENTERPIECE: Dark Terminal Agent Log (#1C1917) */}
-        <div className="lg:col-span-5 bg-[#1C1917] border border-[#1C1917] rounded-[6px] flex flex-col min-h-[380px]">
+        {/* CENTERPIECE: Dark Terminal Agent Log (#101828) */}
+        <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[6px] flex flex-col min-h-[380px]">
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <TerminalIcon className="w-4 h-4 text-[#D97706]" />
+              <TerminalIcon className="w-4 h-4 text-[#E8590C]" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 AGENT LOG
               </span>
             </div>
             <div className="flex items-center gap-2 font-mono text-[11px]">
-              <span className="text-[#A8A29E] tabular-nums">
+              <span className="text-[#98A2B3] tabular-nums">
                 {analysisSnapshot ? `${visibleLogs.length}/${analysisSnapshot.steps.length} STEPS` : '0/0 STEPS'}
               </span>
               <span
                 className={`px-2 py-0.5 rounded-[4px] border text-[10px] font-semibold uppercase tracking-wider ${
                   status === 'running'
-                    ? 'border-[#D97706] text-[#FBBF24]'
+                    ? 'border-[#E8590C] text-[#FFA94D]'
                     : status === 'complete'
                       ? 'border-[#15803D] bg-[#15803D] text-white'
-                      : 'border-white/20 text-[#A8A29E]'
+                      : 'border-white/20 text-[#98A2B3]'
                 }`}
               >
                 {status === 'running' ? 'RUNNING' : status === 'complete' ? 'COMPLETE' : 'IDLE'}
@@ -277,9 +290,9 @@ export default function AgentTerminal({
                 <p className="text-xs font-semibold text-white">
                   Mandi Agent terminal is standing by.
                 </p>
-                <p className="text-[11px] text-[#A8A29E] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#98A2B3] mt-1.5 leading-relaxed">
                   Select a vegetable, set quintal volume and dispatch origin above, then click{' '}
-                  <span className="text-[#FBBF24]">Run Agent</span> to stream live quote lookups,
+                  <span className="text-[#FFA94D]">Run Agent</span> to stream live quote lookups,
                   transport cost calculations, and arbitrage ranking.
                 </p>
               </div>
@@ -293,16 +306,16 @@ export default function AgentTerminal({
                     key={line.id}
                     className="animate-log-line flex items-start gap-2 border-b border-white/5 pb-2 last:border-b-0"
                   >
-                    <span className="text-[#78716C] text-[11px] tabular-nums shrink-0 pt-0.5">
+                    <span className="text-[#475467] text-[11px] tabular-nums shrink-0 pt-0.5">
                       [{line.time}]
                     </span>
                     <div className="min-w-0 flex-1">
                       {isTool ? (
                         <div className="flex items-start gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#D97706]/20 border border-[#D97706]/60 text-[#FBBF24] text-[10px] font-semibold shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C]/20 border border-[#E8590C]/60 text-[#FFA94D] text-[10px] font-semibold shrink-0">
                             {line.tag}
                           </span>
-                          <span className="text-[#FDE68A] break-words">{line.text}</span>
+                          <span className="text-[#FFD8A8] break-words">{line.text}</span>
                         </div>
                       ) : isSuccess ? (
                         <div className="flex items-start gap-1.5">
@@ -313,7 +326,7 @@ export default function AgentTerminal({
                         </div>
                       ) : (
                         <div className="flex items-start gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded-[4px] border border-white/20 text-[#A8A29E] text-[10px] font-semibold shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-[4px] border border-white/20 text-[#98A2B3] text-[10px] font-semibold shrink-0">
                             {line.tag}
                           </span>
                           <span className="text-white/85 break-words">{line.text}</span>
@@ -326,7 +339,7 @@ export default function AgentTerminal({
             )}
           </div>
 
-          <div className="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#A8A29E]">
+          <div className="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#98A2B3]">
             <span>sabji-sensex@mandi-agent:~$</span>
             <span className="tabular-nums">
               {analysisSnapshot
@@ -339,11 +352,11 @@ export default function AgentTerminal({
         {/* RIGHT STACK: Decision Report + Financial Comparison Table */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* DECISION REPORT (Editorial Summary Block) */}
-          <div className="bg-[#FFFFFF] border border-[#E5DFD3] rounded-[6px] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5DFD3]">
-              <span className="section-label">DECISION REPORT · निर्णय रिपोर्ट</span>
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E7EC]">
+              <span className="section-label">{t('terminal.decisionReport')} · निर्णय रिपोर्ट</span>
               {analysisSnapshot ? (
-                <span className="font-mono text-[11px] text-[#78716C] tabular-nums">
+                <span className="font-mono text-[11px] text-[#475467] tabular-nums">
                   {analysisSnapshot.vegetable.code} &middot; {analysisSnapshot.lotQuintals} QUINTALS &middot; {analysisSnapshot.origin.label.toUpperCase()}
                 </span>
               ) : null}
@@ -351,12 +364,12 @@ export default function AgentTerminal({
 
             {!isDecisionReady ? (
               <div className="py-6 space-y-2">
-                <h2 className="font-serif text-xl font-bold tracking-[-0.02em] text-[#1C1917]">
+                <h2 className="font-serif text-xl font-bold tracking-[-0.02em] text-[#101828]">
                   {status === 'running'
                     ? 'Calculating optimal mandi allocation...'
                     : 'No Decision Report generated yet'}
                 </h2>
-                <p className="text-sm text-[#78716C] leading-relaxed">
+                <p className="text-sm text-[#475467] leading-relaxed">
                   {status === 'running'
                     ? 'Evaluating live wholesale spreads per quintal and deducting route freight and mandi shulk.'
                     : 'Run the Mandi Agent to compare Bhilai, Raipur, and Durg quotes and receive a net realization recommendation.'}
@@ -366,50 +379,85 @@ export default function AgentTerminal({
               <div className="pt-4 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#FEF3C7] border border-[#D97706] text-[#1C1917] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
-                      <span>RECOMMENDED MANDI</span>
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#FFF1E6] border border-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
+                      <span>{t('terminal.recommended')}</span>
                     </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#14532D] leading-tight">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B3D2E] leading-tight">
                       Sell at {analysisSnapshot.best.mandi} Mandi
                     </h2>
-                    <p className="text-xs text-[#78716C] mt-1 flex items-center gap-1.5 flex-wrap">
-                      <MapPinIcon className="w-3.5 h-3.5 text-[#14532D]" />
+                    <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
+                      <MapPinIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
                       <span>
                         {bestMeta ? `${bestMeta.market} · ${bestMeta.hindi}` : analysisSnapshot.best.mandi}
                       </span>
                     </p>
                   </div>
 
-                  <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[#E5DFD3] pt-3 sm:pt-0 sm:pl-5 shrink-0">
+                  <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[#E4E7EC] pt-3 sm:pt-0 sm:pl-5 shrink-0">
                     <span className="section-label block">NET PROFIT ADVANTAGE</span>
                     <div className="font-mono text-3xl sm:text-4xl font-bold text-[#15803D] tabular-nums tracking-tight mt-0.5">
                       {formatSignedINR(displayedProfitGain)}
                     </div>
-                    <span className="font-mono text-[11px] text-[#78716C] tabular-nums block mt-0.5">
+                    <span className="font-mono text-[11px] text-[#475467] tabular-nums block mt-0.5">
                       Net Total: {formatINR(displayedNetRealization)} ({formatINR(analysisSnapshot.best.netPerQuintal)} per quintal)
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-[#E5DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-sm text-[#1C1917] leading-relaxed">
+                <div className="pt-3 border-t border-[#E4E7EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-sm text-[#101828] leading-relaxed">
                     {analysisSnapshot.reasoning}
                   </p>
                 </div>
 
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#78716C] border-t border-[#E5DFD3]">
+                {(() => {
+                  const mandiAgent = findAgentForMandi(analysisSnapshot.best.mandi)
+                  if (!mandiAgent) return null
+                  return (
+                    <div className="pt-3 border-t border-[#E4E7EC] flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-xs">
+                        <span className="section-label block">
+                          {t('terminal.talkToAgent')}
+                        </span>
+                        <span className="font-semibold text-[#101828] text-sm">
+                          {mandiAgent.name}
+                        </span>
+                        <span className="text-[#475467]">
+                          {' '}
+                          &middot; {mandiAgent.place} &middot;{' '}
+                        </span>
+                        <span className="font-mono font-bold text-[#0B3D2E] tabular-nums">
+                          {mandiAgent.phone}
+                        </span>
+                        <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-mono font-semibold text-[10px]">
+                          DEMO
+                        </span>
+                      </div>
+                      <a
+                        href={`tel:+91${phoneDigits(mandiAgent.phone)}`}
+                        aria-label={`${t('directory.call')}: ${mandiAgent.name}, ${mandiAgent.phone}`}
+                        className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                      >
+                        <PhoneIcon className="w-4 h-4" />
+                        <span>{t('directory.call')}</span>
+                      </a>
+                    </div>
+                  )
+                })()}
+
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475467] border-t border-[#E4E7EC]">
                   <span className="inline-flex items-center gap-1.5">
                     {analysisSnapshot.best.isVerified ? (
                       <ShieldCheckIcon className="w-3.5 h-3.5 text-[#15803D]" />
                     ) : null}
                     <span>
-                      Quote by <strong className="text-[#1C1917]">{analysisSnapshot.best.agentName}</strong> ({analysisSnapshot.best.verifiedIdLabel})
+                      Quote by <strong className="text-[#101828]">{analysisSnapshot.best.agentName}</strong> ({analysisSnapshot.best.verifiedIdLabel})
                     </span>
                   </span>
                   <button
                     type="button"
                     onClick={() => onOpenBoardForVeg(analysisSnapshot.vegetable.hindi)}
-                    className="font-mono text-[11px] font-semibold text-[#14532D] hover:underline cursor-pointer"
+                    className="font-mono text-[11px] font-semibold text-[#0B3D2E] hover:underline cursor-pointer"
                   >
                     Inspect {analysisSnapshot.vegetable.code} in Aaj ke Bhav &rarr;
                   </button>
@@ -419,11 +467,11 @@ export default function AgentTerminal({
           </div>
 
           {/* MANDI COMPARISON (Financial Table) */}
-          <div className="bg-[#FFFFFF] border border-[#E5DFD3] rounded-[6px] overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E5DFD3] flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+            <div className="px-4 py-3 border-b border-[#E4E7EC] flex flex-wrap items-center justify-between gap-2">
               <span className="section-label">MANDI COMPARISON · मंडी तुलना (PER QUINTAL)</span>
               {isDecisionReady ? (
-                <span className="font-mono text-[11px] text-[#78716C] tabular-nums">
+                <span className="font-mono text-[11px] text-[#475467] tabular-nums">
                   {analysisSnapshot.vegetable.hindi} &middot; {analysisSnapshot.lotQuintals} quintals
                 </span>
               ) : null}
@@ -431,18 +479,18 @@ export default function AgentTerminal({
 
             {!isDecisionReady ? (
               <div className="p-6 text-center space-y-1.5">
-                <p className="text-sm font-medium text-[#1C1917]">
+                <p className="text-sm font-medium text-[#101828]">
                   Comparison table awaiting agent run
                 </p>
-                <p className="text-xs text-[#78716C]">
-                  Click <strong className="text-[#14532D]">Run Agent</strong> to compare wholesale price ranges, 7-day movement, freight deductions, and net realization across all 3 mandis.
+                <p className="text-xs text-[#475467]">
+                  Click <strong className="text-[#0B3D2E]">Run Agent</strong> to compare wholesale price ranges, 7-day movement, freight deductions, and net realization across all 3 mandis.
                 </p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E5DFD3] bg-[#FAF7F0] text-[10px] font-mono uppercase tracking-wider text-[#78716C]">
+                    <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">Mandi</th>
                       <th className="py-2.5 px-3 font-semibold text-right">Range (₹ per quintal)</th>
                       <th className="py-2.5 px-3 font-semibold text-right">Modal (₹ per quintal)</th>
@@ -452,7 +500,7 @@ export default function AgentTerminal({
                       <th className="py-2.5 px-3 font-semibold text-right">Gain</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5DFD3] font-mono text-xs tabular-nums">
+                  <tbody className="divide-y divide-[#E4E7EC] font-mono text-xs tabular-nums">
                     {analysisSnapshot.rows.map((row) => {
                       const isUp = row.changePct > 0.04
                       const isDown = row.changePct < -0.04
@@ -461,47 +509,47 @@ export default function AgentTerminal({
                           key={row.id}
                           className={
                             row.isBest
-                              ? 'bg-[#FEF3C7] border-l-4 border-l-[#D97706]'
-                              : 'bg-[#FFFFFF] hover:bg-[#FAF7F0]'
+                              ? 'bg-[#FFF1E6] border-l-4 border-l-[#E8590C]'
+                              : 'bg-[#FFFFFF] hover:bg-[#F7F8F7]'
                           }
                         >
                           <td className="py-3 px-3 font-sans">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-semibold text-[#1C1917] text-sm">
+                              <span className="font-semibold text-[#101828] text-sm">
                                 {row.mandi}
                               </span>
                               {row.isBest ? (
-                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#D97706] text-white font-mono text-[10px] font-semibold uppercase tracking-wider">
+                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-white font-mono text-[10px] font-semibold uppercase tracking-wider">
                                   BEST
                                 </span>
                               ) : null}
                             </div>
-                            <span className="block text-[11px] text-[#78716C]">
+                            <span className="block text-[11px] text-[#475467]">
                               {row.distanceKm} km &middot; {row.isDemo ? 'DEMO' : 'LIVE'}
                             </span>
                           </td>
-                          <td className="py-3 px-3 text-right text-[#1C1917] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right text-[#101828] whitespace-nowrap">
                             {formatINR(row.minPrice)}–{formatINR(row.maxPrice)}
                           </td>
-                          <td className="py-3 px-3 text-right font-semibold text-[#1C1917] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right font-semibold text-[#101828] whitespace-nowrap">
                             {formatINR(row.modalPrice)}
                           </td>
                           <td
                             className={`py-3 px-3 text-right font-semibold whitespace-nowrap ${
-                              isUp ? 'text-[#15803D]' : isDown ? 'text-[#B91C1C]' : 'text-[#78716C]'
+                              isUp ? 'text-[#15803D]' : isDown ? 'text-[#B91C1C]' : 'text-[#475467]'
                             }`}
                           >
                             {isUp ? '▲' : isDown ? '▼' : '–'} {formatChangePct(row.changePct)}
                           </td>
-                          <td className="py-3 px-3 text-right text-[#78716C] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right text-[#475467] whitespace-nowrap">
                             -{formatINR(row.totalDeductions)}
                           </td>
-                          <td className="py-3 px-3 text-right font-bold text-[#14532D] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right font-bold text-[#0B3D2E] whitespace-nowrap">
                             {formatINR(row.netRealization)}
                           </td>
                           <td
                             className={`py-3 px-3 text-right font-semibold whitespace-nowrap ${
-                              row.spreadVsBaseline > 0 ? 'text-[#15803D]' : 'text-[#78716C]'
+                              row.spreadVsBaseline > 0 ? 'text-[#15803D]' : 'text-[#475467]'
                             }`}
                           >
                             {row.spreadVsBaseline > 0
