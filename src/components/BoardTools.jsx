@@ -11,6 +11,7 @@ import {
 } from '../utils/productTools'
 import { BellIcon, DownloadIcon, MapPinIcon, StarIcon } from './Icons'
 import Ltr from './Ltr'
+import PlaceAutocomplete from './PlaceAutocomplete'
 import { mandiName, vegName } from '../utils/localizedNames'
 
 const inputClass =
@@ -25,6 +26,7 @@ export default function BoardTools({
   favouritesOnly,
   onToggleFavouritesOnly,
   preferredPlace,
+  preferredPlaceDetails,
   onPreferredPlaceChange,
 }) {
   const { t, language } = useLanguage()
@@ -51,7 +53,13 @@ export default function BoardTools({
   }
 
   const handleSavePlace = () => {
-    onPreferredPlaceChange(placeInput.trim())
+    onPreferredPlaceChange(placeInput.trim(), null)
+    setPlaceSaved(true)
+  }
+
+  const handleSelectPlace = (place) => {
+    setPlaceInput(place.name)
+    onPreferredPlaceChange(place.name, place)
     setPlaceSaved(true)
   }
 
@@ -122,17 +130,22 @@ export default function BoardTools({
                 <div className="mt-3 flex flex-col sm:flex-row gap-2">
                   <div className="flex-1">
                     <label htmlFor="preferred-place" className={labelClass}>{t('place.label')}</label>
-                    <input
-                      id="preferred-place"
-                      type="text"
+                    <PlaceAutocomplete
                       value={placeInput}
-                      onChange={(event) => {
-                        setPlaceInput(event.target.value)
+                      onChange={(text) => {
+                        setPlaceInput(text)
                         setPlaceSaved(false)
                       }}
-                      className={inputClass}
+                      selectedPlace={preferredPlaceDetails}
+                      onSelectPlace={handleSelectPlace}
+                      onClearPlace={() => {
+                        setPlaceInput('')
+                        onPreferredPlaceChange('', null)
+                        setPlaceSaved(false)
+                      }}
                     />
                   </div>
+                  {!preferredPlaceDetails ? (
                   <button
                     type="button"
                     onClick={handleSavePlace}
@@ -140,12 +153,13 @@ export default function BoardTools({
                   >
                     {t('place.save')}
                   </button>
-                  {preferredPlace ? (
+                  ) : null}
+                  {preferredPlace && !preferredPlaceDetails ? (
                     <button
                       type="button"
                       onClick={() => {
                         setPlaceInput('')
-                        onPreferredPlaceChange('')
+                        onPreferredPlaceChange('', null)
                         setPlaceSaved(false)
                       }}
                       className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-sm font-semibold text-[#1A1A1A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"

@@ -134,20 +134,24 @@ function saveTransportCache(cache, storage = defaultStorage()) {
   }
 }
 
-const cacheKeyFor = (place, source) => `${source}:${cleanText(place).toLowerCase()}`
+const cacheKeyFor = (place, source, coords) => `${source}:${cleanText(place).toLowerCase()}${coords ? `@${Number(coords.lat).toFixed(4)},${Number(coords.lng).toFixed(4)}` : ''}`
 
 // --- Layer 2: OpenStreetMap + OSRM, no key ---
 
-export async function fetchOsmDistances({ place, mandis, fetchImpl = globalThis.fetch } = {}) {
+export async function fetchOsmDistances({ place, mandis, fetchImpl = globalThis.fetch, originCoords } = {}) {
   const from = cleanText(place)
   if (!from) return { status: 'no-place', distances: {} }
   if (typeof fetchImpl !== 'function') return { status: 'network-error', distances: {} }
   try {
-    const geoResponse = await fetchImpl(buildNominatimUrl(from), {
-      headers: { Accept: 'application/json' },
-    })
-    if (!geoResponse.ok) return { status: 'network-error', distances: {} }
-    const origin = parseNominatimResult(await geoResponse.json())
+    // Selected place coordinates are used directly, no re-geocoding.
+    let origin = validCoords(originCoords?.lat, originCoords?.lng)
+    if (!origin) {
+      const geoResponse = await fetchImpl(buildNominatimUrl(from), {
+        headers: { Accept: 'application/json' },
+      })
+      if (!geoResponse.ok) return { status: 'network-error', distances: {} }
+      origin = parseNominatimResult(await geoResponse.json())
+    }
     if (!origin) return { status: 'place-not-found', distances: {} }
 
     const distances = {}
@@ -217,7 +221,7 @@ export function loadGoogleMapsApi(apiKey) {
   return mapsApiPromise
 }
 
-export async function fetchGoogleDistances({ apiKey, place, mandis, serviceFactory } = {}) {
+export async function fetchGoogleDistances({ apiKey, place, mandis, serviceFactory, originCoords } = {}) {
   const from = cleanText(place)
   if (!cleanText(apiKey, 300)) return { status: 'no-key', distances: {} }
   if (!from) return { status: 'no-place', distances: {} }
@@ -231,7 +235,7 @@ export async function fetchGoogleDistances({ apiKey, place, mandis, serviceFacto
     const response = await new Promise((resolve, reject) => {
       service.getDistanceMatrix(
         {
-          origins: [`${from}, Chhattisgarh, India`],
+          origins: [validCoords(originCoords?.lat, originCoords?.lng) ? `${originCoords.lat},${originCoords.lng}` : `${from}, Chhattisgarh, India`],
           destinations,
           travelMode: 'DRIVING',
           unitSystem: 0, // metric
@@ -265,40 +269,42 @@ export async function resolveDistances({
   fetchImpl = globalThis.fetch,
   googleServiceFactory,
   storage,
+  originCoords,
 } = {}) {
   const from = cleanText(place)
   if (!from) return { source: 'estimate', status: 'no-place', distances: {} }
   const cache = loadTransportCache(storage)
 
   if (cleanText(googleKey, 300)) {
-    const cachedGoogle = cache[cacheKeyFor(from, 'google')]
+    const cachedGoogle = cache[cacheKeyFor(from, 'google', originCoords)]
     if (cachedGoogle) return { source: 'google', status: 'ok', distances: cachedGoogle.distances }
     const google = await fetchGoogleDistances({
+      originCoords,
       apiKey: googleKey,
       place: from,
       mandis,
       serviceFactory: googleServiceFactory,
     })
     if (google.status === 'ok') {
-      cache[cacheKeyFor(from, 'google')] = { distances: google.distances, source: 'google', fetchedAt: Date.now() }
+      cache[cacheKeyFor(from, 'google', originCoords)] = { distances: google.distances, source: 'google', fetchedAt: Date.now() }
       saveTransportCache(cache, storage)
       return { source: 'google', status: 'ok', distances: google.distances }
     }
     // Fall through to OSM, keeping the honest Google status for display.
-    const osm = await fetchOsmDistances({ place: from, mandis, fetchImpl })
+    const osm = await fetchOsmDistances({ place: from, mandis, fetchImpl, originCoords })
     if (osm.status === 'ok') {
-      cache[cacheKeyFor(from, 'osm')] = { distances: osm.distances, source: 'osm', fetchedAt: Date.now() }
+      cache[cacheKeyFor(from, 'osm', originCoords)] = { distances: osm.distances, source: 'osm', fetchedAt: Date.now() }
       saveTransportCache(cache, storage)
       return { source: 'osm', status: 'ok', googleStatus: google.status, distances: osm.distances }
     }
     return { source: 'estimate', status: osm.status, googleStatus: google.status, distances: {} }
   }
 
-  const cachedOsm = cache[cacheKeyFor(from, 'osm')]
+  const cachedOsm = cache[cacheKeyFor(from, 'osm', originCoords)]
   if (cachedOsm) return { source: 'osm', status: 'ok', distances: cachedOsm.distances }
-  const osm = await fetchOsmDistances({ place: from, mandis, fetchImpl })
+  const osm = await fetchOsmDistances({ place: from, mandis, fetchImpl, originCoords })
   if (osm.status === 'ok') {
-    cache[cacheKeyFor(from, 'osm')] = { distances: osm.distances, source: 'osm', fetchedAt: Date.now() }
+    cache[cacheKeyFor(from, 'osm', originCoords)] = { distances: osm.distances, source: 'osm', fetchedAt: Date.now() }
     saveTransportCache(cache, storage)
     return { source: 'osm', status: 'ok', distances: osm.distances }
   }
@@ -328,4 +334,81 @@ export function saveGoogleMapsKey(apiKey) {
 
 export function clearGoogleMapsKey() {
   return saveGoogleMapsKey('')
+}
+
+// --- Place autocomplete: Nominatim suggestions + Google Maps link ---
+// Suggestions come from OpenStreetMap Nominatim (India, Chhattisgarh bias).
+// Selecting one stores exact coordinates, so distance calculation never
+// needs to geocode the typed name again. The Google Maps link opens the
+// selected place on Google Maps for the user.
+
+export function buildPlaceSearchUrl(query) {
+  const params = new URLSearchParams({
+    format: 'jsonv2',
+    limit: '5',
+    countrycodes: 'in',
+    addressdetails: '1',
+    // Chhattisgarh bounding box bias (left, top, right, bottom), not strict.
+    viewbox: '80.2,24.1,84.4,17.8',
+    q: `${cleanText(query)}, Chhattisgarh, India`,
+  })
+  return `https://nominatim.openstreetmap.org/search?${params.toString()}`
+}
+
+export function parsePlaceSuggestions(payload) {
+  if (!Array.isArray(payload)) return []
+  const seen = new Set()
+  const suggestions = []
+  for (const item of payload) {
+    const coords = validCoords(item?.lat, item?.lon)
+    if (!coords) continue
+    const address = item?.address || {}
+    const name = cleanText(
+      item?.name || address.village || address.town || address.city || address.hamlet || '',
+      80,
+    )
+    const district = cleanText(
+      address.state_district || address.county || address.district || '',
+      60,
+    )
+    const state = cleanText(address.state || '', 60)
+    const label = cleanText(item?.display_name || [name, district, state].filter(Boolean).join(', '), 160)
+    if (!name && !label) continue
+    const key = `${coords.lat.toFixed(4)},${coords.lng.toFixed(4)}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    suggestions.push({
+      name: name || label.split(',')[0].trim(),
+      district,
+      state,
+      label,
+      lat: coords.lat,
+      lng: coords.lng,
+    })
+    if (suggestions.length >= 5) break
+  }
+  return suggestions
+}
+
+export async function searchPlaces(query, fetchImpl = globalThis.fetch) {
+  const text = cleanText(query)
+  if (text.length < 3 || typeof fetchImpl !== 'function') return []
+  try {
+    const response = await fetchImpl(buildPlaceSearchUrl(text), {
+      headers: { Accept: 'application/json' },
+    })
+    if (!response.ok) return []
+    return parsePlaceSuggestions(await response.json())
+  } catch {
+    return []
+  }
+}
+
+export function buildGoogleMapsPlaceUrl(place) {
+  const coords = validCoords(place?.lat, place?.lng)
+  const query = coords
+    ? `${coords.lat},${coords.lng}`
+    : `${cleanText(place?.name || place)}, Chhattisgarh, India`
+  const params = new URLSearchParams({ api: '1', query })
+  return `https://www.google.com/maps/search/?${params.toString()}`
 }

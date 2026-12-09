@@ -25,8 +25,10 @@ import {
   addAgentSubmission,
   loadAgentSubmissions,
   loadPreferredPlace,
+  loadPreferredPlaceDetails,
   saveAgentSubmissions,
   savePreferredPlace,
+  savePreferredPlaceDetails,
 } from './utils/productTools'
 import { tabsForRole } from './utils/roles'
 import {
@@ -141,6 +143,13 @@ export default function App() {
   const [prefillVegetableId, setPrefillVegetableId] = useState(null)
   const [prefillSubmission, setPrefillSubmission] = useState(null)
   const [preferredPlace, setPreferredPlace] = useState(() => loadPreferredPlace())
+  const [preferredPlaceDetails, setPreferredPlaceDetails] = useState(() =>
+    loadPreferredPlaceDetails(),
+  )
+  const handlePreferredPlaceChange = (place, details = null) => {
+    setPreferredPlace(savePreferredPlace(place))
+    setPreferredPlaceDetails(savePreferredPlaceDetails(details))
+  }
   const [helpOpen, setHelpOpen] = useState(false)
   const [policyOpen, setPolicyOpen] = useState(null)
   const [footerRequestOpen, setFooterRequestOpen] = useState(false)
@@ -472,6 +481,7 @@ export default function App() {
             runSignal={terminalRunSignal}
             onOpenBoardForVeg={handleOpenBoardForVeg}
             preferredPlace={preferredPlace}
+            preferredPlaceDetails={preferredPlaceDetails}
           />
           </Suspense>
         ) : null}
@@ -489,7 +499,8 @@ export default function App() {
             onSubmitAvailability={role === 'farmer' ? handleSubmitAvailability : undefined}
             role={role}
             preferredPlace={preferredPlace}
-            onPreferredPlaceChange={(place) => setPreferredPlace(savePreferredPlace(place))}
+            preferredPlaceDetails={preferredPlaceDetails}
+            onPreferredPlaceChange={handlePreferredPlaceChange}
             onAddMandi={handleAddMandi}
             customMandis={customMandis}
           />
@@ -709,8 +720,6 @@ export default function App() {
                 support@digimandi.in
               </a>
             </p>
-            <p className="mt-3 text-[#D6EEFA]">{t('footer.credit')}</p>
-            <p className="text-[#D6EEFA]">{t('footer.event')}</p>
           </div>
         </div>
 

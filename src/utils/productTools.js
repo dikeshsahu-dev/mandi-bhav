@@ -6,6 +6,7 @@ export const FAVOURITES_KEY = 'mandi_bhav_favourites_v1'
 export const PRICE_ALERTS_KEY = 'mandi_bhav_price_alerts_v1'
 export const DECISION_HISTORY_KEY = 'mandi_bhav_decision_history_v1'
 export const PREFERRED_PLACE_KEY = 'mandi_bhav_preferred_place_v1'
+export const PREFERRED_PLACE_DETAILS_KEY = 'mandi_bhav_preferred_place_details_v1'
 export const SUSPICIOUS_REPORTS_KEY = 'mandi_bhav_suspicious_reports_v1'
 export const AGENT_SUBMISSIONS_KEY = 'mandi_bhav_agent_submissions_v1'
 export const SITE_URL = 'https://mandi-bhav-drab.vercel.app'
@@ -164,6 +165,34 @@ export const loadPreferredPlace = () => {
   } catch {
     return ''
   }
+}
+export function sanitizePlaceDetails(value) {
+  if (!value || typeof value !== 'object') return null
+  const name = cleanText(value.name, 80)
+  const lat = Number(value.lat)
+  const lng = Number(value.lng)
+  if (!name || !Number.isFinite(lat) || !Number.isFinite(lng)) return null
+  if (lat < 6 || lat > 38 || lng < 68 || lng > 98) return null
+  return {
+    name,
+    district: cleanText(value.district, 60),
+    state: cleanText(value.state, 60),
+    label: cleanText(value.label, 160),
+    lat,
+    lng,
+  }
+}
+export const loadPreferredPlaceDetails = () =>
+  sanitizePlaceDetails(loadJson(PREFERRED_PLACE_DETAILS_KEY, null))
+export const savePreferredPlaceDetails = (value) => {
+  const clean = sanitizePlaceDetails(value)
+  try {
+    if (clean) window.localStorage.setItem(PREFERRED_PLACE_DETAILS_KEY, JSON.stringify(clean))
+    else window.localStorage.removeItem(PREFERRED_PLACE_DETAILS_KEY)
+  } catch {
+    // Ignore blocked storage.
+  }
+  return clean
 }
 export const savePreferredPlace = (value) => {
   const clean = sanitizePreferredPlace(value)

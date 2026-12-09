@@ -16,6 +16,7 @@ const FAQS = [
   ['help.verifyQ', 'help.verifyA'],
   ['help.demoQ', 'help.demoA'],
   ['help.grievanceQ', 'help.grievanceA'],
+  ['help.placeMapsQ', 'help.placeMapsA'],
 ]
 
 export default function HelpCentre({ onClose }) {

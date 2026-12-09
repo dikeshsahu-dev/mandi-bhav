@@ -27,6 +27,7 @@ import {
   buildGoogleDirectionsUrl,
   clearGoogleMapsKey,
   loadGoogleMapsKey,
+  buildGoogleMapsPlaceUrl,
   resolveDistances,
   saveGoogleMapsKey,
 } from '../services/transport'
@@ -48,6 +49,7 @@ export default function AgentTerminal({
   runSignal,
   onOpenBoardForVeg,
   preferredPlace,
+  preferredPlaceDetails,
 }) {
   const { t, language } = useLanguage()
   const [visibleStepsCount, setVisibleStepsCount] = useState(0)
@@ -128,7 +130,7 @@ export default function AgentTerminal({
       return undefined
     }
     setTransport((current) => ({ ...current, status: 'loading' }))
-    resolveDistances({ place: preferredPlace, mandis, googleKey })
+    resolveDistances({ place: preferredPlace, mandis, googleKey, originCoords: preferredPlaceDetails })
       .then((result) => {
         if (cancelled) return
         routeOverridesRef.current = result.distances
@@ -144,7 +146,7 @@ export default function AgentTerminal({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [preferredPlace, googleKey])
+  }, [preferredPlace, preferredPlaceDetails, googleKey])
 
   const firstRunSignalRef = useRef(runSignal)
   useEffect(() => {
@@ -238,6 +240,19 @@ export default function AgentTerminal({
             {preferredPlace ? (
               <p className="text-xs font-medium text-[#1A1A1A] mt-1">
                 {t('place.greeting', { place: preferredPlace })}
+                {preferredPlaceDetails ? (
+                  <>
+                    {' · '}
+                    <a
+                      href={buildGoogleMapsPlaceUrl(preferredPlaceDetails)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#147CBD] underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD] rounded"
+                    >
+                      {t('place.viewOnGoogleMaps')}
+                    </a>
+                  </>
+                ) : null}
               </p>
             ) : null}
           </div>

@@ -36,6 +36,7 @@ export default function AajKeBhavBoard({
   onSubmitAvailability,
   role,
   preferredPlace,
+  preferredPlaceDetails,
   onPreferredPlaceChange,
   onAddMandi,
   customMandis = [],
@@ -171,6 +172,7 @@ export default function AajKeBhavBoard({
         favouritesOnly={favouritesOnly}
         onToggleFavouritesOnly={() => setFavouritesOnly((value) => !value)}
         preferredPlace={preferredPlace}
+        preferredPlaceDetails={preferredPlaceDetails}
         onPreferredPlaceChange={onPreferredPlaceChange}
       />
 
