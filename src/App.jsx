@@ -40,6 +40,7 @@ const ROLE_STORAGE_KEY = 'mandi_bhav_role'
 const TEXT_SCALE_KEY = 'mandi_bhav_text_scale'
 const CONTRAST_KEY = 'mandi_bhav_contrast'
 
+const Analysis = lazy(() => import('./components/Analysis'))
 const AgentDirectory = lazy(() => import('./components/AgentDirectory'))
 const AgentTerminal = lazy(() => import('./components/AgentTerminal'))
 const VerifyAgent = lazy(() => import('./components/VerifyAgent'))
@@ -425,6 +426,12 @@ export default function App() {
             vegetables={allVegetables}
             onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
           />
+        ) : null}
+
+        {role === 'farmer' && effectiveTab === 'analysis' ? (
+          <Suspense fallback={<ScreenFallback label={t('common.loading')} />}>
+            <Analysis quotes={quotes} mandis={allMandis} vegetables={allVegetables} />
+          </Suspense>
         ) : null}
 
         {role === 'farmer' && effectiveTab === 'directory' ? (

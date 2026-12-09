@@ -3,6 +3,7 @@ import { formatChangePct, formatDateDMY } from '../utils/format'
 import Ltr from './Ltr'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
+  BarChartIcon,
   BellIcon,
   PlusSquareIcon,
   RotateCcwIcon,
@@ -18,6 +19,7 @@ import {
 const FARMER_TABS = [
   { id: 'board', labelKey: 'tab.board', icon: TrendLineIcon },
   { id: 'compare', labelKey: 'tab.compare', icon: ScaleIcon },
+  { id: 'analysis', labelKey: 'tab.analysis', icon: BarChartIcon },
   { id: 'directory', labelKey: 'tab.directory', icon: UsersIcon },
   { id: 'terminal', labelKey: 'tab.terminal', icon: TerminalIcon, secondary: true },
 ]

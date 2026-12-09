@@ -322,6 +322,17 @@ export function VolumeIcon({ className = 'w-4 h-4' }) {
   )
 }
 
+export function BarChartIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <line x1="3" y1="21" x2="21" y2="21" />
+      <rect x="5" y="12" width="3.5" height="9" rx="0.5" />
+      <rect x="10.25" y="7" width="3.5" height="14" rx="0.5" />
+      <rect x="15.5" y="3.5" width="3.5" height="17.5" rx="0.5" />
+    </svg>
+  )
+}
+
 export function BellIcon({ className = 'w-4 h-4' }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">

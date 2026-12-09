@@ -58,7 +58,7 @@ right. So every number in this app carries its evidence:
 
 - **Role entry with strict division.** The app first asks
   "Aap yahan kya karne aaye hain?" A farmer lands on Aaj ke Bhav and sees
-  Compare, the Agent Directory, and a small Agent Desk corner tab for
+  Compare, Analysis, the Agent Directory, and a small Agent Desk corner tab for
   transparency — whoever wants to watch the live working can open it. A
   mandi agent sees only Bhav Daalo (post today's approximate price) and
   Verify ID. A visitor who only wants prices sees Aaj ke Bhav and Compare
@@ -88,6 +88,18 @@ right. So every number in this app carries its evidence:
 - **Spoilage risk.** Per-vegetable perishability (palak and mirchi high,
   aaloo and pyaaz low) multiplied by haul distance gives a kam / madhyam /
   zyada risk label, factored transparently into the net amount.
+- **Analysis tab for farmers.** Proper charts for every mandi and every
+  vegetable (including user-added ones), in every language: 7-day and
+  12-month season price trend lines with a min–max band for a single
+  mandi, a mandi bar chart with the highest bhav highlighted seller-side,
+  a seasonal price-index chart with peak, trough and current month
+  marked, summary stats (highest mandi, average modal, 7-day change,
+  volatility), sow/sell month guidance for Chhattisgarh seasons, and a
+  deterministic "which vegetable to grow" ranking scored from price
+  level, momentum, seasonal fit, stability and spoilage risk. All
+  seasonal data is sample data; estimates are shown with uncertainty and
+  profit is never guaranteed. Charts are lightweight custom SVG with
+  ARIA labels and a data-table alternative.
 - **Agent Directory.** Registered vegetable agents by village, town and
   city (Gaon / Kasba / Shahar) around Bhilai, Raipur, Durg, Rajnandgaon,
   Kawardha and Bemetara, with verified badges, languages, specialization,

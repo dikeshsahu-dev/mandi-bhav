@@ -1,4 +1,4 @@
-export const FARMER_TABS = ['board', 'compare', 'directory', 'terminal']
+export const FARMER_TABS = ['board', 'compare', 'analysis', 'directory', 'terminal']
 export const VISITOR_TABS = ['board', 'compare']
 export const AGENT_TABS = ['post', 'verify']
 
