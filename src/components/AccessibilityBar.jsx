@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { ContrastIcon, GlobeIcon } from './Icons'
+import Ltr from './Ltr'
 
 export function LanguageSelect({ id = 'language-select' }) {
   const { language, setLanguage, languages, t } = useLanguage()
@@ -41,7 +42,7 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
           : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
       }`}
     >
-      {label}
+      <Ltr>{label}</Ltr>
     </button>
   )
 

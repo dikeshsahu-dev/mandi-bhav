@@ -38,15 +38,17 @@ export function formatChangePct(pct) {
 
 export function formatDisplayDate(isoDate) {
   if (!isoDate) return ''
-  const parts = isoDate.split('-')
+  const parts = String(isoDate).split('-')
   if (parts.length !== 3) return isoDate
-  const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
-  if (Number.isNaN(dateObj.getTime())) return isoDate
-  return dateObj.toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const [year, month, day] = parts
+  if (!year || !month || !day) return isoDate
+  return `${day.padStart(2, '0')}/${month.padStart(2, '0')}/${year}`
+}
+
+export function formatDateDMY(date = new Date()) {
+  const day = String(date.getDate()).padStart(2, '0')
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  return `${day}/${month}/${date.getFullYear()}`
 }
 
 export function maskGovId(idType, rawValue) {

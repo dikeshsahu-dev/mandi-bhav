@@ -102,14 +102,14 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) 
       time: stepTime(620),
       type: 'tool_call',
       tag: 'TOOL_CALL',
-      text: `evaluate_7d_momentum({ window: "7d", baseline: "prior_day_modal" })`,
+      text: `evaluate_day_change({ baseline: "prior_day_modal" })`,
     },
     {
       id: 'res-trend',
       time: stepTime(860),
       type: 'success',
       tag: 'OK',
-      text: `${best.mandi} 7d momentum ${formatChangePct(best.changePct)}; quote verified by ${best.agentName} (${best.isDemo ? 'DEMO' : 'AGENT LIVE'})`,
+      text: `${best.mandi} change since yesterday ${formatChangePct(best.changePct)}; quote verified by ${best.agentName} (${best.isDemo ? 'DEMO' : 'AGENT LIVE'})`,
     },
     {
       id: 'tool-logistics',

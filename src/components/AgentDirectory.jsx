@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { AGENTS, phoneDigits } from '../data/agents'
 import { MANDIS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -9,6 +9,7 @@ import {
   SearchIcon,
   ShieldCheckIcon,
 } from './Icons'
+import Ltr from './Ltr'
 
 const PLACE_TYPE_KEYS = {
   Gaon: 'directory.gaon',
@@ -16,10 +17,13 @@ const PLACE_TYPE_KEYS = {
   Shahar: 'directory.shahar',
 }
 
-export default function AgentDirectory() {
+export default function AgentDirectory({
+  searchQuery,
+  onSearchChange,
+  selectedMandi,
+  onSelectMandi,
+}) {
   const { t } = useLanguage()
-  const [searchQuery, setSearchQuery] = useState('')
-  const [selectedMandi, setSelectedMandi] = useState('All')
 
   const filteredAgents = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
@@ -39,7 +43,7 @@ export default function AgentDirectory() {
     <section aria-label={t('directory.heading')} className="space-y-4">
       <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
         <div className="pb-3 border-b border-[#E4E7EC]">
-          <span className="section-label block">AGENT DIRECTORY · एजेंट सूची</span>
+          <span className="section-label block">{t('tab.directory')}</span>
           <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
             {t('directory.heading')}
           </h2>
@@ -54,7 +58,7 @@ export default function AgentDirectory() {
               inputMode="search"
               role="searchbox"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('directory.searchPlaceholder')}
               aria-label={t('directory.searchPlaceholder')}
               className="w-full min-h-[48px] pl-9 pr-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
@@ -71,7 +75,7 @@ export default function AgentDirectory() {
                 <button
                   key={mandi}
                   type="button"
-                  onClick={() => setSelectedMandi(mandi)}
+                  onClick={() => onSelectMandi(mandi)}
                   aria-pressed={active}
                   className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
                     active
@@ -98,8 +102,18 @@ export default function AgentDirectory() {
       </div>
 
       {filteredAgents.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center">
+        <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center space-y-3">
           <p className="text-sm font-medium text-[#101828]">{t('directory.noResults')}</p>
+          <button
+            type="button"
+            onClick={() => {
+              onSearchChange('')
+              onSelectMandi('All')
+            }}
+            className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            {t('directory.clearFilters')}
+          </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -108,7 +122,7 @@ export default function AgentDirectory() {
             return (
               <article
                 key={agent.id}
-                className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition-colors hover:border-[#0B3D2E]/40"
+                className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition duration-200 hover:border-[#0B3D2E]/40 hover:-translate-y-px"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -149,14 +163,21 @@ export default function AgentDirectory() {
                       </dd>
                     </div>
                   </dl>
-                  <p className="mt-3 font-mono text-base font-bold tracking-wide text-[#0B3D2E] tabular-nums">
-                    {agent.phone}
-                    <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-semibold text-[10px] align-middle">
-                      DEMO
-                    </span>
-                  </p>
+                  {agent.verified ? (
+                    <p className="mt-3 font-mono text-base font-bold tracking-wide text-[#0B3D2E] tabular-nums">
+                      <Ltr>{agent.phone}</Ltr>
+                      <span className="ms-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-semibold text-[10px] align-middle">
+                        DEMO
+                      </span>
+                    </p>
+                  ) : (
+                    <p className="mt-3 text-sm font-medium text-[#475467] bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] px-3 py-2.5">
+                      {t('directory.numberAfterVerification')}
+                    </p>
+                  )}
                 </div>
 
+                {agent.verified ? (
                 <div className="mt-4 pt-3 border-t border-[#E4E7EC] grid grid-cols-2 gap-2">
                   <a
                     href={`tel:+91${digits}`}
@@ -177,6 +198,7 @@ export default function AgentDirectory() {
                     <span>{t('directory.whatsapp')}</span>
                   </a>
                 </div>
+                ) : null}
               </article>
             )
           })}

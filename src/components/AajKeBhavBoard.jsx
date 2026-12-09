@@ -2,6 +2,7 @@ import { MANDIS, VEGETABLES } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatINR } from '../utils/format'
 import { CloseIcon, SearchIcon, SlidersIcon } from './Icons'
+import Ltr from './Ltr'
 import PriceCard from './PriceCard'
 
 export default function AajKeBhavBoard({
@@ -49,11 +50,11 @@ export default function AajKeBhavBoard({
     .filter(Boolean)
 
   return (
-    <section aria-label="Aaj ke Bhav price board" className="space-y-4">
+    <section aria-label={t('board.heading')} className="space-y-4">
       {justPublished ? (
         <div
           role="status"
-          className="bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
+          className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
         >
           <div className="text-xs leading-relaxed">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFD8A8] block font-semibold">
@@ -62,14 +63,14 @@ export default function AajKeBhavBoard({
             <span className="mt-0.5 block">
               {justPublished.vegLabel} ({justPublished.mandi}):{' '}
               <strong className="font-mono tabular-nums">
-                {formatINR(justPublished.minPrice)}–{formatINR(justPublished.maxPrice)} per quintal
+                <Ltr>{formatINR(justPublished.minPrice)}–{formatINR(justPublished.maxPrice)}</Ltr> {t('common.perQuintal')}
               </strong>
             </span>
           </div>
           <button
             type="button"
             onClick={onDismissPublished}
-            aria-label="Dismiss notification"
+            aria-label={t('post.dismiss')}
             className="p-1.5 rounded-[4px] text-white/80 hover:text-white hover:bg-[#083023] cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
@@ -80,7 +81,7 @@ export default function AajKeBhavBoard({
       <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E4E7EC]">
           <div>
-            <span className="section-label block">AAJ KE BHAV · आज के भाव</span>
+            <span className="section-label block">{t('tab.board')}</span>
             <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
               {t('board.heading')}
             </h2>
@@ -91,7 +92,7 @@ export default function AajKeBhavBoard({
             </p>
           </div>
           <span className="font-mono text-xs font-semibold text-[#0B3D2E] bg-[#F7F8F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
-            {cards.length}/{VEGETABLES.length} {t('board.commodities')}
+            <Ltr>{cards.length}/{VEGETABLES.length}</Ltr> {t('board.commodities')}
           </span>
         </div>
 
@@ -112,7 +113,7 @@ export default function AajKeBhavBoard({
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
-                aria-label="Clear search"
+                aria-label={t('board.clearSearch')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[4px] text-[#475467] hover:text-[#101828] cursor-pointer"
               >
                 <CloseIcon className="w-3.5 h-3.5" />
@@ -148,12 +149,12 @@ export default function AajKeBhavBoard({
 
       {cards.length === 0 ? (
         <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center space-y-2.5">
-          <span className="section-label block">NO MATCHING CROPS</span>
+          <span className="section-label block">{t('board.noMatch')}</span>
           <p className="font-serif text-lg font-bold text-[#101828]">
             {t('board.noMatch')} &ldquo;{searchQuery}&rdquo;
           </p>
           <p className="text-xs text-[#475467] max-w-md mx-auto">
-            Try searching Tamatar, Aaloo, Pyaaz, Bhindi, ticker codes like TMTR, or English names like Tomato or Spinach.
+            {t('board.noMatchHint')}
           </p>
           <div className="pt-1">
             <button

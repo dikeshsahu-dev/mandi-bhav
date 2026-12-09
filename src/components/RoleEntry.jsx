@@ -12,7 +12,7 @@ export default function RoleEntry({
   const { t } = useLanguage()
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#101828] flex flex-col">
+    <div className="app-shell-enter min-h-screen bg-[#FFFFFF] text-[#101828] flex flex-col">
       <header className="bg-[#0B3D2E] text-white border-b border-[#06281D]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -29,8 +29,7 @@ export default function RoleEntry({
                 </span>
               </div>
               <p className="text-[11px] text-white/75 mt-1 tracking-wide">
-                Mandi Bhav &middot; सब्ज़ी का सेंसेक्स &middot; Bhilai &middot; Raipur &middot;
-                Durg
+                Bhilai &middot; Raipur &middot; Durg
               </p>
             </div>
           </div>
@@ -49,16 +48,16 @@ export default function RoleEntry({
       </header>
 
       <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0B3D2E] text-center leading-tight">
+        <h1 className="entry-rise font-serif text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0B3D2E] text-center leading-tight">
           {t('entry.title')}
         </h1>
-        <p className="text-base text-[#475467] text-center mt-3">{t('entry.subtitle')}</p>
+        <p className="entry-rise entry-delay-1 text-base text-[#475467] text-center mt-3">{t('entry.subtitle')}</p>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <button
             type="button"
             onClick={() => onSelectRole('farmer')}
-            className="text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition-colors hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="entry-card entry-delay-2 text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition duration-200 hover:border-[#0B3D2E] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
           >
             <span className="w-12 h-12 rounded-[6px] bg-[#0B3D2E] text-white flex items-center justify-center">
               <SproutIcon className="w-6 h-6" />
@@ -78,7 +77,7 @@ export default function RoleEntry({
           <button
             type="button"
             onClick={() => onSelectRole('agent')}
-            className="text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition-colors hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="entry-card entry-delay-3 text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition duration-200 hover:border-[#0B3D2E] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
           >
             <span className="w-12 h-12 rounded-[6px] bg-[#0B3D2E] text-white flex items-center justify-center relative">
               <TagIcon className="w-6 h-6" />
@@ -100,7 +99,7 @@ export default function RoleEntry({
         <div className="mt-6 text-center">
           <button
             type="button"
-            onClick={() => onSelectRole('farmer')}
+            onClick={() => onSelectRole('visitor')}
             className="min-h-[48px] px-3 text-sm font-medium text-[#475467] underline underline-offset-4 hover:text-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
           >
             {t('entry.viewOnly')}

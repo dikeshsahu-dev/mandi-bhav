@@ -9,7 +9,7 @@ import MandiCompare from './components/MandiCompare'
 import RoleEntry from './components/RoleEntry'
 import VerifyAgent from './components/VerifyAgent'
 import VoiceAgent from './components/VoiceAgent'
-import { VEGETABLES } from './data/seedData'
+import { DISPATCH_ORIGINS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
 import { getChangePercent } from './utils/format'
 import {
@@ -25,13 +25,14 @@ const ROLE_STORAGE_KEY = 'mandi_bhav_role'
 const TEXT_SCALE_KEY = 'mandi_bhav_text_scale'
 const CONTRAST_KEY = 'mandi_bhav_contrast'
 
-const FARMER_TABS = ['terminal', 'board', 'compare', 'directory']
+const FARMER_TABS = ['board', 'compare', 'directory', 'terminal']
+const VISITOR_TABS = ['board', 'compare']
 const AGENT_TABS = ['post', 'verify']
 
 function loadRole() {
   try {
     const saved = window.localStorage.getItem(ROLE_STORAGE_KEY)
-    if (saved === 'farmer' || saved === 'agent') return saved
+    if (saved === 'farmer' || saved === 'agent' || saved === 'visitor') return saved
   } catch {
     // localStorage blocked; entry screen will ask again
   }
@@ -63,11 +64,14 @@ export default function App() {
   const [role, setRole] = useState(() => loadRole())
   const [showEntry, setShowEntry] = useState(() => loadRole() === null)
   const [activeTab, setActiveTab] = useState(() =>
-    loadRole() === 'agent' ? 'post' : 'terminal',
+    loadRole() === 'agent' ? 'post' : 'board',
   )
   const [selectedVegId, setSelectedVegId] = useState(VEGETABLES[0].id)
   const [lotQuintals, setLotQuintals] = useState(25)
   const [terminalRunSignal, setTerminalRunSignal] = useState(0)
+  const [terminalOriginId, setTerminalOriginId] = useState(DISPATCH_ORIGINS[0].id)
+  const [directorySearchQuery, setDirectorySearchQuery] = useState('')
+  const [directoryMandi, setDirectoryMandi] = useState('All')
   const [selectedMandi, setSelectedMandi] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [justPublished, setJustPublished] = useState(null)
@@ -119,15 +123,16 @@ export default function App() {
       // Ignore storage errors; role still applies for this session
     }
     setShowEntry(false)
-    navigateTab(nextRole === 'agent' ? 'post' : 'terminal')
+    navigateTab(nextRole === 'agent' ? 'post' : 'board')
   }
 
-  const allowedTabs = role === 'agent' ? AGENT_TABS : FARMER_TABS
+  const allowedTabs =
+    role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
   const effectiveTab = allowedTabs.includes(activeTab)
     ? activeTab
     : role === 'agent'
       ? 'post'
-      : 'terminal'
+      : 'board'
 
   const marketAvgChange = useMemo(() => {
     const latestPerVeg = VEGETABLES.map((veg) => {
@@ -206,7 +211,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8F7] text-[#101828] flex flex-col">
+    <div className="app-shell-enter min-h-screen bg-[#F7F8F7] text-[#101828] flex flex-col">
       <a href="#main-content" className="skip-link">
         {t('header.skipToContent')}
       </a>
@@ -233,32 +238,21 @@ export default function App() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6 focus:outline-none"
+        key={effectiveTab}
+        className="screen-enter flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6 focus:outline-none"
       >
-        {role !== 'agent' && effectiveTab === 'terminal' ? (
-          <>
-            <AgentTerminal
-              quotes={quotes}
-              selectedVegId={selectedVegId}
-              onSelectVegId={setSelectedVegId}
-              lotQuintals={lotQuintals}
-              onLotQuintalsChange={setLotQuintals}
-              runSignal={terminalRunSignal}
-              onOpenBoardForVeg={handleOpenBoardForVeg}
-            />
-            <div className="pt-4 border-t border-[#E4E7EC]">
-              <AajKeBhavBoard
-                quotes={quotes}
-                selectedMandi={selectedMandi}
-                onSelectMandi={setSelectedMandi}
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-                justPublished={null}
-                onDismissPublished={() => setJustPublished(null)}
-                onAnalyzeInTerminal={handleAnalyzeInTerminal}
-              />
-            </div>
-          </>
+        {role === 'farmer' && effectiveTab === 'terminal' ? (
+          <AgentTerminal
+            quotes={quotes}
+            selectedVegId={selectedVegId}
+            onSelectVegId={setSelectedVegId}
+            lotQuintals={lotQuintals}
+            onLotQuintalsChange={setLotQuintals}
+            originId={terminalOriginId}
+            onOriginChange={setTerminalOriginId}
+            runSignal={terminalRunSignal}
+            onOpenBoardForVeg={handleOpenBoardForVeg}
+          />
         ) : null}
 
         {role !== 'agent' && effectiveTab === 'board' ? (
@@ -270,15 +264,25 @@ export default function App() {
             onSearchChange={setSearchQuery}
             justPublished={null}
             onDismissPublished={() => setJustPublished(null)}
-            onAnalyzeInTerminal={handleAnalyzeInTerminal}
+            onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
           />
         ) : null}
 
         {role !== 'agent' && effectiveTab === 'compare' ? (
-          <MandiCompare quotes={quotes} onAnalyzeInTerminal={handleAnalyzeInTerminal} />
+          <MandiCompare
+            quotes={quotes}
+            onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
+          />
         ) : null}
 
-        {role !== 'agent' && effectiveTab === 'directory' ? <AgentDirectory /> : null}
+        {role === 'farmer' && effectiveTab === 'directory' ? (
+          <AgentDirectory
+            searchQuery={directorySearchQuery}
+            onSearchChange={setDirectorySearchQuery}
+            selectedMandi={directoryMandi}
+            onSelectMandi={setDirectoryMandi}
+          />
+        ) : null}
 
         {role === 'agent' && effectiveTab === 'post' ? (
           <BhavDaaloForm
@@ -308,12 +312,13 @@ export default function App() {
         </div>
       </footer>
 
-      {role !== 'agent' ? (
+      {role === 'farmer' ? (
         <VoiceAgent
           quotes={quotes}
           onShowBoard={handleOpenBoardForVeg}
           onShowTerminal={handleVoiceShowTerminal}
           onNavigateTab={navigateTab}
+          originId={terminalOriginId}
         />
       ) : null}
     </div>

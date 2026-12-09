@@ -9,6 +9,7 @@ import {
   MinusIcon,
   ShieldCheckIcon,
 } from './Icons'
+import Ltr from './Ltr'
 import Sparkline from './Sparkline'
 
 export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
@@ -28,11 +29,11 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
       : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC]'
 
   return (
-    <article className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition-colors hover:border-[#0B3D2E]/40">
+    <article className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition duration-200 hover:border-[#0B3D2E]/40 hover:-translate-y-px">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
           <div className="px-2 py-1.5 rounded-[4px] bg-[#0B3D2E] text-[#FFD8A8] font-mono text-[11px] font-semibold tracking-wider shrink-0">
-            {vegetable.code}
+            <Ltr>{vegetable.code}</Ltr>
           </div>
           <div className="min-w-0">
             <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#101828] leading-tight">
@@ -59,32 +60,32 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           ) : (
             <MinusIcon className="w-3.5 h-3.5" />
           )}
-          {formatChangePct(pct)}
+          <Ltr>{formatChangePct(pct)}</Ltr>
         </span>
       </div>
 
       <div className="mt-3 pt-3 border-t border-[#E4E7EC] flex items-center justify-between gap-3">
         <div>
           <span className="section-label block text-[10px]">
-            TODAY&apos;S RANGE (PER QUINTAL)
+            {t('price.todayRange')}
           </span>
           <div className="flex items-baseline gap-1.5 mt-1">
             <span className="font-mono text-xl font-bold tracking-tight text-[#0B3D2E] tabular-nums">
-              {formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}
+              <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
             </span>
             <span className="text-[11px] font-medium text-[#475467]">{t('common.perQuintal')}</span>
           </div>
           <span className="block text-[11px] text-[#475467] font-mono tabular-nums mt-1">
-            Prev modal:{' '}
+            {t('price.prevModal')}:{' '}
             <strong className="text-[#101828]">
-              {history.length >= 2 ? `${formatINR(history[history.length - 2])} per quintal` : '—'}
+              {history.length >= 2 ? <><Ltr>{formatINR(history[history.length - 2])}</Ltr> {t('common.perQuintal')}</> : '—'}
             </strong>
           </span>
         </div>
 
         <div className="text-right shrink-0">
           <span className="section-label block text-[10px] mb-1">
-            7-DAY TREND
+            {t('price.trend7')}
           </span>
           <Sparkline
             data={history}
@@ -99,11 +100,11 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           {entry.isVerified ? (
             <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#F7F8F7] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px] shrink-0">
               <ShieldCheckIcon className="w-3 h-3" />
-              VERIFIED
+              {t('price.verified')}
             </span>
           ) : (
             <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#475467] bg-[#F7F8F7] border border-[#E4E7EC] px-1.5 py-0.5 rounded-[4px] shrink-0">
-              AGENT POST
+              {t('price.agentPost')}
             </span>
           )}
           <span className="text-[#101828] font-medium truncate">{entry.agentName}</span>
@@ -121,7 +122,7 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
           )}
           <span className="inline-flex items-center gap-1 text-[#475467] font-mono tabular-nums">
             <CalendarIcon className="w-3 h-3" />
-            {formatDisplayDate(entry.date)}
+            <Ltr>{formatDisplayDate(entry.date)}</Ltr>
           </span>
           {onAnalyzeInTerminal ? (
             <button

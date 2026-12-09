@@ -21,6 +21,13 @@
       -apple-system, sans-serif;
   }
 
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     margin: 0;
     background-color: #F7F8F7;
@@ -36,6 +43,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Keep numbers, ranges, dates and phone numbers in LTR order inside RTL text. */
+.bidi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .section-label {
@@ -78,23 +93,49 @@ html.high-contrast body {
 html.high-contrast main,
 html.high-contrast footer {
   background-color: #FFFFFF;
+  color: #000000;
 }
 
-html.high-contrast * {
-  border-color: #1A1A1A !important;
+html.high-contrast main *,
+html.high-contrast footer * {
+  border-color: #000000 !important;
+}
+
+html.high-contrast main :where(p, span, div, li, dt, dd, td, th, label, h1, h2, h3, strong),
+html.high-contrast footer :where(p, span, div) {
+  color: #000000 !important;
+}
+
+html.high-contrast main :where(section, article, form, table, div),
+html.high-contrast footer {
+  background-color: #FFFFFF !important;
+}
+
+html.high-contrast main :where(button, a, input, select),
+html.high-contrast footer :where(button, a) {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+html.high-contrast main :where(button[aria-pressed='true'], a[href^='tel:']) {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.high-contrast header * {
+  border-color: #FFFFFF !important;
 }
 
 html.high-contrast .section-label {
   color: #000000;
-}
-
-html.high-contrast a,
-html.high-contrast button {
-  text-decoration-thickness: 2px;
+  font-weight: 800;
 }
 
 html.high-contrast :focus-visible {
-  outline: 3px solid #000000;
+  outline: 4px solid #000000;
   outline-offset: 2px;
 }
 
@@ -107,6 +148,10 @@ html.high-contrast :focus-visible {
   }
 }
 
+.ticker-container {
+  direction: ltr;
+}
+
 .ticker-track {
   display: flex;
   width: max-content;
@@ -116,7 +161,11 @@ html.high-contrast :focus-visible {
 
 .ticker-container:hover .ticker-track,
 .ticker-container:active .ticker-track,
-.ticker-container:focus-within .ticker-track {
+.ticker-container:focus-within .ticker-container {
+  direction: ltr;
+}
+
+.ticker-track {
   animation-play-state: paused;
 }
 
@@ -166,11 +215,110 @@ html.high-contrast :focus-visible {
   animation: voice-dot-blink 1s ease-in-out infinite;
 }
 
+
+/* Minimal professional entrance and micro-interactions */
+@keyframes app-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes banner-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-shell-enter {
+  animation: app-fade-in 350ms ease-out both;
+}
+
+.entry-rise {
+  animation: rise-in 420ms ease-out both;
+}
+
+.entry-card {
+  animation: rise-in 420ms ease-out backwards;
+}
+
+.entry-delay-1 { animation-delay: 70ms; }
+.entry-delay-2 { animation-delay: 150ms; }
+.entry-delay-3 { animation-delay: 230ms; }
+
+.screen-enter {
+  animation: screen-in 200ms ease-out both;
+}
+
+.report-row {
+  animation: rise-in 300ms ease-out both;
+}
+
+.success-banner {
+  animation: banner-slide-down 260ms ease-out both;
+}
+
+button,
+a {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+button:active,
+a:active {
+  transform: translateY(1px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
   .animate-log-line,
   .voice-listening-pulse,
-  .voice-listening-dot {
+  .voice-listening-dot,
+  .app-shell-enter,
+  .entry-rise,
+  .entry-card,
+  .screen-enter,
+  .report-row,
+  .success-banner {
     animation: none;
+  }
+
+  button,
+  a {
+    transition: none;
+  }
+
+  button:active,
+  a:active {
+    transform: none;
   }
 }

@@ -1,7 +1,10 @@
 import { VEGETABLES } from '../data/seedData'
+import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatINR, getChangePercent } from '../utils/format'
+import Ltr from './Ltr'
 
 export default function LiveTicker({ quotes }) {
+  const { t } = useLanguage()
   const tickerItems = VEGETABLES.map((veg) => {
     const vegQuotes = quotes
       .filter((q) => q.vegetableId === veg.id)
@@ -26,14 +29,16 @@ export default function LiveTicker({ quotes }) {
           className="inline-flex items-center gap-2 px-4 py-1.5 border-r border-white/15 shrink-0 font-mono"
         >
           <span className="text-[11px] font-semibold tracking-wider text-[#FFA94D]">
-            {veg.code}
+            <Ltr>{veg.code}</Ltr>
           </span>
           <span className="text-[11px] text-white/80 font-sans">
-            {veg.hindi}
+            {veg.hindi} · {entry.mandi}
           </span>
           <span className="text-xs font-medium text-white tabular-nums">
-            {formatINR(entry.minPrice)}–{formatINR(entry.maxPrice)}
-            <span className="text-white/70 text-[10px] ml-1">per quintal</span>
+            <Ltr>
+              {formatINR(entry.minPrice)}–{formatINR(entry.maxPrice)}
+            </Ltr>
+            <span className="text-white/70 text-[10px] ms-1">{t('common.perQuintal')}</span>
           </span>
           <span
             className={`text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-[4px] ${
@@ -44,7 +49,7 @@ export default function LiveTicker({ quotes }) {
                   : 'text-white/70'
             }`}
           >
-            {isUp ? '▲' : isDown ? '▼' : '–'} {formatChangePct(pct)}
+            <Ltr>{isUp ? '▲' : isDown ? '▼' : '–'} {formatChangePct(pct)}</Ltr>
           </span>
         </div>
       )
@@ -53,13 +58,13 @@ export default function LiveTicker({ quotes }) {
   return (
     <div
       className="ticker-container bg-[#052118] text-white border-b border-[#E4E7EC] overflow-hidden select-none"
-      aria-label="Live market price ticker"
+      aria-label={t('ticker.featuredRates')}
     >
       <div className="flex items-stretch">
         <div className="shrink-0 bg-[#0B3D2E] px-3 py-1.5 flex items-center gap-2 border-r border-white/15 z-10">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E8590C]" aria-hidden="true" />
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFD8A8]">
-            LIVE BHAV · PER QUINTAL
+            {t('ticker.featuredRates')}
           </span>
         </div>
         <div className="overflow-hidden flex-1">

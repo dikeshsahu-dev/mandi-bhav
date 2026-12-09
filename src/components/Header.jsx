@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatChangePct } from '../utils/format'
+import { formatChangePct, formatDateDMY } from '../utils/format'
+import Ltr from './Ltr'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
   PlusSquareIcon,
@@ -14,10 +15,15 @@ import {
 } from './Icons'
 
 const FARMER_TABS = [
-  { id: 'terminal', labelKey: 'tab.terminal', icon: TerminalIcon },
   { id: 'board', labelKey: 'tab.board', icon: TrendLineIcon },
   { id: 'compare', labelKey: 'tab.compare', icon: ScaleIcon },
   { id: 'directory', labelKey: 'tab.directory', icon: UsersIcon },
+  { id: 'terminal', labelKey: 'tab.terminal', icon: TerminalIcon, secondary: true },
+]
+
+const VISITOR_TABS = [
+  { id: 'board', labelKey: 'tab.board', icon: TrendLineIcon },
+  { id: 'compare', labelKey: 'tab.compare', icon: ScaleIcon },
 ]
 
 const AGENT_TABS = [
@@ -43,12 +49,9 @@ export default function Header({
 }) {
   const { t } = useLanguage()
   const isUp = marketAvgChange >= 0
-  const tabs = role === 'agent' ? AGENT_TABS : FARMER_TABS
-  const todayLabel = new Date().toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  const tabs =
+    role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
+  const todayLabel = formatDateDMY()
 
   return (
     <header className="bg-[#0B3D2E] text-white border-b border-[#06281D]">
@@ -72,12 +75,15 @@ export default function Header({
                 </span>
               )}
               <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-white/40 text-white font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
-                {role === 'agent' ? t('header.roleAgent') : t('header.roleFarmer')}
+                {role === 'agent'
+                  ? t('header.roleAgent')
+                  : role === 'visitor'
+                    ? t('header.roleVisitor')
+                    : t('header.roleFarmer')}
               </span>
             </div>
             <p className="text-[11px] text-white/75 mt-1 tracking-wide">
-              Mandi Bhav Terminal &middot; सब्ज़ी का सेंसेक्स &middot; Bhilai &middot; Raipur
-              &middot; Durg
+Bhilai &middot; Raipur &middot; Durg
             </p>
           </div>
         </div>
@@ -92,7 +98,7 @@ export default function Header({
                 isUp ? 'bg-[#FFFFFF] text-[#15803D]' : 'bg-[#FFFFFF] text-[#B91C1C]'
               }`}
             >
-              {isUp ? '▲' : '▼'} {formatChangePct(marketAvgChange)}
+              <Ltr>{isUp ? '▲' : '▼'} {formatChangePct(marketAvgChange)}</Ltr>
             </span>
           </div>
 
@@ -132,7 +138,7 @@ export default function Header({
           ) : null}
 
           <span className="hidden md:inline-block font-mono text-[11px] text-white/70 tabular-nums pl-1">
-            {todayLabel}
+            <Ltr>{todayLabel}</Ltr>
           </span>
         </div>
       </div>
@@ -169,7 +175,11 @@ export default function Header({
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 min-h-[48px] px-3.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#0B3D2E] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C] ${
+                className={`inline-flex items-center gap-1.5 min-h-[48px] border-b-2 whitespace-nowrap transition duration-200 cursor-pointer focus:outline-none focus-visible:bg-[#0B3D2E] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C] ${
+                  tab.secondary
+                    ? 'ms-auto px-2.5 text-[11px] font-medium opacity-90'
+                    : 'px-3.5 text-xs font-medium'
+                } ${
                   active
                     ? 'border-[#E8590C] text-white bg-[#0B3D2E]'
                     : 'border-transparent text-white/70 hover:text-white hover:bg-[#0B3D2E]/60'
@@ -177,6 +187,12 @@ export default function Header({
               >
                 <Icon className="w-3.5 h-3.5" />
                 <span>{t(tab.labelKey)}</span>
+                {tab.secondary ? (
+                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/25 px-1.5 py-0.5 text-[9px] font-medium normal-case tracking-normal text-white/75">
+                    <span className="w-1 h-1 rounded-full bg-[#E8590C]" aria-hidden="true" />
+                    {t('tab.terminalLive')}
+                  </span>
+                ) : null}
                 {tab.id === 'verify' && agentProfile?.isVerified ? (
                   <span className="w-1.5 h-1.5 rounded-full bg-[#E8590C]" aria-hidden="true" />
                 ) : null}

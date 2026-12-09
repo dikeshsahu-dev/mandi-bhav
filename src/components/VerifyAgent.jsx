@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { MANDIS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
-import { maskGovId } from '../utils/format'
+import { formatDateDMY, maskGovId } from '../utils/format'
+import Ltr from './Ltr'
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -31,7 +32,7 @@ export default function VerifyAgent({
   const [idType, setIdType] = useState(agentProfile?.idType || 'aadhaar')
   const [govIdInput, setGovIdInput] = useState('')
   const [otpInput, setOtpInput] = useState('')
-  const [consent, setConsent] = useState(true)
+  const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
 
   const effectiveStep = agentProfile?.isVerified ? 3 : step
@@ -85,11 +86,7 @@ export default function VerifyAgent({
       mandi,
       idType,
       maskedId: previewMaskedId,
-      verifiedAt: new Date().toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-      }),
+      verifiedAt: formatDateDMY(),
     }
     onSaveVerifiedAgent(profile)
     setStep(3)
@@ -100,14 +97,15 @@ export default function VerifyAgent({
     setAgentName('')
     setGovIdInput('')
     setOtpInput('')
+    setConsent(false)
     setError('')
     setStep(1)
   }
 
   return (
-    <section aria-label="Agent Verification flow" className="max-w-2xl mx-auto space-y-4">
+    <section aria-label={t('verify.heading')} className="max-w-2xl mx-auto space-y-4">
       <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
-        <span className="section-label block">MANDI AGENT VERIFY · एजेंट सत्यापन</span>
+        <span className="section-label block">{t('tab.verify')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
           {t('verify.heading')}
         </h2>
@@ -295,7 +293,7 @@ export default function VerifyAgent({
                 className="flex items-center gap-1.5 text-xs font-semibold text-[#101828]"
               >
                 <KeyIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
-                <span>Enter Demo OTP</span>
+                <span>{t('verify.demoOtp')}</span>
               </label>
               <button
                 type="button"
@@ -319,7 +317,7 @@ export default function VerifyAgent({
               className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-lg font-bold tracking-[0.25em] text-center text-[#0B3D2E] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
             <p className="text-[11px] text-[#475467] mt-1.5 text-center">
-              Demo OTP code: <strong className="font-mono text-[#0B3D2E]">1234</strong>
+              {t('verify.demoOtpNote', { code: '1234' })}
             </p>
           </div>
 
@@ -398,7 +396,7 @@ export default function VerifyAgent({
               </p>
               <div className="flex items-center justify-between text-[11px] text-[#475467] pt-2 border-t border-[#E4E7EC] font-mono">
                 <span>Primary Mandi: {agentProfile.mandi}</span>
-                <span>Verified: {agentProfile.verifiedAt}</span>
+                <span><Ltr>{agentProfile.verifiedAt}</Ltr></span>
               </div>
             </div>
 

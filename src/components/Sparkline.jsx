@@ -1,4 +1,5 @@
 import { formatINR } from '../utils/format'
+import Ltr from './Ltr'
 
 export default function Sparkline({ data = [], isPositive = true, isNeutral = false }) {
   if (!Array.isArray(data) || data.length < 2) {
@@ -56,7 +57,7 @@ export default function Sparkline({ data = [], isPositive = true, isNeutral = fa
         />
       </svg>
       <span className="font-mono text-[10px] text-[#475467] tabular-nums leading-none mt-1">
-        7d: {formatINR(min)}–{formatINR(max)}
+        <Ltr>7d: {formatINR(min)}–{formatINR(max)}</Ltr>
       </span>
     </div>
   )

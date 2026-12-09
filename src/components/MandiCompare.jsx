@@ -9,6 +9,7 @@ import {
   getMidPrice,
 } from '../utils/format'
 import { ArrowRightIcon, ShieldCheckIcon } from './Icons'
+import Ltr from './Ltr'
 
 export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
   const { t } = useLanguage()
@@ -24,25 +25,21 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
       changePct: getChangePercent(entry),
     }))
     .sort((a, b) => {
-      if (a.midPrice !== b.midPrice) return a.midPrice - b.midPrice
-      return a.minPrice - b.minPrice
+      if (a.midPrice !== b.midPrice) return b.midPrice - a.midPrice
+      return b.maxPrice - a.maxPrice
     })
 
-  const cheapest = comparedMandis[0]
-  const costliest = comparedMandis[comparedMandis.length - 1]
-  const maxSpread =
-    cheapest && costliest ? Math.round(costliest.midPrice - cheapest.midPrice) : 0
-  const maxSpreadPct =
-    cheapest && costliest && costliest.midPrice > 0 && maxSpread > 0
-      ? Number(((maxSpread / costliest.midPrice) * 100).toFixed(1))
-      : 0
+  const highest = comparedMandis[0]
+  const lowest = comparedMandis[comparedMandis.length - 1]
+  const extraPerQuintal =
+    highest && lowest ? Math.round(highest.midPrice - lowest.midPrice) : 0
 
   return (
-    <section aria-label="Mandi Compare screen" className="space-y-4">
+    <section aria-label={t('compare.heading')} className="space-y-4">
       <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E4E7EC]">
           <div>
-            <span className="section-label block">MANDI COMPARE · मंडी तुलना</span>
+            <span className="section-label block">{t('tab.compare')}</span>
             <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
               {t('compare.heading')}
             </h2>
@@ -54,7 +51,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
               onClick={() => onAnalyzeInTerminal(selectedVeg.id)}
               className="min-h-[48px] px-3.5 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
-              <span>Simulate Seller Profit in Agent Desk</span>
+              <span>{t('compare.simulateProfit')}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
             </button>
           ) : null}
@@ -83,7 +80,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                       active ? 'text-[#FFD8A8]' : 'text-[#475467]'
                     }`}
                   >
-                    {veg.code}
+                    <Ltr>{veg.code}</Ltr>
                   </span>
                 </button>
               )
@@ -92,38 +89,43 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
         </div>
       </div>
 
-      {cheapest ? (
+      {highest ? (
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="section-label block">LOWEST PROCUREMENT RATE</span>
+              <span className="section-label block">{t('compare.bestRateLabel')}</span>
               <h3 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
-                {cheapest.mandi} Mandi &mdash; {selectedVeg.hindi} / {selectedVeg.english}
+                {highest.mandi} &middot; {selectedVeg.hindi} / {selectedVeg.english}
               </h3>
               <p className="text-xs text-[#475467] mt-0.5">
-                {selectedVeg.hindiDevanagari} &middot; {MANDI_DETAILS[cheapest.mandi]?.market}
+                {selectedVeg.hindiDevanagari} &middot; {MANDI_DETAILS[highest.mandi]?.market}
               </p>
             </div>
-            <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[#E4E7EC] pt-3 sm:pt-0 sm:pl-5">
-              <span className="section-label block">SPREAD SAVINGS</span>
+            <div className="sm:text-right border-t sm:border-t-0 sm:border-s border-[#E4E7EC] pt-3 sm:pt-0 sm:ps-5">
+              <span className="section-label block">{t('compare.extraEarning')}</span>
               <div className="font-mono text-2xl font-bold text-[#15803D] tabular-nums mt-0.5">
-                {maxSpread > 0
-                  ? `Save ${formatINR(maxSpread)} per quintal`
-                  : `${formatINR(cheapest.midPrice)} per quintal`}
+                <Ltr>
+                  {extraPerQuintal > 0
+                    ? `+${formatINR(extraPerQuintal)}`
+                    : formatINR(highest.midPrice)}
+                </Ltr>
               </div>
-              <span className="font-mono text-[11px] text-[#475467] tabular-nums">
-                {maxSpread > 0
-                  ? `${maxSpreadPct}% below ${costliest.mandi} modal rate`
-                  : 'All 3 mandis share identical modal rate'}
+              <span className="text-[11px] text-[#475467]">
+                {extraPerQuintal > 0
+                  ? t('compare.extraVsLowest', {
+                      amount: `\u2066${formatINR(extraPerQuintal)}\u2069`,
+                      mandi: lowest.mandi,
+                    })
+                  : t('compare.sameRate')}
               </span>
             </div>
           </div>
         </div>
       ) : (
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 text-center">
-          <p className="text-sm font-medium text-[#101828]">No comparison quotes available</p>
+          <p className="text-sm font-medium text-[#101828]">{t('compare.noQuotes')}</p>
           <p className="text-xs text-[#475467] mt-1">
-            Add wholesale rates in Bhav Daalo or reset demo data to inspect regional spreads.
+{t('compare.noQuotesSub')}
           </p>
         </div>
       )}
@@ -131,30 +133,32 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
       {comparedMandis.length > 0 ? (
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
           <div className="px-4 py-3 border-b border-[#E4E7EC] flex items-center justify-between">
-            <span className="section-label">FINANCIAL COMPARISON TABLE (PER QUINTAL)</span>
-            <span className="font-mono text-[11px] text-[#475467]">{selectedVeg.code}</span>
+            <span className="section-label">{t('compare.tableTitle')}</span>
+            <span className="font-mono text-[11px] text-[#475467]"><Ltr>{selectedVeg.code}</Ltr></span>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] font-mono text-[10px] uppercase tracking-wider text-[#475467]">
-                  <th className="py-2.5 px-4 font-semibold">Rank &amp; Mandi</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Range (₹ per quintal)</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Modal (₹ per quintal)</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">7d Change</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Spread vs Best</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Reporting Agent</th>
+                  <th className="py-2.5 px-4 font-semibold">{t('compare.rankMandi')}</th>
+                  <th className="py-2.5 px-4 font-semibold text-right">{t('compare.rangePerQuintal')}</th>
+                  <th className="py-2.5 px-4 font-semibold text-right">{t('compare.modalPerQuintal')}</th>
+                  <th className="py-2.5 px-4 font-semibold text-right">{t('compare.changeYesterday')}</th>
+                  <th className="py-2.5 px-4 font-semibold text-right">{t('compare.spreadVsBest')}</th>
+                  <th className="py-2.5 px-4 font-semibold text-right">{t('compare.reportingAgent')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E7EC] font-mono text-xs tabular-nums">
                 {comparedMandis.map((entry, index) => {
-                  const isCheapest = index === 0
-                  const diffFromCheapest = cheapest
-                    ? Math.round(entry.midPrice - cheapest.midPrice)
+                  const isHighest = index === 0
+                  const isLowest =
+                    index === comparedMandis.length - 1 && comparedMandis.length > 1
+                  const diffFromHighest = highest
+                    ? Math.round(entry.midPrice - highest.midPrice)
                     : 0
                   const diffPct =
-                    cheapest && cheapest.midPrice > 0 && diffFromCheapest > 0
-                      ? Number(((diffFromCheapest / cheapest.midPrice) * 100).toFixed(1))
+                    highest && highest.midPrice > 0 && diffFromHighest < 0
+                      ? Number(((diffFromHighest / highest.midPrice) * 100).toFixed(1))
                       : 0
                   const meta = MANDI_DETAILS[entry.mandi]
                   const isUp = entry.changePct > 0.04
@@ -164,22 +168,27 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                     <tr
                       key={entry.id}
                       className={
-                        isCheapest
-                          ? 'bg-[#FFF1E6] border-l-4 border-l-[#E8590C]'
+                        isHighest
+                          ? 'bg-[#FFF1E6] border-s-4 border-s-[#E8590C]'
                           : 'bg-[#FFFFFF] hover:bg-[#F7F8F7]'
                       }
                     >
                       <td className="py-3.5 px-4 font-sans">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-mono text-xs font-semibold text-[#475467]">
-                            #{index + 1}
+                            <Ltr>#{index + 1}</Ltr>
                           </span>
                           <span className="font-semibold text-sm text-[#101828]">
                             {entry.mandi}
                           </span>
-                          {isCheapest ? (
-                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-white font-mono text-[10px] font-semibold uppercase tracking-wider">
-                              BEST
+                          {isHighest ? (
+                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-white text-[10px] font-semibold uppercase tracking-wider">
+                              {t('compare.highestBadge')}
+                            </span>
+                          ) : null}
+                          {isLowest && extraPerQuintal > 0 ? (
+                            <span className="px-1.5 py-0.5 rounded-[4px] border border-[#E4E7EC] text-[#475467] text-[10px] font-semibold">
+                              {t('compare.lowestLabel')}
                             </span>
                           ) : null}
                         </div>
@@ -188,28 +197,32 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-right text-[#101828] whitespace-nowrap">
-                        {formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}
+                        <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
                       </td>
                       <td className="py-3.5 px-4 text-right font-bold text-[#0B3D2E] whitespace-nowrap">
-                        {formatINR(entry.midPrice)}
+                        <Ltr>{formatINR(entry.midPrice)}</Ltr>
                       </td>
                       <td
                         className={`py-3.5 px-4 text-right font-semibold whitespace-nowrap ${
                           isUp ? 'text-[#15803D]' : isDown ? 'text-[#B91C1C]' : 'text-[#475467]'
                         }`}
                       >
-                        {isUp ? '▲' : isDown ? '▼' : '–'} {formatChangePct(entry.changePct)}
+                        <Ltr>{isUp ? '▲' : isDown ? '▼' : '–'} {formatChangePct(entry.changePct)}</Ltr>
                       </td>
                       <td
                         className={`py-3.5 px-4 text-right font-semibold whitespace-nowrap ${
-                          diffFromCheapest > 0 ? 'text-[#B91C1C]' : 'text-[#15803D]'
+                          diffFromHighest < 0 ? 'text-[#B91C1C]' : 'text-[#15803D]'
                         }`}
                       >
-                        {isCheapest
-                          ? 'Lowest'
-                          : diffFromCheapest > 0
-                            ? `+${formatINR(diffFromCheapest)} (+${diffPct}%)`
-                            : 'Same'}
+                        {isHighest ? (
+                          t('compare.highestBadge')
+                        ) : diffFromHighest < 0 ? (
+                          <Ltr>
+                            {formatINR(diffFromHighest)} ({diffPct}%)
+                          </Ltr>
+                        ) : (
+                          t('compare.sameRate')
+                        )}
                       </td>
                       <td className="py-3.5 px-4 text-right font-sans">
                         <div className="inline-flex items-center justify-end gap-1.5">
@@ -219,7 +232,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                           <span className="text-xs font-medium text-[#101828]">{entry.agentName}</span>
                         </div>
                         <span className="block font-mono text-[10px] text-[#475467]">
-                          {entry.isDemo ? 'DEMO' : 'LIVE'} &middot; {formatDisplayDate(entry.date)}
+                          {entry.isDemo ? 'DEMO' : 'LIVE'} &middot; <Ltr>{formatDisplayDate(entry.date)}</Ltr>
                         </span>
                       </td>
                     </tr>

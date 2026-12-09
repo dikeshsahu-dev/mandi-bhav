@@ -6,6 +6,7 @@ import { analyzeMandiLot } from '../utils/agentEngine'
 import { getChangePercent, getMidPrice } from '../utils/format'
 import { parseVoiceIntent } from '../utils/voiceIntent'
 import { CloseIcon, MicIcon, PhoneIcon, VolumeIcon } from './Icons'
+import Ltr from './Ltr'
 
 function getRecognitionCtor() {
   if (typeof window === 'undefined') return null
@@ -16,7 +17,20 @@ function formatSpokenNumber(value) {
   return Math.round(Number(value) || 0).toLocaleString('en-IN')
 }
 
-export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavigateTab }) {
+function renderBidiText(text) {
+  const parts = String(text).split(/(₹?[0-9][0-9,\s]*(?:\.[0-9]+)?%?)/g)
+  return parts.map((part, index) =>
+    /[0-9]/.test(part) ? <Ltr key={index}>{part}</Ltr> : part,
+  )
+}
+
+export default function VoiceAgent({
+  quotes,
+  onShowBoard,
+  onShowTerminal,
+  onNavigateTab,
+  originId,
+}) {
   const { t, language, languageMeta } = useLanguage()
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState(false)
@@ -156,7 +170,9 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
           })
         }
         onNavigateTab('directory')
-        return translate('voice.agentNotFound')
+        return `${translate('voice.agentNotFound')} ${translate(
+          'directory.numberAfterVerification',
+        )}`
       }
       if (intent.type === 'sell') {
         const veg = VEGETABLES.find((v) => v.id === intent.vegetableId)
@@ -165,17 +181,17 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
           quotes: quotesRef.current,
           vegetableId: intent.vegetableId,
           lotQuintals: qty,
-          originId: DISPATCH_ORIGINS[0].id,
+          originId: originId || DISPATCH_ORIGINS[0].id,
         })
         if (veg && result) {
           onShowTerminal(intent.vegetableId, qty)
-          return translate('voice.sellReply', {
+          return `${translate('voice.sellReply', {
             qty,
             veg: vegDisplayName(veg),
             mandi: result.best.mandi,
             netPerQ: formatSpokenNumber(result.best.netPerQuintal),
             total: formatSpokenNumber(result.best.netRealization),
-          })
+          })} ${translate('voice.originNote', { origin: result.origin.label })}`
         }
         return translate('voice.notUnderstood')
       }
@@ -210,7 +226,7 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
       }
       return translate('voice.notUnderstood')
     },
-    [onNavigateTab, onShowBoard, onShowTerminal, vegDisplayName],
+    [onNavigateTab, onShowBoard, onShowTerminal, originId, vegDisplayName],
   )
 
   const stopConversation = useCallback(() => {
@@ -248,7 +264,7 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
 
       if (result.error === 'not-allowed' || result.error === 'service-not-allowed') {
         setNotice(tRef.current('voice.micDenied'))
-        setReply(tRef.current('voice.micDenied'))
+        setReply('')
         activeRef.current = false
         break
       }
@@ -286,15 +302,21 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
     startConversation()
   }
 
-  const handleTypedSubmit = async (e) => {
-    e.preventDefault()
-    const question = typed.trim()
-    if (!question) return
-    setTyped('')
-    setTranscript(question)
-    const answer = processQuestion(question)
+  const askQuestion = async (question) => {
+    const cleanQuestion = question.trim()
+    if (!cleanQuestion) return
+    setNotice('')
+    setTranscript(cleanQuestion)
+    const answer = processQuestion(cleanQuestion)
     setReply(answer)
     await speak(answer)
+  }
+
+  const handleTypedSubmit = async (e) => {
+    e.preventDefault()
+    const question = typed
+    setTyped('')
+    await askQuestion(question)
   }
 
   useEffect(
@@ -368,7 +390,7 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
             {reply ? (
               <div aria-live="polite">
                 <span className="section-label block">{t('voice.agentSays')}</span>
-                <p className="text-lg text-[#101828] leading-relaxed mt-1">{reply}</p>
+                <p className="text-lg text-[#101828] leading-relaxed mt-1">{renderBidiText(reply)}</p>
               </div>
             ) : null}
 
@@ -380,17 +402,26 @@ export default function VoiceAgent({ quotes, onShowBoard, onShowTerminal, onNavi
               >
                 <PhoneIcon className="w-5 h-5" />
                 <span>
-                  {t('voice.callNow')}: {callAgent.name} · {callAgent.phone}
+                  {t('voice.callNow')}: {callAgent.name} · <Ltr>{callAgent.phone}</Ltr>
                 </span>
               </a>
             ) : null}
 
-            <div className="bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] p-3">
-              <ul className="text-sm text-[#475467] space-y-1 leading-relaxed">
-                <li>{t('voice.example1')}</li>
-                <li>{t('voice.example2')}</li>
-                <li>{t('voice.example3')}</li>
-              </ul>
+            <div className="bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] p-2 space-y-1">
+              {[
+                ['voice.example1', 'tamatar ka bhav kya hai'],
+                ['voice.example2', '50 quintal pyaaz kahan bechun'],
+                ['voice.example3', 'Bhilai ke agent ka number do'],
+              ].map(([labelKey, query]) => (
+                <button
+                  key={labelKey}
+                  type="button"
+                  onClick={() => askQuestion(query)}
+                  className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#0B3D2E] hover:bg-[#FFFFFF] hover:border-[#0B3D2E] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                >
+                  {t(labelKey)}
+                </button>
+              ))}
             </div>
 
             <form onSubmit={handleTypedSubmit} className="flex gap-2">

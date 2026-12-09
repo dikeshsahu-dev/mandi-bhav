@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { MANDIS, VEGETABLES, getTodayISO } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatINR } from '../utils/format'
+import { formatDisplayDate, formatINR } from '../utils/format'
+import Ltr from './Ltr'
 import {
   AlertIcon,
   CalendarIcon,
@@ -43,6 +44,10 @@ export default function BhavDaaloForm({
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (!agentProfile?.isVerified) {
+      setError(t('post.verifyRequiredTitle'))
+      return
+    }
     const trimmedName = agentName.trim()
     const minVal = Number(minPrice)
     const maxVal = Number(maxPrice)
@@ -82,9 +87,9 @@ export default function BhavDaaloForm({
   }
 
   return (
-    <section aria-label="Bhav Daalo form" className="max-w-2xl mx-auto space-y-4">
+    <section aria-label={t('post.heading')} className="max-w-2xl mx-auto space-y-4">
       <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
-        <span className="section-label block">BHAV DAALO · भाव डालो</span>
+        <span className="section-label block">{t('tab.post')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
           {t('post.heading')}
         </h2>
@@ -94,7 +99,7 @@ export default function BhavDaaloForm({
       {justPublished ? (
         <div
           role="status"
-          className="bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
+          className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
         >
           <div className="text-sm leading-relaxed">
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFD8A8] block font-semibold">
@@ -104,7 +109,7 @@ export default function BhavDaaloForm({
               {t('post.publishedBody', {
                 veg: justPublished.vegLabel,
                 mandi: justPublished.mandi,
-                range: `${formatINR(justPublished.minPrice)}–${formatINR(justPublished.maxPrice)}`,
+                range: `\u2066${formatINR(justPublished.minPrice)}–${formatINR(justPublished.maxPrice)}\u2069`,
               })}
             </span>
           </div>
@@ -144,9 +149,9 @@ export default function BhavDaaloForm({
           <div className="flex items-start gap-2.5 min-w-0">
             <AlertIcon className="w-4 h-4 text-[#E8590C] mt-0.5 shrink-0" />
             <div className="text-xs text-[#101828] leading-snug">
-              <span className="font-semibold block">Unverified Demo Mode</span>
+              <span className="font-semibold block">{t('post.verifyRequiredTitle')}</span>
               <span className="text-[11px] text-[#475467]">
-                Quotes publish immediately; complete 3-step verification to carry a Verified badge.
+                {t('post.verifyRequiredBody')}
               </span>
             </div>
           </div>
@@ -155,7 +160,7 @@ export default function BhavDaaloForm({
             onClick={onGoVerify}
             className="min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
           >
-            Verify ID
+            {t('tab.verify')}
           </button>
         </div>
       )}
@@ -165,6 +170,7 @@ export default function BhavDaaloForm({
         className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4"
         noValidate
       >
+        <fieldset disabled={!agentProfile?.isVerified} className="space-y-4 min-w-0">
         <div>
           <label
             htmlFor="agent-name-input"
@@ -234,7 +240,7 @@ export default function BhavDaaloForm({
               <span>
                 Current {mandi} rate:{' '}
                 <strong className="font-mono text-[#0B3D2E] tabular-nums">
-                  {formatINR(currentQuote.minPrice)} – {formatINR(currentQuote.maxPrice)} per quintal
+                  <Ltr>{formatINR(currentQuote.minPrice)} – {formatINR(currentQuote.maxPrice)}</Ltr> {t('common.perQuintal')}
                 </strong>
               </span>
               <button
@@ -307,6 +313,9 @@ export default function BhavDaaloForm({
             onChange={(e) => setDate(e.target.value)}
             className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           />
+          <p className="text-[11px] text-[#475467] mt-1.5">
+            {t('post.selectedDate')}: <Ltr>{formatDisplayDate(date)}</Ltr>
+          </p>
         </div>
 
         {error ? (
@@ -323,8 +332,13 @@ export default function BhavDaaloForm({
           className="w-full min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] active:bg-[#052118] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
         >
           <CheckIcon className="w-4 h-4" />
-          <span>Publish {selectedVeg.hindi} Bhav (per quintal)</span>
+          <span>
+            {agentProfile?.isVerified
+              ? `${t('tab.post')}: ${selectedVeg.hindi}`
+              : t('post.verifyRequiredTitle')}
+          </span>
         </button>
+        </fieldset>
       </form>
     </section>
   )
