@@ -5,7 +5,13 @@ import Header from './components/Header'
 import PriceTicker from './components/PriceTicker'
 import NotificationsPanel from './components/NotificationsPanel'
 import MandiCompare from './components/MandiCompare'
+import PriceNotice from './components/PriceNotice'
 import RoleEntry from './components/RoleEntry'
+import {
+  loadDismissedStamp,
+  saveDismissal,
+  shouldShowNotice,
+} from './utils/priceNotice'
 import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
 import { getChangePercent } from './utils/format'
@@ -129,6 +135,9 @@ export default function App() {
   const [prefillSubmission, setPrefillSubmission] = useState(null)
   const [preferredPlace, setPreferredPlace] = useState(() => loadPreferredPlace())
   const [helpOpen, setHelpOpen] = useState(false)
+  const [noticeDismissedStamp, setNoticeDismissedStamp] = useState(() =>
+    loadDismissedStamp(),
+  )
   const [agentSubmissions, setAgentSubmissions] = useState(() => {
     const saved = loadAgentSubmissions()
     if (saved.length > 0) return saved
@@ -413,6 +422,15 @@ export default function App() {
         key={effectiveTab}
         className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
+        {role !== 'agent' &&
+        effectiveTab === 'board' &&
+        shouldShowNotice(noticeDismissedStamp) ? (
+          <PriceNotice
+            variant="banner"
+            onDismiss={() => setNoticeDismissedStamp(saveDismissal())}
+          />
+        ) : null}
+
         {role === 'agent' && unseenRequests.length > 0 ? (
           <button
             type="button"
@@ -540,6 +558,7 @@ export default function App() {
           <div>
             <p className="font-serif text-lg font-bold text-[#0B3D2E] leading-none">Sabji ka Sensex</p>
             <p className="mt-2 leading-relaxed">{t('footer.demo')}</p>
+            <p className="mt-1 leading-relaxed">{t('notice.short')}</p>
             <p className="font-mono text-[11px] mt-2">{t('footer.rates')}</p>
           </div>
           <nav aria-label="AGMARKNET, e-NAM, data.gov.in, IMD" className="flex flex-col gap-1">

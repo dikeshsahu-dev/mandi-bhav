@@ -4,6 +4,7 @@ import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import { ArrowRightIcon, SproutIcon, TagIcon } from './Icons'
 import LogoMark from './LogoMark'
 import Ltr from './Ltr'
+import PriceNotice from './PriceNotice'
 
 export default function RoleEntry({
   onSelectRole,
@@ -58,6 +59,9 @@ export default function RoleEntry({
       </header>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-12">
+        <div className="entry-rise mb-6 sm:mb-8">
+          <PriceNotice variant="entry" />
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           <div className="lg:col-span-5">
             <h1 className="entry-rise font-serif text-3xl sm:text-5xl font-bold tracking-[-0.02em] text-[#101828] leading-[1.12]">
