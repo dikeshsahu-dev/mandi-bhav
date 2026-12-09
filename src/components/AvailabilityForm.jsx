@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { PRICE_UNITS } from '../utils/units'
+import VegetableIcon from './VegetableIcon'
 
 const inputClass =
   'w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]'
@@ -76,8 +77,9 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
       {open ? (
         <form onSubmit={handleSubmit} className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3" noValidate>
           <div>
-            <label htmlFor="avail-veg-hindi" className={labelClass}>
-              {t('post.vegHindiName')}
+            <label htmlFor="avail-veg-hindi" className={`${labelClass} flex items-center gap-2`}>
+              <VegetableIcon name={english || hindi} className="w-7 h-7 shrink-0" />
+              <span>{t('post.vegHindiName')}</span>
             </label>
             <input
               id="avail-veg-hindi"

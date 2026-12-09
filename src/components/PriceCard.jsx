@@ -13,6 +13,7 @@ import {
 } from './Icons'
 import Ltr from './Ltr'
 import QuoteSource from './QuoteSource'
+import VegetableIcon from './VegetableIcon'
 import { buildPriceShareText, whatsappShareUrl } from '../utils/productTools'
 import { getQuoteModal } from '../utils/priceTrust'
 import Sparkline from './Sparkline'
@@ -49,8 +50,8 @@ export default function PriceCard({
     <article className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] border-s-[3px] border-s-[#0B3D2E] p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
-          <div data-latin className="px-2 py-1.5 rounded-[4px] bg-[#0B3D2E] text-white font-mono text-[11px] font-semibold tracking-wider shrink-0">
-            <Ltr>{vegetable.code}</Ltr>
+          <div className="w-11 h-11 rounded-[4px] border border-[#E4E7EC] bg-[#F7F8F7] flex items-center justify-center shrink-0">
+            <VegetableIcon vegetable={vegetable} className="w-8 h-8" />
           </div>
           <div className="min-w-0">
             <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#101828] leading-tight">
@@ -58,6 +59,10 @@ export default function PriceCard({
             </h3>
             <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
               <span>{vegetable.hindiDevanagari}</span>
+              <span aria-hidden="true">&middot;</span>
+              <span data-latin className="font-mono font-semibold tracking-wider text-[#475467]">
+                <Ltr>{vegetable.code}</Ltr>
+              </span>
               <span aria-hidden="true">&middot;</span>
               <span className="inline-flex items-center gap-1 font-medium text-[#0B3D2E]">
                 <MapPinIcon className="w-3 h-3" />

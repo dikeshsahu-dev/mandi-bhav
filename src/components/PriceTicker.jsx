@@ -2,6 +2,7 @@ import { VEGETABLES } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatINR, getChangePercent } from '../utils/format'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 
 export default function PriceTicker({ quotes }) {
   const { t } = useLanguage()
@@ -28,6 +29,7 @@ export default function PriceTicker({ quotes }) {
           key={`${veg.id}-${suffix}`}
           className="inline-flex items-center gap-2 px-4 py-1.5 border-r border-white/15 shrink-0 font-mono"
         >
+          <VegetableIcon vegetable={veg} className="w-4 h-4 shrink-0" />
           <span className="text-[11px] font-semibold tracking-wider text-white">
             <Ltr>{veg.code}</Ltr>
           </span>

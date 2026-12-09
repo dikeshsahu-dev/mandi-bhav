@@ -13,6 +13,7 @@ import {
   resolveKgPerUnit,
 } from '../utils/units'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 import {
   AlertIcon,
   CalendarIcon,
@@ -378,9 +379,10 @@ export default function BhavDaaloForm({
         <div>
           <label
             htmlFor="veg-select"
-            className="block text-xs font-semibold text-[#101828] mb-1.5"
+            className="flex items-center gap-2 text-xs font-semibold text-[#101828] mb-1.5"
           >
-            {t('post.vegChoose')}
+            <VegetableIcon vegetable={selectedVeg} className="w-7 h-7 shrink-0" />
+            <span>{t('post.vegChoose')}</span>
           </label>
           <select
             id="veg-select"

@@ -1,6 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { CloseIcon } from './Icons'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 
 function timeAgo(createdAt, language) {
   const diffMs = Date.now() - createdAt
@@ -52,11 +53,17 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
               }`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-serif text-base font-bold text-[#101828]">
+                <h3 className="font-serif text-base font-bold text-[#101828] flex items-center gap-2">
+                  <VegetableIcon
+                    name={request.vegetableEnglish || request.vegetableHindi}
+                    className="w-7 h-7 shrink-0"
+                  />
+                  <span>
                   {request.vegetableHindi}
                   {request.vegetableEnglish !== request.vegetableHindi
                     ? ` / ${request.vegetableEnglish}`
                     : ''}
+                  </span>
                 </h3>
                 <span className="text-[11px] text-[#475467]">
                   {timeAgo(request.createdAt, language)}

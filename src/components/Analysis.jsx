@@ -10,6 +10,7 @@ import {
 } from '../utils/analysis'
 import { formatChangePct, formatINR } from '../utils/format'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 
 const SERIES_COLORS = ['#0B3D2E', '#175CD3', '#6941C6', '#027A48', '#B42318', '#93370D']
 
@@ -290,8 +291,9 @@ export default function Analysis({ quotes, mandis, vegetables }) {
 
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label htmlFor="analysis-veg" className="section-label block mb-1.5">
-              {t('analysis.selectVeg')}
+            <label htmlFor="analysis-veg" className="section-label flex items-center gap-2 mb-1.5">
+              <VegetableIcon vegetable={vegetable} className="w-7 h-7 shrink-0" />
+              <span>{t('analysis.selectVeg')}</span>
             </label>
             <select
               id="analysis-veg"
@@ -545,6 +547,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                 <span className="font-mono text-sm font-bold text-[#475467] w-6 shrink-0">
                   <Ltr>#{i + 1}</Ltr>
                 </span>
+                <VegetableIcon vegetable={row.vegetable} className="w-8 h-8 shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <button

@@ -11,6 +11,7 @@ import { getQuoteModal } from '../utils/priceTrust'
 import { ArrowRightIcon } from './Icons'
 import QuoteSource from './QuoteSource'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 
 export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }) {
   const { t } = useLanguage()
@@ -75,7 +76,10 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
                   }`}
                 >
-                  <span className="text-xs font-medium truncate">{veg.hindi}</span>
+                  <span className="flex items-center gap-2 min-w-0">
+                    <VegetableIcon vegetable={veg} className="w-6 h-6 shrink-0" />
+                    <span className="text-xs font-medium truncate">{veg.hindi}</span>
+                  </span>
                   <span
                     className={`font-mono text-[10px] font-semibold ${
                       active ? 'text-white/85' : 'text-[#475467]'
@@ -95,8 +99,11 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="section-label block">{t('compare.bestRateLabel')}</span>
-              <h3 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
-                {highest.mandi} &middot; {selectedVeg.hindi} / {selectedVeg.english}
+              <h3 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1 flex items-center gap-2.5">
+                <VegetableIcon vegetable={selectedVeg} className="w-9 h-9 shrink-0" />
+                <span>
+                  {highest.mandi} &middot; {selectedVeg.hindi} / {selectedVeg.english}
+                </span>
               </h3>
               <p className="text-xs text-[#475467] mt-0.5">
                 {selectedVeg.hindiDevanagari} &middot; {MANDI_DETAILS[highest.mandi]?.market}

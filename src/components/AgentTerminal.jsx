@@ -14,6 +14,7 @@ import {
   TerminalIcon,
 } from './Icons'
 import Ltr from './Ltr'
+import VegetableIcon from './VegetableIcon'
 import {
   addDecisionHistory,
   buildDecisionShareText,
@@ -208,9 +209,13 @@ export default function AgentTerminal({
           <div className="md:col-span-4">
             <label
               htmlFor="terminal-veg-select"
-              className="block text-xs font-medium text-[#101828] mb-1"
+              className="flex items-center gap-2 text-xs font-medium text-[#101828] mb-1"
             >
-              {t('terminal.commodity')}
+              <VegetableIcon
+                vegetable={vegetables.find((veg) => veg.id === selectedVegId)}
+                className="w-7 h-7 shrink-0"
+              />
+              <span>{t('terminal.commodity')}</span>
             </label>
             <select
               id="terminal-veg-select"
