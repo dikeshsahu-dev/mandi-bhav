@@ -148,6 +148,14 @@ function findQuantity(text) {
   return undefined
 }
 
+// Choose the recognition alternative that parses to a known intent;
+// fall back to the first (most confident) alternative.
+export function pickBestTranscript(alternatives) {
+  const list = (alternatives || []).filter((a) => a && a.trim())
+  if (list.length === 0) return ''
+  return list.find((a) => parseVoiceIntent(a).type !== 'unknown') || list[0]
+}
+
 export function parseVoiceIntent(transcript) {
   const text = normalize(transcript)
   if (!text) return { type: 'unknown' }

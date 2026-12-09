@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "కనీసం 6 అక్షరాల మండి లైసెన్స్ నంబర్ పెట్టండి.",
   "verify.otpError": "కింద కనిపించే 4 అంకెల డెమో OTP పెట్టండి.",
   "verify.consentError": "డెమో పరీక్ష పెట్టెలో గుర్తు పెట్టండి.",
+  "mandi.bhilai": "భిలాయ్",
+  "mandi.raipur": "రాయ్‌పూర్",
+  "mandi.durg": "దుర్గ్",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }

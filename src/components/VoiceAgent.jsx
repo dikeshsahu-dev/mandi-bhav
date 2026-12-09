@@ -4,7 +4,8 @@ import { DISPATCH_ORIGINS, VEGETABLES } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { analyzeMandiLot } from '../utils/agentEngine'
 import { getChangePercent, getMidPrice } from '../utils/format'
-import { parseVoiceIntent } from '../utils/voiceIntent'
+import { parseVoiceIntent, pickBestTranscript } from '../utils/voiceIntent'
+import { pickVoice, splitNumberParts } from '../utils/voiceText'
 import { CloseIcon, MicIcon, PhoneIcon, VolumeIcon } from './Icons'
 import Ltr from './Ltr'
 
@@ -18,10 +19,27 @@ function formatSpokenNumber(value) {
 }
 
 function renderBidiText(text) {
-  const parts = String(text).split(/(₹?[0-9][0-9,\s]*(?:\.[0-9]+)?%?)/g)
-  return parts.map((part, index) =>
-    /[0-9]/.test(part) ? <Ltr key={index}>{part}</Ltr> : part,
+  return splitNumberParts(text).map((part, index) =>
+    part.isNumber ? <Ltr key={index}>{part.text}</Ltr> : part.text,
   )
+}
+
+// Voices often load asynchronously; wait briefly for voiceschanged so a
+// Hindi reply is not spoken with the default English voice.
+function loadVoices(synth) {
+  const voices = synth.getVoices()
+  if (voices.length > 0) return Promise.resolve(voices)
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(() => resolve(synth.getVoices()), 600)
+    synth.addEventListener(
+      'voiceschanged',
+      () => {
+        window.clearTimeout(timer)
+        resolve(synth.getVoices())
+      },
+      { once: true },
+    )
+  })
 }
 
 export default function VoiceAgent({
@@ -59,22 +77,17 @@ export default function VoiceAgent({
   const ttsSupported = typeof window !== 'undefined' && 'speechSynthesis' in window
 
   const speak = useCallback(
-    (text) =>
-      new Promise((resolve) => {
-        if (!ttsSupported || !text) {
-          resolve()
-          return
-        }
-        const synth = window.speechSynthesis
-        synth.cancel()
-        const utterance = new SpeechSynthesisUtterance(text)
-        utterance.lang = speechLangRef.current
-        utterance.rate = 0.95
-        const voices = synth.getVoices()
-        const voice =
-          voices.find((v) => v.lang === speechLangRef.current) ||
-          voices.find((v) => v.lang?.startsWith(speechLangRef.current.split('-')[0]))
-        if (voice) utterance.voice = voice
+    async (text) => {
+      if (!ttsSupported || !text) return
+      const synth = window.speechSynthesis
+      synth.cancel()
+      const utterance = new SpeechSynthesisUtterance(text)
+      utterance.lang = speechLangRef.current
+      utterance.rate = 0.95
+      utterance.pitch = 1
+      const voice = pickVoice(await loadVoices(synth), speechLangRef.current)
+      if (voice) utterance.voice = voice
+      await new Promise((resolve) => {
         let settled = false
         const done = () => {
           if (settled) return
@@ -88,7 +101,8 @@ export default function VoiceAgent({
         synth.speak(utterance)
         // Safety net: some browsers never fire onend for long text.
         window.setTimeout(done, Math.max(4000, text.length * 220))
-      }),
+      })
+    },
     [ttsSupported],
   )
 
@@ -103,8 +117,8 @@ export default function VoiceAgent({
         const recognition = new Ctor()
         recognitionRef.current = recognition
         recognition.lang = speechLangRef.current
-        recognition.interimResults = false
-        recognition.maxAlternatives = 1
+        recognition.interimResults = true
+        recognition.maxAlternatives = 3
         recognition.continuous = false
         let settled = false
         const done = (result) => {
@@ -114,8 +128,21 @@ export default function VoiceAgent({
           resolve(result)
         }
         recognition.onresult = (event) => {
-          const text = event.results?.[0]?.[0]?.transcript || ''
-          done({ transcript: text })
+          const results = Array.from(event.results || [])
+          const finalResult = results.find((result) => result.isFinal)
+          if (!finalResult) {
+            // Live interim transcript while the farmer is still speaking.
+            const interim = results
+              .map((result) => result[0]?.transcript || '')
+              .join(' ')
+              .trim()
+            if (interim) setTranscript(interim)
+            return
+          }
+          const alternatives = Array.from(finalResult).map(
+            (alternative) => alternative.transcript,
+          )
+          done({ transcript: pickBestTranscript(alternatives) })
         }
         recognition.onerror = (event) => {
           done({ error: event.error || 'no-speech' })
@@ -138,6 +165,21 @@ export default function VoiceAgent({
     if (lang === 'en') return veg.english
     if (['hi', 'cg', 'mr'].includes(lang)) return veg.hindiDevanagari
     return veg.hindi
+  }, [])
+
+  // Mandi and origin names in the selected language's script, so a Hindi
+  // reply says भिलाई, not Bhilai. Falls back to the raw name if a
+  // user-added mandi has no translation.
+  const placeDisplayName = useCallback((name) => {
+    const key = `mandi.${String(name).toLowerCase()}`
+    const translated = tRef.current(key)
+    return translated === key ? name : translated
+  }, [])
+
+  const originDisplayName = useCallback((origin) => {
+    const key = `origin.${origin.id}`
+    const translated = tRef.current(key)
+    return translated === key ? origin.label : translated
   }, [])
 
   const processQuestion = useCallback(
@@ -165,7 +207,7 @@ export default function VoiceAgent({
         if (agent) {
           setCallAgent(agent)
           return translate('voice.agentReply', {
-            place: agent.place,
+            place: placeDisplayName(agent.place),
             name: agent.name,
             phone: phoneDigits(agent.phone).split('').join(' '),
           })
@@ -189,10 +231,10 @@ export default function VoiceAgent({
           return `${translate('voice.sellReply', {
             qty,
             veg: vegDisplayName(veg),
-            mandi: result.best.mandi,
+            mandi: placeDisplayName(result.best.mandi),
             netPerQ: formatSpokenNumber(result.best.netPerQuintal),
             total: formatSpokenNumber(result.best.netRealization),
-          })} ${translate('voice.originNote', { origin: result.origin.label })}`
+          })} ${translate('voice.originNote', { origin: originDisplayName(result.origin) })}`
         }
         return translate('voice.notUnderstood')
       }
@@ -216,7 +258,7 @@ export default function VoiceAgent({
           onShowBoard(veg.hindi, entry.mandi)
           return translate('voice.priceReply', {
             veg: vegDisplayName(veg),
-            mandi: entry.mandi,
+            mandi: placeDisplayName(entry.mandi),
             modal: formatSpokenNumber(modal),
             min: formatSpokenNumber(entry.minPrice),
             max: formatSpokenNumber(entry.maxPrice),
@@ -227,7 +269,7 @@ export default function VoiceAgent({
       }
       return translate('voice.notUnderstood')
     },
-    [onNavigateTab, onShowBoard, onShowTerminal, originId, vegDisplayName],
+    [onNavigateTab, onShowBoard, onShowTerminal, originId, vegDisplayName, placeDisplayName, originDisplayName],
   )
 
   const stopConversation = useCallback(() => {
@@ -303,12 +345,18 @@ export default function VoiceAgent({
     startConversation()
   }
 
-  const askQuestion = async (question) => {
+  const askQuestion = async (question, fallbackQuestion) => {
     const cleanQuestion = question.trim()
     if (!cleanQuestion) return
     setNotice('')
     setTranscript(cleanQuestion)
-    const answer = processQuestion(cleanQuestion)
+    // Intent parsing understands Hindi and English; for other languages
+    // the example buttons pass a Hindi fallback so they still work while
+    // the transcript stays in the selected language's script.
+    const answer =
+      parseVoiceIntent(cleanQuestion).type === 'unknown' && fallbackQuestion
+        ? processQuestion(fallbackQuestion)
+        : processQuestion(cleanQuestion)
     setReply(answer)
     await speak(answer)
   }
@@ -414,11 +462,11 @@ export default function VoiceAgent({
                 ['voice.example1', 'tamatar ka bhav kya hai'],
                 ['voice.example2', '50 quintal pyaaz kahan bechun'],
                 ['voice.example3', 'Bhilai ke agent ka number do'],
-              ].map(([labelKey, query]) => (
+              ].map(([labelKey, fallbackQuery]) => (
                 <button
                   key={labelKey}
                   type="button"
-                  onClick={() => askQuestion(query)}
+                  onClick={() => askQuestion(t(labelKey), fallbackQuery)}
                   className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#0B3D2E] hover:bg-[#FFFFFF] hover:border-[#0B3D2E] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                 >
                   {t(labelKey)}

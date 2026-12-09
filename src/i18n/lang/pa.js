@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਮੰਡੀ ਲਾਇਸੈਂਸ ਨੰਬਰ ਪਾਓ।",
   "verify.otpError": "ਹੇਠਾਂ ਦਿਖਾਇਆ 4 ਅੰਕਾਂ ਦਾ ਡੈਮੋ OTP ਪਾਓ।",
   "verify.consentError": "ਡੈਮੋ ਜਾਂਚ ਵਾਲੇ ਖਾਨੇ ਉੱਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ।",
+  "mandi.bhilai": "ਭਿਲਾਈ",
+  "mandi.raipur": "ਰਾਏਪੁਰ",
+  "mandi.durg": "ਦੁਰਗ",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }

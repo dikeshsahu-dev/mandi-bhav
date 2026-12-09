@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "कम से कम 6 अक्षरों का मंडी लाइसेंस नंबर डालें।",
   "verify.otpError": "नीचे दिखा 4 अंकों का डेमो OTP डालें।",
   "verify.consentError": "डेमो जांच वाले खाने पर निशान लगाएं।",
+  "mandi.bhilai": "भिलाई",
+  "mandi.raipur": "रायपुर",
+  "mandi.durg": "दुर्ग",
+  "origin.durg-farm": "दुर्ग फार्म गेट",
+  "origin.bhilai-yard": "भिलाई कलेक्शन यार्ड",
+  "origin.raipur-outskirts": "रायपुर रिंग रोड",
+  "origin.rajnandgaon": "राजनांदगांव क्लस्टर",
 }

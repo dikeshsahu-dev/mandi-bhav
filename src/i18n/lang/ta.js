@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "குறைந்தது 6 எழுத்துகள் கொண்ட மண்டி உரிம எண்ணைப் போடவும்.",
   "verify.otpError": "கீழே தெரியும் 4 இலக்க டெமோ OTP போடவும்.",
   "verify.consentError": "டெமோ சோதனை பெட்டியில் குறி வைக்கவும்.",
+  "mandi.bhilai": "பிலாய்",
+  "mandi.raipur": "ராய்ப்பூர்",
+  "mandi.durg": "துர்க்",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }

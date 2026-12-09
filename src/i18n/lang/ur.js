@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "کم از کم 6 حروف کا منڈی لائسنس نمبر ڈالیں۔",
   "verify.otpError": "نیچے نظر آنے والا 4 ہندسوں کا ڈیمو OTP ڈالیں۔",
   "verify.consentError": "ڈیمو جانچ خانے پر نشان لگائیں۔",
+  "mandi.bhilai": "بھلائی",
+  "mandi.raipur": "رائے پور",
+  "mandi.durg": "درگ",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }

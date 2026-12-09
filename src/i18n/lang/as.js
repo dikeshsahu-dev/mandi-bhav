@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "কমেও 6 আখৰৰ মণ্ডি অনুজ্ঞাপত্ৰ নম্বৰ দিয়ক।",
   "verify.otpError": "তলত দেখা 4 সংখ্যাৰ ডেমো OTP দিয়ক।",
   "verify.consentError": "ডেমো পৰীক্ষা বাকচত চিন দিয়ক।",
+  "mandi.bhilai": "ভিলাই",
+  "mandi.raipur": "ৰায়পুৰ",
+  "mandi.durg": "দুৰ্গ",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }

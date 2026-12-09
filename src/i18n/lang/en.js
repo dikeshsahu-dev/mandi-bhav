@@ -420,4 +420,11 @@ export default {
   "verify.licenseError": "Enter a mandi licence number of at least 6 characters.",
   "verify.otpError": "Enter the 4-digit demo OTP shown below.",
   "verify.consentError": "Confirm the demo verification checkbox.",
+  "mandi.bhilai": "Bhilai",
+  "mandi.raipur": "Raipur",
+  "mandi.durg": "Durg",
+  "origin.durg-farm": "Durg Farm Gate",
+  "origin.bhilai-yard": "Bhilai Collection Yard",
+  "origin.raipur-outskirts": "Raipur Ring Road",
+  "origin.rajnandgaon": "Rajnandgaon Cluster",
 }
