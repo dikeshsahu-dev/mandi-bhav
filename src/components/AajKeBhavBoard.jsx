@@ -1,6 +1,6 @@
 import { Suspense, lazy, useMemo, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { CloseIcon, SearchIcon, SlidersIcon } from './Icons'
+import { SlidersIcon } from './Icons'
 import Ltr from './Ltr'
 import AvailabilityForm from './AvailabilityForm'
 import BoardTools from './BoardTools'
@@ -18,7 +18,9 @@ import MandiPicker from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 import PriceCard from './PriceCard'
-import { mandiName, matchesVegetableSearch } from '../utils/localizedNames'
+import { mandiName, matchesVegetableSearch, vegName } from '../utils/localizedNames'
+import MandiSearchBar from './MandiSearchBar'
+import { getQuoteModal } from '../utils/priceTrust'
 
 const GovDataPanel = lazy(() => import('./GovDataPanel'))
 const CgMandiDirectory = lazy(() => import('./CgMandiDirectory'))
@@ -46,6 +48,8 @@ export default function AajKeBhavBoard({
   const [reportedQuoteId, setReportedQuoteId] = useState(null)
   const [govFilter, setGovFilter] = useState(null)
   const [showMandiRequest, setShowMandiRequest] = useState(false)
+  const [vegAcross, setVegAcross] = useState(null)
+  const [directResult, setDirectResult] = useState(null)
 
   const handleShowGovPrices = (entry) => {
     setGovFilter({ market: entry.market, district: entry.district, nonce: Date.now() })
@@ -81,15 +85,67 @@ export default function AajKeBhavBoard({
       }
     })
     .filter(Boolean)
+  const searchCards = directResult?.entry
+    ? [{ vegetable: directResult.vegetable, entry: directResult.entry }]
+    : vegAcross
+      ? quotes
+          .filter((q) => q.vegetableId === vegAcross.id)
+          .sort((a, b) => getQuoteModal(b) - getQuoteModal(a))
+          .map((entry) => ({ vegetable: vegAcross, entry }))
+      : null
   const cards = useMemo(
     () =>
-      favouritesOnly
+      searchCards ??
+      (favouritesOnly
         ? allCards.filter(({ vegetable, entry }) =>
             favourites.includes(favouriteKey(vegetable.id, entry.mandi)),
           )
-        : allCards,
-    [allCards, favourites, favouritesOnly],
+        : allCards),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [directResult, vegAcross, quotes, allCards, favourites, favouritesOnly],
   )
+  const highestEntryId = vegAcross && cards.length > 0 ? cards[0].entry.id : null
+
+  const ensureMandi = (option) => {
+    if (!mandis.some((m) => m.toLowerCase() === option.name.toLowerCase())) {
+      onAddMandi?.({ name: option.name, place: option.district || '' })
+    }
+    onSelectMandi(option.name)
+  }
+  const handleSearchMandi = (option) => {
+    ensureMandi(option)
+    onSearchChange('')
+    setVegAcross(null)
+    setDirectResult(null)
+    setFavouritesOnly(false)
+  }
+  const handleSearchVegetable = (vegetable) => {
+    onSelectMandi('All')
+    onSearchChange('')
+    setVegAcross(vegetable)
+    setDirectResult(null)
+    setFavouritesOnly(false)
+  }
+  const handleDirectSearch = (option, vegetable) => {
+    ensureMandi(option)
+    onSearchChange('')
+    setVegAcross(null)
+    setFavouritesOnly(false)
+    const entry =
+      quotes.find(
+        (q) =>
+          q.vegetableId === vegetable.id &&
+          q.mandi.toLowerCase() === option.name.toLowerCase(),
+      ) || null
+    setDirectResult({ vegetable, entry, mandi: option.name })
+  }
+  const handleClearSearch = () => {
+    onSelectMandi('All')
+    onSearchChange('')
+    setVegAcross(null)
+    setDirectResult(null)
+    setFavouritesOnly(false)
+  }
 
   const handleToggleFavourite = (vegetableId, mandi) => {
     const next = toggleFavourite(favourites, vegetableId, mandi)
@@ -106,6 +162,15 @@ export default function AajKeBhavBoard({
 
   return (
     <section aria-label={t('board.heading')} className="space-y-4">
+      <MandiSearchBar
+        mandiOptions={buildRegisteredMandiOptions({ customMandis })}
+        vegetables={vegetables}
+        onSelectMandi={handleSearchMandi}
+        onSelectVegetable={handleSearchVegetable}
+        onDirectSearch={handleDirectSearch}
+        onClear={handleClearSearch}
+      />
+
       <MarketStrip quotes={quotes} selectedMandi={selectedMandi} />
 
       <BoardTools
@@ -145,9 +210,13 @@ export default function AajKeBhavBoard({
               {t('board.heading')}
             </h2>
             <p className="text-xs text-[#595959] mt-0.5">
-              {selectedMandi === 'All'
-                ? t('board.subAll')
-                : t('board.subMandi', { mandi: mandiName(selectedMandi, language, t) })}
+              {directResult
+                ? t('search.directResult')
+                : vegAcross
+                  ? t('search.acrossMandis', { veg: vegName(vegAcross, language) })
+                  : selectedMandi === 'All'
+                    ? t('board.subAll')
+                    : t('board.subMandi', { mandi: mandiName(selectedMandi, language, t) })}
             </p>
           </div>
           <span className="font-mono text-xs font-semibold text-[#1A1A1A] bg-[#EAF6FD] border border-[#DDDDDD] px-2.5 py-1 rounded-full tabular-nums self-start md:self-auto">
@@ -155,36 +224,8 @@ export default function AajKeBhavBoard({
           </span>
         </div>
 
-        <div className="pt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          <div className="md:col-span-6 relative">
-            <label htmlFor="board-search" className="sr-only">{t('board.searchLabel')}</label>
-            <SearchIcon className="w-4 h-4 text-[#595959] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="board-search"
-              type="text"
-              inputMode="search"
-              role="searchbox"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder={t('board.searchPlaceholder')}
-              className="w-full min-h-[52px] pl-9 pr-12 rounded-full bg-[#EAF6FD] border border-[#DDDDDD] text-base sm:text-sm text-[#1A1A1A] placeholder:text-[#595959] focus:outline-none focus:border-[#147CBD] focus:bg-[#FFFFFF] transition-colors"
-            />
-            {searchQuery ? (
-              <button
-                type="button"
-                onClick={() => {
-                onSearchChange('')
-                setFavouritesOnly(false)
-              }}
-                aria-label={t('board.clearSearch')}
-                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-full text-[#595959] hover:text-[#0B5F94] cursor-pointer"
-              >
-                <CloseIcon className="w-4 h-4" />
-              </button>
-            ) : null}
-          </div>
-
-          <div className="md:col-span-6 tab-scroll scroll-affordance flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible md:justify-end pb-1 md:pb-0 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+        <div className="pt-3">
+          <div className="tab-scroll scroll-affordance flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible md:justify-end pb-1 md:pb-0 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
             <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#595959] mr-1">
               <SlidersIcon className="w-3.5 h-3.5" />
               <span>{t('board.mandiFilter')}</span>
@@ -195,7 +236,7 @@ export default function AajKeBhavBoard({
                 <button
                   key={mandi}
                   type="button"
-                  onClick={() => onSelectMandi(mandi)}
+                  onClick={() => { onSelectMandi(mandi); setVegAcross(null); setDirectResult(null) }}
                   aria-pressed={active}
                   className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD] ${
                     active
@@ -236,7 +277,7 @@ export default function AajKeBhavBoard({
         <div className="bg-[#FFFFFF] rounded-lg border border-[#DDDDDD] p-6 sm:p-8 text-center space-y-2.5">
           <span className="section-label block">{t('board.noMatch')}</span>
           <p className="font-serif text-lg font-bold text-[#1A1A1A]">
-            {favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}
+            {directResult && !directResult.entry ? t('search.noPrice') : favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}
           </p>
           <p className="text-xs text-[#595959] max-w-md mx-auto">
             {t('board.noMatchHint')}
@@ -244,10 +285,7 @@ export default function AajKeBhavBoard({
           <div className="pt-1">
             <button
               type="button"
-              onClick={() => {
-                onSearchChange('')
-                setFavouritesOnly(false)
-              }}
+              onClick={handleClearSearch}
               className="inline-flex items-center min-h-[48px] px-4 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               {t('board.showAll')}
@@ -266,6 +304,8 @@ export default function AajKeBhavBoard({
               onToggleFavourite={handleToggleFavourite}
               onReportPrice={handleReportPrice}
               reportThanks={reportedQuoteId === entry.id}
+              highlighted={entry.id === highestEntryId || Boolean(directResult?.entry)}
+              highlightLabel={entry.id === highestEntryId ? t('search.highest') : directResult?.entry ? t('search.directResult') : null}
             />
           ))}
         </div>

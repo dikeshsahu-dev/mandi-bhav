@@ -27,6 +27,8 @@ export default function PriceCard({
   onToggleFavourite,
   onReportPrice,
   reportThanks = false,
+  highlighted = false,
+  highlightLabel = null,
 }) {
   const { t, language } = useLanguage()
   const pct = getChangePercent(entry)
@@ -47,7 +49,12 @@ export default function PriceCard({
       : 'bg-[#EAF6FD] text-[#595959] border-[#DDDDDD]'
 
   return (
-    <article className="bg-[#FFFFFF] rounded-lg border border-[#DDDDDD] border-s-[3px] border-s-[#147CBD] p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
+    <article className={`bg-[#FFFFFF] rounded-lg border p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD] ${highlighted ? 'border-2 border-[#F7941E] ring-2 ring-[#F7941E]/30' : 'border-[#DDDDDD] border-s-[3px] border-s-[#147CBD]'}`}>
+      {highlighted && highlightLabel ? (
+        <span className="mb-2 self-start px-2 py-0.5 rounded-full bg-[#F7941E] text-[#1A1A1A] text-[11px] font-bold">
+          {highlightLabel}
+        </span>
+      ) : null}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
           <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg border border-[#DDDDDD] bg-[#EAF6FD] flex items-center justify-center shrink-0">
