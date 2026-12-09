@@ -23,8 +23,8 @@ export default function BrandLockup({
 }) {
   const { t } = useLanguage()
   const s = SIZES[size] || SIZES.md
-  const nameColor = dark ? 'text-white' : 'text-[#111827]'
-  const taglineColor = dark ? 'text-white/80' : 'text-[#57534E]'
+  const nameColor = dark ? 'text-white' : 'text-[#147CBD]'
+  const taglineColor = dark ? 'text-[#D6EEFA]' : 'text-[#595959]'
 
   if (variant === 'mark') {
     return <LogoMark className={s.mark} animate={animate} hoverReplay={hoverReplay} />
@@ -41,7 +41,7 @@ export default function BrandLockup({
             {t('brand.name')}
           </span>
           <span className={`block ${s.tagline} ${taglineColor} mt-2 font-medium`}>
-            <span className={`font-semibold ${dark ? 'text-[#FACC15]' : 'text-[#111827]'}`}>
+            <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B5F94]'}`}>
               {t('brand.tagline')}
             </span>
             {edition ? <span> &middot; {edition}</span> : null}
@@ -65,7 +65,7 @@ export default function BrandLockup({
           {t('brand.name')}
         </span>
         <span className={`block ${s.tagline} ${taglineColor} mt-1.5 font-medium`}>
-          <span className={`font-semibold ${dark ? 'text-[#FACC15]' : 'text-[#111827]'}`}>
+          <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B5F94]'}`}>
             {t('brand.tagline')}
           </span>
           {edition ? <span> &middot; {edition}</span> : null}

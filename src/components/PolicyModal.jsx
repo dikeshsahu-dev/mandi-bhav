@@ -75,7 +75,7 @@ export default function PolicyModal({ policy, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-40 bg-[#111827]/60 p-2 sm:p-6 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-40 bg-[#147CBD]/60 p-2 sm:p-6 overflow-y-auto overscroll-contain"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
@@ -85,16 +85,16 @@ export default function PolicyModal({ policy, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t(`policy.${policy}`)}
-        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] overflow-hidden"
+        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 bg-[#111827] text-white">
+        <div className="flex items-start justify-between gap-3 px-5 py-4 bg-[#147CBD] text-white">
           <div className="flex items-start gap-3 min-w-0">
             <span className="shrink-0 rounded-[12px] ring-1 ring-white/30">
               <LogoMark className="w-10 h-10 block" />
             </span>
             <div>
               <h2 className="font-serif text-2xl font-bold leading-tight">{t(`policy.${policy}`)}</h2>
-              <p className="text-xs text-white/70 mt-1 font-medium">
+              <p className="text-xs text-white mt-1 font-medium">
                 {t('brand.name')} — {t('brand.tagline')}
               </p>
             </div>
@@ -104,7 +104,7 @@ export default function PolicyModal({ policy, onClose }) {
             type="button"
             onClick={onClose}
             aria-label={t('policy.close')}
-            className="inline-flex items-center justify-center w-11 h-11 shrink-0 border border-white/40 rounded-[3px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="inline-flex items-center justify-center w-11 h-11 shrink-0 border border-white/40 rounded-lg cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <CloseIcon className="w-5 h-5" />
           </button>

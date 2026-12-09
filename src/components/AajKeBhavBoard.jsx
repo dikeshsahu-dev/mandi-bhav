@@ -137,20 +137,20 @@ export default function AajKeBhavBoard({
         <AvailabilityForm onSubmitAvailability={onSubmitAvailability} />
       ) : null}
 
-      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E5E0D5] p-3.5 sm:p-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E5E0D5]">
+      <div className="bg-[#FFFFFF] rounded-lg border border-[#DDDDDD] p-3.5 sm:p-4">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#DDDDDD]">
           <div>
             <span className="section-label block">{t('tab.board')}</span>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#111827] mt-1">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#1A1A1A] mt-1">
               {t('board.heading')}
             </h2>
-            <p className="text-xs text-[#57534E] mt-0.5">
+            <p className="text-xs text-[#595959] mt-0.5">
               {selectedMandi === 'All'
                 ? t('board.subAll')
                 : t('board.subMandi', { mandi: mandiName(selectedMandi, language, t) })}
             </p>
           </div>
-          <span className="font-mono text-xs font-semibold text-[#111827] bg-[#FFFBEB] border border-[#E5E0D5] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
+          <span className="font-mono text-xs font-semibold text-[#1A1A1A] bg-[#EAF6FD] border border-[#DDDDDD] px-2.5 py-1 rounded-full tabular-nums self-start md:self-auto">
             <Ltr>{cards.length}/{vegetables.length}</Ltr> {t('board.commodities')}
           </span>
         </div>
@@ -158,7 +158,7 @@ export default function AajKeBhavBoard({
         <div className="pt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-6 relative">
             <label htmlFor="board-search" className="sr-only">{t('board.searchLabel')}</label>
-            <SearchIcon className="w-4 h-4 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <SearchIcon className="w-4 h-4 text-[#595959] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="board-search"
               type="text"
@@ -167,7 +167,7 @@ export default function AajKeBhavBoard({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('board.searchPlaceholder')}
-              className="w-full min-h-[52px] pl-9 pr-12 rounded-[4px] bg-[#FFFBEB] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] placeholder:text-[#57534E] focus:outline-none focus:border-[#111827] focus:bg-[#FFFFFF] transition-colors"
+              className="w-full min-h-[52px] pl-9 pr-12 rounded-full bg-[#EAF6FD] border border-[#DDDDDD] text-base sm:text-sm text-[#1A1A1A] placeholder:text-[#595959] focus:outline-none focus:border-[#147CBD] focus:bg-[#FFFFFF] transition-colors"
             />
             {searchQuery ? (
               <button
@@ -177,7 +177,7 @@ export default function AajKeBhavBoard({
                 setFavouritesOnly(false)
               }}
                 aria-label={t('board.clearSearch')}
-                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-[#57534E] hover:text-[#111827] cursor-pointer"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-full text-[#595959] hover:text-[#0B5F94] cursor-pointer"
               >
                 <CloseIcon className="w-4 h-4" />
               </button>
@@ -185,7 +185,7 @@ export default function AajKeBhavBoard({
           </div>
 
           <div className="md:col-span-6 tab-scroll scroll-affordance flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible md:justify-end pb-1 md:pb-0 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#57534E] mr-1">
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#595959] mr-1">
               <SlidersIcon className="w-3.5 h-3.5" />
               <span>{t('board.mandiFilter')}</span>
             </span>
@@ -197,10 +197,10 @@ export default function AajKeBhavBoard({
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
                   aria-pressed={active}
-                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] ${
+                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD] ${
                     active
-                      ? 'bg-[#111827] text-[#FACC15] border-[#111827]'
-                      : 'bg-[#FFFBEB] text-[#111827] border-[#E5E0D5] hover:border-[#111827]'
+                      ? 'bg-[#147CBD] text-white border-[#0B5F94]'
+                      : 'bg-[#EAF6FD] text-[#1A1A1A] border-[#DDDDDD] hover:border-[#147CBD]'
                   }`}
                 >
                   {mandi === 'All' ? t('board.allMandis') : mandiName(mandi, language, t)}
@@ -210,7 +210,7 @@ export default function AajKeBhavBoard({
           </div>
         </div>
 
-        <div className="pt-3 mt-1 border-t border-[#E5E0D5] space-y-3">
+        <div className="pt-3 mt-1 border-t border-[#DDDDDD] space-y-3">
           <MandiPicker
             idPrefix="board-mandi"
             options={buildRegisteredMandiOptions({ customMandis })}
@@ -233,12 +233,12 @@ export default function AajKeBhavBoard({
       </div>
 
       {cards.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E5E0D5] p-6 sm:p-8 text-center space-y-2.5">
+        <div className="bg-[#FFFFFF] rounded-lg border border-[#DDDDDD] p-6 sm:p-8 text-center space-y-2.5">
           <span className="section-label block">{t('board.noMatch')}</span>
-          <p className="font-serif text-lg font-bold text-[#111827]">
+          <p className="font-serif text-lg font-bold text-[#1A1A1A]">
             {favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}
           </p>
-          <p className="text-xs text-[#57534E] max-w-md mx-auto">
+          <p className="text-xs text-[#595959] max-w-md mx-auto">
             {t('board.noMatchHint')}
           </p>
           <div className="pt-1">
@@ -248,7 +248,7 @@ export default function AajKeBhavBoard({
                 onSearchChange('')
                 setFavouritesOnly(false)
               }}
-              className="inline-flex items-center min-h-[48px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="inline-flex items-center min-h-[48px] px-4 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               {t('board.showAll')}
             </button>

@@ -14,8 +14,8 @@ import Ltr from './Ltr'
 import { mandiName, vegName } from '../utils/localizedNames'
 
 const inputClass =
-  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] focus:outline-none focus:border-[#111827]'
-const labelClass = 'block text-sm font-semibold text-[#111827] mb-1.5'
+  'w-full min-h-[52px] px-3 rounded-full bg-[#FFFFFF] border border-[#DDDDDD] text-base sm:text-sm text-[#1A1A1A] focus:outline-none focus:border-[#147CBD]'
+const labelClass = 'block text-sm font-semibold text-[#1A1A1A] mb-1.5'
 
 export default function BoardTools({
   role,
@@ -92,7 +92,7 @@ export default function BoardTools({
           type="button"
           onClick={onToggleFavouritesOnly}
           aria-pressed={favouritesOnly}
-          className={`flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-[3px] border text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827] ${favouritesOnly ? 'bg-[#111827] text-[#FACC15] border-[#111827]' : 'bg-[#FFFFFF] text-[#111827] border-[#E5E0D5] hover:border-[#111827]'}`}
+          className={`flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-full border text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD] ${favouritesOnly ? 'bg-[#147CBD] text-white border-[#0B5F94]' : 'bg-[#FFFFFF] text-[#1A1A1A] border-[#DDDDDD] hover:border-[#147CBD]'}`}
         >
           <StarIcon className="w-4 h-4" filled={favouritesOnly} />
           {t('board.favouritesOnly')}
@@ -100,7 +100,7 @@ export default function BoardTools({
         <button
           type="button"
           onClick={handleDownload}
-          className="flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] text-sm font-semibold text-[#111827] inline-flex items-center gap-1.5 hover:border-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+          className="flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-sm font-semibold text-[#1A1A1A] inline-flex items-center gap-1.5 hover:border-[#147CBD] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
         >
           <DownloadIcon className="w-4 h-4" />
           {t('board.downloadCsv')}
@@ -109,13 +109,13 @@ export default function BoardTools({
 
       {role === 'farmer' ? (
         <>
-          <div className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] p-3.5 sm:p-4">
+          <div className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-3.5 sm:p-4">
             <div className="flex items-start gap-2">
-              <MapPinIcon className="w-5 h-5 text-[#111827] shrink-0" />
+              <MapPinIcon className="w-5 h-5 text-[#1A1A1A] shrink-0" />
               <div className="min-w-0 flex-1">
-                <h3 className="font-serif text-base font-bold text-[#111827]">{t('place.title')}</h3>
+                <h3 className="font-serif text-base font-bold text-[#1A1A1A]">{t('place.title')}</h3>
                 {preferredPlace ? (
-                  <p className="text-sm text-[#111827] mt-1">
+                  <p className="text-sm text-[#1A1A1A] mt-1">
                     {t('place.greeting', { place: preferredPlace })}
                   </p>
                 ) : null}
@@ -136,7 +136,7 @@ export default function BoardTools({
                   <button
                     type="button"
                     onClick={handleSavePlace}
-                    className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                    className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                   >
                     {t('place.save')}
                   </button>
@@ -148,7 +148,7 @@ export default function BoardTools({
                         onPreferredPlaceChange('')
                         setPlaceSaved(false)
                       }}
-                      className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] text-sm font-semibold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                      className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-sm font-semibold text-[#1A1A1A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                     >
                       {t('place.clear')}
                     </button>
@@ -163,17 +163,17 @@ export default function BoardTools({
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] p-3.5 sm:p-4">
+          <div className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-3.5 sm:p-4">
             <div className="flex items-start gap-2">
-              <BellIcon className="w-5 h-5 text-[#111827] shrink-0" />
+              <BellIcon className="w-5 h-5 text-[#1A1A1A] shrink-0" />
               <div className="min-w-0 flex-1">
-                <h3 className="font-serif text-base font-bold text-[#111827]">{t('alert.title')}</h3>
-                <p className="text-xs text-[#57534E] mt-1">{t('alert.sub')}</p>
+                <h3 className="font-serif text-base font-bold text-[#1A1A1A]">{t('alert.title')}</h3>
+                <p className="text-xs text-[#595959] mt-1">{t('alert.sub')}</p>
 
                 {triggeredAlerts.length > 0 ? (
-                  <div role="status" aria-live="polite" className="mt-3 rounded-[3px] border border-[#15803D] bg-[#FFFBEB] px-3 py-2.5">
+                  <div role="status" aria-live="polite" className="mt-3 rounded-lg border border-[#15803D] bg-[#EAF6FD] px-3 py-2.5">
                     <p className="text-sm font-bold text-[#15803D]">{t('alert.bannerTitle')}</p>
-                    <ul className="mt-1 space-y-1 text-sm text-[#111827]">
+                    <ul className="mt-1 space-y-1 text-sm text-[#1A1A1A]">
                       {triggeredAlerts.map((alert) => (
                         <li key={alert.id}>
                           {t('alert.triggered', {
@@ -225,21 +225,21 @@ export default function BoardTools({
                       className={`${inputClass} font-mono tabular-nums`}
                     />
                   </div>
-                  <button type="submit" className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]">
+                  <button type="submit" className="w-full sm:w-auto min-h-[52px] px-4 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]">
                     {t('alert.add')}
                   </button>
                 </form>
                 {alertError ? <p role="alert" className="text-sm font-medium text-[#B91C1C] mt-2">{alertError}</p> : null}
 
                 {evaluatedAlerts.length > 0 ? (
-                  <ul className="mt-3 divide-y divide-[#E5E0D5] border border-[#E5E0D5] rounded-[3px] overflow-hidden">
+                  <ul className="mt-3 divide-y divide-[#DDDDDD] border border-[#DDDDDD] rounded-lg overflow-hidden">
                     {evaluatedAlerts.map((alert) => (
                       <li key={alert.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-[#FFFFFF]">
-                        <span className="text-sm text-[#111827]">
+                        <span className="text-sm text-[#1A1A1A]">
                           <strong>{vegetableLabel(alert.vegetableId)}</strong> · {mandiName(alert.mandi, language, t)} ·{' '}
                           {t(alert.direction === 'below' ? 'alert.below' : 'alert.above')}{' '}
                           <Ltr>{formatINR(alert.targetPrice)}</Ltr>
-                          <span className="block text-xs text-[#57534E]">
+                          <span className="block text-xs text-[#595959]">
                             {alert.currentPrice
                               ? t('alert.current', { current: `\u2066${formatINR(alert.currentPrice)}\u2069` })
                               : t('alert.waiting')}
@@ -248,7 +248,7 @@ export default function BoardTools({
                         <button
                           type="button"
                           onClick={() => handleDeleteAlert(alert.id)}
-                          className="min-h-[48px] px-3 rounded-[4px] border border-[#E5E0D5] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                          className="min-h-[48px] px-3 rounded-full border border-[#DDDDDD] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                         >
                           {t('alert.delete')}
                         </button>
@@ -256,7 +256,7 @@ export default function BoardTools({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-xs text-[#57534E] mt-3">{t('alert.empty')}</p>
+                  <p className="text-xs text-[#595959] mt-3">{t('alert.empty')}</p>
                 )}
               </div>
             </div>

@@ -68,13 +68,13 @@ export default function CgMandiDirectory({
   return (
     <section
       aria-label={t('cgDir.title')}
-      className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] p-3.5 sm:p-4 space-y-3"
+      className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-3.5 sm:p-4 space-y-3"
     >
       <div>
         <span className="section-label block">{t('cgDir.section')}</span>
-        <h3 className="font-serif text-xl font-bold text-[#111827] mt-1">{t('cgDir.title')}</h3>
-        <p className="text-xs text-[#57534E] mt-1 max-w-2xl">{t('cgDir.sub')}</p>
-        <p className="font-mono text-xs font-semibold text-[#111827] mt-2 tabular-nums">
+        <h3 className="font-serif text-xl font-bold text-[#1A1A1A] mt-1">{t('cgDir.title')}</h3>
+        <p className="text-xs text-[#595959] mt-1 max-w-2xl">{t('cgDir.sub')}</p>
+        <p className="font-mono text-xs font-semibold text-[#1A1A1A] mt-2 tabular-nums">
           <Ltr>
             {t('cgDir.count', { mandis: results.length, districts: counts.districts })}
           </Ltr>
@@ -83,10 +83,10 @@ export default function CgMandiDirectory({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 items-start">
         <div className="relative">
-          <label htmlFor="cg-mandi-search" className="block text-xs font-semibold text-[#111827] mb-1.5">
+          <label htmlFor="cg-mandi-search" className="block text-xs font-semibold text-[#1A1A1A] mb-1.5">
             2. {t('cgDir.searchLabel')}
           </label>
-          <SearchIcon className="w-4 h-4 text-[#57534E] absolute left-3 top-[calc(50%+12px)] -translate-y-1/2 pointer-events-none" />
+          <SearchIcon className="w-4 h-4 text-[#595959] absolute left-3 top-[calc(50%+12px)] -translate-y-1/2 pointer-events-none" />
           <input
             id="cg-mandi-search"
             type="text"
@@ -95,7 +95,7 @@ export default function CgMandiDirectory({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t('cgDir.searchPlaceholder')}
-            className="w-full min-h-[52px] pl-9 pr-3 rounded-[4px] bg-[#FFFBEB] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] placeholder:text-[#57534E] focus:outline-none focus:border-[#111827] focus:bg-[#FFFFFF]"
+            className="w-full min-h-[52px] pl-9 pr-3 rounded-full bg-[#EAF6FD] border border-[#DDDDDD] text-base sm:text-sm text-[#1A1A1A] placeholder:text-[#595959] focus:outline-none focus:border-[#147CBD] focus:bg-[#FFFFFF]"
           />
         </div>
         <Combobox
@@ -112,8 +112,8 @@ export default function CgMandiDirectory({
           }}
           renderOption={(option) => (
             <>
-              <span className="text-sm font-bold text-[#111827] truncate">{option.label}</span>
-              <span className="shrink-0 font-mono text-xs font-semibold text-[#111827] tabular-nums">
+              <span className="text-sm font-bold text-[#1A1A1A] truncate">{option.label}</span>
+              <span className="shrink-0 font-mono text-xs font-semibold text-[#1A1A1A] tabular-nums">
                 <Ltr>{t('mandiPicker.count', { count: option.count })}</Ltr>
               </span>
             </>
@@ -122,11 +122,11 @@ export default function CgMandiDirectory({
       </div>
 
       {results.length === 0 ? (
-        <p className="text-sm text-[#57534E] border border-dashed border-[#E5E0D5] rounded-[3px] px-3 py-4 text-center">
+        <p className="text-sm text-[#595959] border border-dashed border-[#DDDDDD] rounded-lg px-3 py-4 text-center">
           {t('cgDir.noResults')}
         </p>
       ) : (
-        <ul className="divide-y divide-[#E5E0D5] border border-[#E5E0D5] rounded-[3px] max-h-[520px] overflow-y-auto">
+        <ul className="divide-y divide-[#DDDDDD] border border-[#DDDDDD] rounded-lg max-h-[520px] overflow-y-auto">
           {results.map((entry) => {
             const alreadyAdded =
               existing.has(entry.market.toLowerCase()) || justAdded === entry.market
@@ -136,8 +136,8 @@ export default function CgMandiDirectory({
                 className="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 bg-[#FFFFFF]"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-[#111827]">{mandiName(entry.market, language, t)}</p>
-                  <p className="text-xs text-[#57534E]">{districtName(entry.district, language)}</p>
+                  <p className="text-sm font-bold text-[#1A1A1A]">{mandiName(entry.market, language, t)}</p>
+                  <p className="text-xs text-[#595959]">{districtName(entry.district, language)}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a
@@ -147,14 +147,14 @@ export default function CgMandiDirectory({
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] text-xs font-semibold text-[#111827] hover:border-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                    className="inline-flex items-center min-h-[48px] px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-xs font-semibold text-[#1A1A1A] hover:border-[#147CBD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                   >
                     {t('transport.directions')}
                   </a>
                   <button
                     type="button"
                     onClick={() => onShowGovPrices?.(entry)}
-                    className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                    className="inline-flex items-center min-h-[48px] px-3 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                   >
                     {t('cgDir.govPrices')}
                   </button>
@@ -163,7 +163,7 @@ export default function CgMandiDirectory({
                       type="button"
                       disabled={alreadyAdded}
                       onClick={() => handleAdd(entry)}
-                      className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFBEB] text-xs font-semibold text-[#111827] disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+                      className="inline-flex items-center min-h-[48px] px-3 rounded-full border border-[#DDDDDD] bg-[#EAF6FD] text-xs font-semibold text-[#1A1A1A] disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                     >
                       {alreadyAdded ? t('cgDir.added') : `+ ${t('cgDir.addMandi')}`}
                     </button>
@@ -179,7 +179,7 @@ export default function CgMandiDirectory({
         type="button"
         onClick={() => setShowMandiRequest((value) => !value)}
         aria-expanded={showMandiRequest}
-        className="w-full min-h-[52px] px-3 rounded-[3px] border border-dashed border-[#111827] bg-[#FEF3C7] text-sm font-bold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+        className="w-full min-h-[52px] px-3 rounded-full border border-dashed border-[#5B9CC4] bg-[#EAF6FD] text-sm font-bold text-[#1A1A1A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
       >
         {t('mandiPicker.missing')}
       </button>

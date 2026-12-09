@@ -71,20 +71,20 @@ export default function Header({
   const todayLabel = formatDateDMY()
 
   return (
-    <header className="bg-[#111827] text-white">
-      {/* Gazette top line: date, edition, role/source */}
-      <div className="border-b border-white/20">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-white/80">
+    <header className="bg-[#FFFFFF] text-[#1A1A1A]">
+      {/* iGOD top line: date, edition, role/source */}
+      <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
           <span className="font-mono tabular-nums">
             <Ltr>{todayLabel}</Ltr>
             <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
           </span>
           <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
           <span className="inline-flex items-center gap-2">
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-[#FACC15] text-[#FACC15] font-mono text-[10px] font-semibold leading-none">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full border border-[#5B9CC4] bg-[#FFFFFF] text-[#0B5F94] font-mono text-[10px] font-semibold leading-none">
               {t(hasDemoEntries ? 'board.sourceDemo' : 'board.sourceAgent')}
             </span>
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-white/40 text-white/85 font-mono text-[10px] font-semibold leading-none">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-[#595959] font-mono text-[10px] font-semibold leading-none">
               {role === 'agent'
                 ? t('header.roleAgent')
                 : role === 'visitor'
@@ -102,13 +102,13 @@ export default function Header({
             {t('brand.name')} — {t('brand.tagline')}
           </h1>
           <div aria-hidden="true">
-            <BrandLockup variant="horizontal" size="md" hoverReplay dark edition={t('brand.edition')} />
+            <BrandLockup variant="horizontal" size="md" hoverReplay edition={t('brand.edition')} />
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[3px] border border-[#FACC15] bg-[#FACC15]">
-            <span data-latin className="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#111827]">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-[#5B9CC4] bg-[#EAF6FD]">
+            <span data-latin className="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B5F94]">
               SABJI INDEX
             </span>
             <span
@@ -121,8 +121,8 @@ export default function Header({
           </div>
 
           {!isOnline ? (
-            <span className="hidden min-[480px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[3px] border border-white/40 text-[11px] font-mono text-white/85">
-              <WifiOffIcon className="w-3.5 h-3.5 text-[#FACC15]" />
+            <span className="hidden min-[480px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-[11px] font-mono text-[#595959]">
+              <WifiOffIcon className="w-3.5 h-3.5 text-[#0B5F94]" />
               <span>{t('header.offline')}</span>
             </span>
           ) : null}
@@ -132,11 +132,11 @@ export default function Header({
               type="button"
               onClick={onOpenNotifications}
               aria-label={`${t('notif.title')}${unreadNotifications ? `: ${unreadNotifications}` : ''}`}
-              className="relative inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-[3px] border border-white/40 hover:border-[#FACC15] text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+              className="relative inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-full border border-[#DDDDDD] bg-[#FFFFFF] hover:border-[#147CBD] hover:bg-[#EAF6FD] text-[#0B5F94] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               <BellIcon className="w-5 h-5" />
               {unreadNotifications > 0 ? (
-                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-[3px] bg-[#B91C1C] text-white font-mono text-[11px] font-bold inline-flex items-center justify-center">
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-lg bg-[#B91C1C] text-white font-mono text-[11px] font-bold inline-flex items-center justify-center">
                   <Ltr>{unreadNotifications}</Ltr>
                 </span>
               ) : null}
@@ -147,7 +147,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => onChangeTab('verify')}
-              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               <ShieldCheckIcon className="w-3.5 h-3.5" />
               <span>{agentProfile.agentName}</span>
@@ -158,7 +158,7 @@ export default function Header({
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] border border-white/40 hover:border-[#FACC15] text-white text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] hover:border-[#147CBD] hover:bg-[#EAF6FD] text-[#0B5F94] text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
               title={t('header.resetDemo')}
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export default function Header({
       </div>
 
       {/* Utility row */}
-      <div className="bg-[#FACC15] border-y border-[#111827]">
+      <div className="bg-[#EAF6FD] border-y border-[#DDDDDD]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
           <LanguageSelect id="header-language-select" />
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-between sm:justify-start">
@@ -182,7 +182,7 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] hover:border-[#111827] text-[#111827] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] hover:border-[#147CBD] text-[#1A1A1A] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               <HelpIcon className="w-4 h-4" />
               {t('common.help')}
@@ -190,7 +190,7 @@ export default function Header({
             <button
               type="button"
               onClick={onChangeRole}
-              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] hover:border-[#111827] text-[#111827] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] hover:border-[#147CBD] text-[#1A1A1A] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               {t('header.changeRole')}
             </button>
@@ -198,9 +198,9 @@ export default function Header({
         </div>
       </div>
 
-      {/* Newspaper section tabs */}
-      <nav aria-label={t('header.navLabel')} className="bg-[#111827]">
-        <div ref={tabBarRef} className="tab-scroll scroll-affordance max-w-7xl mx-auto px-3 sm:px-6 flex items-stretch overflow-x-auto">
+      {/* Pill navigation tabs */}
+      <nav aria-label={t('header.navLabel')} className="bg-[#FFFFFF]">
+        <div ref={tabBarRef} className="tab-scroll scroll-affordance max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
           {tabs.map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -210,20 +210,20 @@ export default function Header({
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex shrink-0 items-center gap-1.5 min-h-[52px] border-b-[3px] whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FACC15] ${
+                className={`inline-flex shrink-0 items-center gap-1.5 min-h-[48px] rounded-full border whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD] ${
                   tab.secondary
                     ? 'ms-2 sm:ms-auto px-2.5 text-[12px] font-medium'
                     : 'px-3 sm:px-3.5 text-sm font-semibold'
                 } ${
                   active
-                    ? 'border-[#FACC15] text-[#FACC15]'
-                    : 'border-transparent text-white/75 hover:text-white hover:border-white/40'
+                    ? 'bg-[#147CBD] border-[#0B5F94] text-white'
+                    : 'bg-[#FFFFFF] border-[#DDDDDD] text-[#0B5F94] hover:bg-[#EAF6FD] hover:border-[#5B9CC4]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
-                <span>{t(tab.labelKey)}</span>
+                <span className="nav-label">{t(tab.labelKey)}</span>
                 {tab.secondary ? (
-                  <span className="hidden sm:inline-flex items-center gap-1 rounded-[3px] border border-white/40 px-1.5 py-0.5 text-[9px] font-medium text-white/80">
+                  <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-current px-1.5 py-0.5 text-[9px] font-medium opacity-80">
                     {t('tab.terminalWork')}
                   </span>
                 ) : null}

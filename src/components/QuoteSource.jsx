@@ -10,23 +10,23 @@ export default function QuoteSource({ entry, compact = false }) {
 
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px] leading-relaxed">
-      <span className="text-[#57534E]">{t('price.source')}:</span>
-      <span className="inline-flex items-center font-mono text-[10px] font-semibold text-[#111827] bg-[#FFFBEB] border border-[#111827]/30 px-1.5 py-0.5 rounded-[4px]">
+      <span className="text-[#595959]">{t('price.source')}:</span>
+      <span className="inline-flex items-center font-mono text-[10px] font-semibold text-[#1A1A1A] bg-[#EAF6FD] border border-[#5B9CC4]/30 px-1.5 py-0.5 rounded-full">
         {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
       </span>
       {entry.isVerified ? (
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#FFFBEB] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px]">
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#EAF6FD] border border-[#15803D]/30 px-1.5 py-0.5 rounded-full">
           <ShieldCheckIcon className="w-3 h-3" aria-hidden="true" />
           {t('price.verified')}
         </span>
       ) : (
-        <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#57534E] bg-[#FFFBEB] border border-[#E5E0D5] px-1.5 py-0.5 rounded-[4px]">
+        <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#595959] bg-[#EAF6FD] border border-[#DDDDDD] px-1.5 py-0.5 rounded-full">
           {t('price.agentPost')}
         </span>
       )}
-      <span className="font-medium text-[#111827]">{entry.agentName}</span>
+      <span className="font-medium text-[#1A1A1A]">{entry.agentName}</span>
       {!compact && updatedLabel ? (
-        <span className="text-[#57534E]">
+        <span className="text-[#595959]">
           {t('price.updated')}{' '}
           <time dateTime={new Date(entry.updatedAt).toISOString()}>
             <Ltr>{updatedLabel}</Ltr>
@@ -35,7 +35,7 @@ export default function QuoteSource({ entry, compact = false }) {
       ) : null}
       {staleLevel !== 'fresh' ? (
         <span
-          className={`inline-flex items-center px-1.5 py-0.5 rounded-[4px] border font-semibold text-[10px] ${
+          className={`inline-flex items-center px-1.5 py-0.5 rounded-full border font-semibold text-[10px] ${
             staleLevel === 'veryStale'
               ? 'bg-[#B91C1C] border-[#B91C1C] text-white'
               : 'bg-[#FFFFFF] border-[#B91C1C] text-[#B91C1C]'

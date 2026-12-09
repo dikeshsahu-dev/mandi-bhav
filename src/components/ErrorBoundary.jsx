@@ -40,15 +40,15 @@ export default class ErrorBoundary extends Component {
   render() {
     if (!this.state.hasError) return this.props.children
     return (
-      <div className="min-h-screen bg-[#FFFBEB] text-[#111827] flex items-center justify-center px-4 py-10">
-        <div className="max-w-md w-full bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] p-6 text-center">
-          <p className="font-serif text-2xl font-bold text-[#111827]">DigiMandi</p>
+      <div className="min-h-screen bg-[#EAF6FD] text-[#1A1A1A] flex items-center justify-center px-4 py-10">
+        <div className="max-w-md w-full bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-6 text-center">
+          <p className="font-serif text-2xl font-bold text-[#1A1A1A]">DigiMandi</p>
           <h1 className="mt-3 text-lg font-bold">कुछ गड़बड़ हो गई</h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-sm leading-relaxed text-[#595959]">
             पेज खुलने में दिक्कत आई। कृपया पेज फिर से लोड कीजिए। अगर फिर भी न खुले, तो
             सहेजा हुआ डेटा साफ़ करके कोशिश कीजिए।
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-sm leading-relaxed text-[#595959]">
             Something went wrong while opening the page. Please reload. If it still
             does not open, clear the saved data and try again.
           </p>
@@ -56,14 +56,14 @@ export default class ErrorBoundary extends Component {
             <button
               type="button"
               onClick={this.handleReload}
-              className="min-h-[52px] px-5 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="min-h-[52px] px-5 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               फिर से लोड कीजिए · Reload
             </button>
             <button
               type="button"
               onClick={this.handleReset}
-              className="min-h-[52px] px-5 rounded-[3px] border border-[#111827] text-[#111827] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
+              className="min-h-[52px] px-5 rounded-full border border-[#5B9CC4] text-[#1A1A1A] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
             >
               सहेजा डेटा साफ़ कीजिए · Clear Saved Data
             </button>
