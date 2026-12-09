@@ -116,3 +116,101 @@ describe('pickVoice', () => {
     expect(pickVoice([], 'hi-IN')).toBeNull()
   })
 })
+
+import { normalizeDigits } from '../utils/voiceIntent'
+import mr from '../i18n/lang/mr.js'
+import ur from '../i18n/lang/ur.js'
+
+function fill(template, vars) {
+  return Object.entries(vars).reduce(
+    (text, [key, value]) => text.replace(`{${key}}`, value),
+    template,
+  )
+}
+
+describe('ask in any language, answer in selected language', () => {
+  it('Telugu script question parses; Hindi template gives Hindi reply', () => {
+    const intent = parseVoiceIntent('టమోటా ధర ఎంత')
+    expect(intent).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    const reply = fill(hi['voice.priceReply'], {
+      veg: 'टमाटर', mandi: hi['mandi.bhilai'], modal: '2,800',
+      min: '2,400', max: '3,200', trend: '',
+    })
+    expect(reply).toContain('टमाटर का भाव भिलाई मंडी में')
+  })
+
+  it('roman Hindi question parses; Marathi template gives Marathi reply', () => {
+    const intent = parseVoiceIntent('tamatar ka bhav kya hai')
+    expect(intent).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    const reply = fill(mr['voice.priceReply'], {
+      veg: 'टोमॅटो', mandi: mr['mandi.bhilai'], modal: '2,800',
+      min: '2,400', max: '3,200', trend: '',
+    })
+    expect(reply).toContain('चा भाव')
+    expect(reply).toContain('मंडीत')
+  })
+
+  it('English question parses; Urdu template gives Urdu reply', () => {
+    const intent = parseVoiceIntent('what is the price of tomato in Bhilai')
+    expect(intent).toMatchObject({ type: 'price', vegetableId: 'tamatar', mandi: 'Bhilai' })
+    const reply = fill(ur['voice.priceReply'], {
+      veg: 'ٹماٹر', mandi: ur['mandi.bhilai'], modal: '2,800',
+      min: '2,400', max: '3,200', trend: '',
+    })
+    expect(reply).toContain('ٹماٹر کا بھاؤ')
+  })
+
+  it('vegetable aliases across scripts', () => {
+    expect(parseVoiceIntent('தக்காளி விலை என்ன')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('টমেটোর দাম কত')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('ટામેટા નો ભાવ')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('ಟೊಮೇಟೊ ಬೆಲೆ ಎಷ್ಟು')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('തക്കാളി വില എത്ര')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('ଟମାଟୋ ଦର କେତେ')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('ਟਮਾਟਰ ਦਾ ਭਾਅ')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('ٹماٹر کا بھاؤ کیا ہے')).toMatchObject({ type: 'price', vegetableId: 'tamatar' })
+    expect(parseVoiceIntent('कांदा कुठे विकू')).toMatchObject({ type: 'sell', vegetableId: 'pyaaz' })
+    expect(parseVoiceIntent('వంకాయ ధర')).toMatchObject({ type: 'price', vegetableId: 'baingan' })
+  })
+
+  it('sell and agent-number intents across languages', () => {
+    expect(parseVoiceIntent('నా దగ్గర 50 క్వింటాల్ ఉల్లిపాయ ఉంది ఎక్కడ అమ్మాలి'))
+      .toMatchObject({ type: 'sell', vegetableId: 'pyaaz', quantity: 50 })
+    expect(parseVoiceIntent('আমার কাছে ৫০ কুইন্টাল পেঁয়াজ আছে কোথায় বিক্রি করব'))
+      .toMatchObject({ type: 'sell', vegetableId: 'pyaaz', quantity: 50 })
+    expect(parseVoiceIntent('భిలాయ్ ఏజెంట్ నంబర్ ఇవ్వండి'))
+      .toMatchObject({ type: 'agentNumber', mandi: 'Bhilai' })
+    expect(parseVoiceIntent('بھلائی کے ایجنٹ کا نمبر دو'))
+      .toMatchObject({ type: 'agentNumber', mandi: 'Bhilai' })
+    expect(parseVoiceIntent('வணக்கம்').type).toBe('greeting')
+    expect(parseVoiceIntent('உதவி').type).toBe('help')
+  })
+
+  it('normalizes Indic digits to ASCII', () => {
+    expect(normalizeDigits('५०')).toBe('50')
+    expect(normalizeDigits('৫০')).toBe('50')
+    expect(normalizeDigits('૫૦')).toBe('50')
+    expect(normalizeDigits('੫੦')).toBe('50')
+    expect(normalizeDigits('୫୦')).toBe('50')
+    expect(normalizeDigits('౫౦')).toBe('50')
+    expect(normalizeDigits('௫௦')).toBe('50')
+    expect(normalizeDigits('೫೦')).toBe('50')
+    expect(normalizeDigits('൫൦')).toBe('50')
+    expect(normalizeDigits('۵۰')).toBe('50')
+    expect(parseVoiceIntent('५० क्विंटल प्याज़ कहाँ बेचूँ'))
+      .toMatchObject({ type: 'sell', quantity: 50 })
+  })
+
+  it('kg quantity converts to quintals, number words across languages', () => {
+    expect(parseVoiceIntent('mere paas 500 kg tamatar hai kahan bechun'))
+      .toMatchObject({ type: 'sell', vegetableId: 'tamatar', quantity: 5 })
+    expect(parseVoiceIntent('पन्नास क्विंटल कांदा कुठे विकू'))
+      .toMatchObject({ type: 'sell', vegetableId: 'pyaaz', quantity: 50 })
+  })
+
+  it('any-language hint exists in Hindi, Marathi and Urdu', () => {
+    expect(hi['voice.anyLanguageHint']).toContain('किसी भी भाषा')
+    expect(mr['voice.anyLanguageHint']).toContain('कोणत्याही भाषेत')
+    expect(ur['voice.anyLanguageHint']).toContain('کسی بھی زبان')
+  })
+})

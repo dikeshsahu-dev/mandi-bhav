@@ -427,4 +427,5 @@ export default {
   "origin.bhilai-yard": "Bhilai Collection Yard",
   "origin.raipur-outskirts": "Raipur Ring Road",
   "origin.rajnandgaon": "Rajnandgaon Cluster",
+  "voice.anyLanguageHint": "તમે કોઈપણ ભાષામાં પૂછી શકો છો, જવાબ તમારી પસંદ કરેલી ભાષામાં મળશે. લખીને પણ કોઈપણ ભાષામાં પૂછી શકાય છે.",
 }

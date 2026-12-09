@@ -427,4 +427,5 @@ export default {
   "origin.bhilai-yard": "भिलाई कलेक्शन यार्ड",
   "origin.raipur-outskirts": "रायपुर रिंग रोड",
   "origin.rajnandgaon": "राजनांदगांव क्लस्टर",
+  "voice.anyLanguageHint": "आप मन कोनो भी भाखा म पूछ सकत हव, जवाब आप मन के चुने भाखा म मिलही। लिख के घलो कोनो भाखा म पूछ सकत हव।",
 }

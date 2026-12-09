@@ -192,7 +192,7 @@ export default function VoiceAgent({
         return translate('voice.greeting')
       }
       if (intent.type === 'help') {
-        return translate('voice.help')
+        return `${translate('voice.help')} ${translate('voice.anyLanguageHint')}`
       }
       if (intent.type === 'navigate') {
         onNavigateTab(intent.target)
@@ -350,9 +350,9 @@ export default function VoiceAgent({
     if (!cleanQuestion) return
     setNotice('')
     setTranscript(cleanQuestion)
-    // Intent parsing understands Hindi and English; for other languages
-    // the example buttons pass a Hindi fallback so they still work while
-    // the transcript stays in the selected language's script.
+    // Intent parsing is language-agnostic (all 14 languages, native
+    // script or roman); the reply always uses the selected UI language.
+    // Example buttons keep a Hindi fallback as a safety net only.
     const answer =
       parseVoiceIntent(cleanQuestion).type === 'unknown' && fallbackQuestion
         ? processQuestion(fallbackQuestion)
@@ -473,6 +473,10 @@ export default function VoiceAgent({
                 </button>
               ))}
             </div>
+
+            <p className="text-sm text-[#475467] leading-relaxed">
+              {t('voice.anyLanguageHint')}
+            </p>
 
             <form onSubmit={handleTypedSubmit} className="flex gap-2">
               <label htmlFor="voice-typed-input" className="sr-only">

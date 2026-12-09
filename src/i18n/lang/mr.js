@@ -427,4 +427,5 @@ export default {
   "origin.bhilai-yard": "भिलाई कलेक्शन यार्ड",
   "origin.raipur-outskirts": "रायपुर रिंग रोड",
   "origin.rajnandgaon": "राजनांदगांव क्लस्टर",
+  "voice.anyLanguageHint": "तुम्ही कोणत्याही भाषेत विचारू शकता, उत्तर तुमच्या निवडलेल्या भाषेत मिळेल. लिहूनही कोणत्याही भाषेत विचारता येईल.",
 }
