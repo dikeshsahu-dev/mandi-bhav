@@ -8,6 +8,7 @@ import MandiCompare from './components/MandiCompare'
 import PriceNotice from './components/PriceNotice'
 import MissingMandiRequest from './components/MissingMandiRequest'
 import BrandLockup from './components/BrandLockup'
+import PolicyModal from './components/PolicyModal'
 import LogoMark from './components/LogoMark'
 import RoleEntry from './components/RoleEntry'
 import Ltr from './components/Ltr'
@@ -141,6 +142,7 @@ export default function App() {
   const [prefillSubmission, setPrefillSubmission] = useState(null)
   const [preferredPlace, setPreferredPlace] = useState(() => loadPreferredPlace())
   const [helpOpen, setHelpOpen] = useState(false)
+  const [policyOpen, setPolicyOpen] = useState(null)
   const [footerRequestOpen, setFooterRequestOpen] = useState(false)
   const [noticeDismissedStamp, setNoticeDismissedStamp] = useState(() =>
     loadDismissedStamp(),
@@ -585,8 +587,8 @@ export default function App() {
             <p className="font-mono text-[11px] mt-3 text-[#BAE6FD]">{t('footer.rates')}</p>
           </div>
 
-          <nav aria-label={t('footer.quickLinks')}>
-            <h3 className="font-serif text-base font-bold">{t('footer.quickLinks')}</h3>
+          <nav aria-label={t('footer.sitemap')}>
+            <h3 className="font-serif text-base font-bold">{t('footer.sitemap')}</h3>
             <ul className="mt-2 flex flex-col">
               {[
                 ...(role !== 'agent'
@@ -626,6 +628,16 @@ export default function App() {
                 >
                   {t('common.help')}
                 </button>
+              </li>
+              <li>
+                <a
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Feedback&body=Namaste%20DigiMandi%20Team%2C%0A%0AMeri%20pratikriya%3A%0A"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                >
+                  {t('footer.feedback')}
+                </a>
               </li>
             </ul>
           </nav>
@@ -721,6 +733,16 @@ export default function App() {
             <span>
               {t('footer.lastUpdated')}: <Ltr>{formatDateDMY()}</Ltr>
             </span>
+            {['privacy', 'terms', 'accessibility', 'disclaimer'].map((policy) => (
+              <button
+                key={policy}
+                type="button"
+                onClick={() => setPolicyOpen(policy)}
+                className="underline-offset-4 hover:text-white hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+              >
+                {t(`policy.${policy}`)}
+              </button>
+            ))}
             <span>{t('footer.languageNote')}</span>
             <span className="font-mono text-[11px]">{t('brand.edition')}</span>
           </div>
@@ -731,6 +753,10 @@ export default function App() {
         <Suspense fallback={null}>
           <HelpCentre onClose={() => setHelpOpen(false)} />
         </Suspense>
+      ) : null}
+
+      {policyOpen ? (
+        <PolicyModal policy={policyOpen} onClose={() => setPolicyOpen(null)} />
       ) : null}
 
       {role === 'farmer' ? (
