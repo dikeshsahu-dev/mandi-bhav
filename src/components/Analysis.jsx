@@ -11,6 +11,7 @@ import {
 import { formatChangePct, formatINR } from '../utils/format'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
+import { mandiName, vegName } from '../utils/localizedNames'
 
 const SERIES_COLORS = ['#0B2A4A', '#0EA5E9', '#6941C6', '#027A48', '#B42318', '#93370D']
 
@@ -114,7 +115,7 @@ function LineChart({ series, xLabels, ariaLabel, showBand }) {
   )
 }
 
-function BarChart({ bars, ariaLabel, highestLabel }) {
+function BarChart({ bars, ariaLabel, highestLabel, language, t }) {
   const width = 440
   const height = 270
   const pad = { top: 34, right: 10, bottom: 40, left: 58 }
@@ -158,7 +159,7 @@ function BarChart({ bars, ariaLabel, highestLabel }) {
                 </text>
               ) : null}
               <text x={cx} y={height - 14} textAnchor="middle" fontSize="13" fill="#101828">
-                {bar.mandi}
+                {mandiName(bar.mandi, language, t)}
               </text>
             </g>
           )
@@ -234,7 +235,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
   const currentMonth = new Date().getMonth()
 
   const vegetable = vegetables.find((v) => v.id === vegId) || vegetables[0]
-  const vegName = vegetable ? `${vegetable.hindi} / ${vegetable.english}` : ''
+  const selectedVegName = vegetable ? vegName(vegetable, language) : ''
 
   const trend = useMemo(
     () => (vegetable ? buildTrendSeries(quotes, vegetable.id, mandi, period, currentMonth) : []),
@@ -307,7 +308,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             >
               {vegetables.map((veg) => (
                 <option key={veg.id} value={veg.id}>
-                  {veg.hindi} / {veg.english} ({veg.hindiDevanagari})
+                  {vegName(veg, language)}
                 </option>
               ))}
             </select>
@@ -325,7 +326,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
               <option value="All">{t('board.allMandis')}</option>
               {mandis.map((name) => (
                 <option key={name} value={name}>
-                  {name}
+                  {mandiName(name, language, t)}
                 </option>
               ))}
             </select>
@@ -363,7 +364,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           {[
             {
               label: t('analysis.summaryHighest'),
-              value: `${stats.highest.mandi} · ${formatINR(stats.highest.modal)}`,
+              value: `${mandiName(stats.highest.mandi, language, t)} · ${formatINR(stats.highest.modal)}`,
             },
             { label: t('analysis.summaryAverage'), value: formatINR(stats.averageModal) },
             {
@@ -390,7 +391,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             <p className="text-xs text-[#475467] mt-0.5">
               {period === 'season' ? t('analysis.trendSubSeason') : t('analysis.trendSub7')}
               {' · '}
-              {vegName}
+              {selectedVegName}
             </p>
           </div>
           <button
@@ -412,7 +413,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                     className="inline-block w-4 h-[3px] rounded"
                     style={{ backgroundColor: SERIES_COLORS[i % SERIES_COLORS.length] }}
                   />
-                  {series.mandi}
+                  {mandiName(series.mandi, language, t)}
                 </span>
               ))}
               {mandi !== 'All' ? (
@@ -422,7 +423,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             <LineChart
               series={trend}
               xLabels={xLabels}
-              ariaLabel={t('analysis.chartAria', { veg: vegName })}
+              ariaLabel={t('analysis.chartAria', { veg: selectedVegName })}
               showBand={mandi !== 'All'}
             />
           </>
@@ -441,7 +442,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                   <th className="py-2.5 px-3 font-semibold">{t('analysis.tablePeriod')}</th>
                   {trend.map((series) => (
                     <th key={series.mandi} className="py-2.5 px-3 font-semibold text-right">
-                      {series.mandi} · {t('analysis.tableModal')}
+                      {mandiName(series.mandi, language, t)} · {t('analysis.tableModal')}
                     </th>
                   ))}
                 </tr>
@@ -468,12 +469,14 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.barTitle')}</h3>
-          <p className="text-xs text-[#475467] mt-0.5">{vegName}</p>
+          <p className="text-xs text-[#475467] mt-0.5">{selectedVegName}</p>
           {bars.length > 0 ? (
             <BarChart
               bars={bars}
-              ariaLabel={t('analysis.chartAria', { veg: vegName })}
+              ariaLabel={t('analysis.chartAria', { veg: selectedVegName })}
               highestLabel={t('compare.highestBadge')}
+              language={language}
+              t={t}
             />
           ) : (
             <p className="mt-4 text-sm font-medium text-[#101828]">{t('analysis.noData')}</p>
@@ -488,7 +491,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             currentMonth={currentMonth}
             language={language}
             t={t}
-            ariaLabel={t('analysis.chartAria', { veg: vegName })}
+            ariaLabel={t('analysis.chartAria', { veg: selectedVegName })}
           />
           <p className="text-xs text-[#475467]">
             {t('analysis.peak')}: {monthName(language, peakMonth, 'long')} ·{' '}
@@ -525,7 +528,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.guidanceTitle')}</h3>
           <p className="mt-2 text-sm text-[#101828]">
-            {t('analysis.guidanceBody', { veg: vegName, sow: sowList, sell: sellList })}
+            {t('analysis.guidanceBody', { veg: selectedVegName, sow: sowList, sell: sellList })}
           </p>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] p-3">
@@ -559,11 +562,11 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                       onClick={() => setVegId(row.vegetable.id)}
                       className="text-sm font-semibold text-[#0B2A4A] underline-offset-2 hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[2px]"
                     >
-                      {row.vegetable.hindi} / {row.vegetable.english}
+                      {vegName(row.vegetable, language)}
                     </button>
                     <span className="font-mono text-xs tabular-nums text-[#475467]">
                       <Ltr>
-                        {row.bestMandi} · {formatINR(row.bestModal)} · {formatChangePct(row.momentum)}
+                        {mandiName(row.bestMandi, language, t)} · {formatINR(row.bestModal)} · {formatChangePct(row.momentum)}
                       </Ltr>
                     </span>
                   </div>

@@ -1,4 +1,5 @@
 import { formatDisplayDate, formatINR } from './format'
+import { districtName, mandiName, vegName } from './localizedNames'
 import { getQuoteModal, getStaleLevel } from './priceTrust'
 
 export const FAVOURITES_KEY = 'mandi_bhav_favourites_v1'
@@ -126,6 +127,7 @@ export function sanitizeDecisionHistory(value) {
       vegetableId: cleanId(item.vegetableId),
       vegetableLabel: cleanText(item.vegetableLabel, 80),
       quantity: Math.max(1, Math.min(500, Number(item.quantity) || 1)),
+      originId: cleanId(item.originId),
       originLabel: cleanText(item.originLabel, 80),
       winnerMandi: cleanText(item.winnerMandi, 60),
       netRealization: Math.round(Number(item.netRealization) || 0),
@@ -143,7 +145,7 @@ export function addDecisionHistory(history, entry) {
   ])[0]
   if (!nextEntry) return current
   const signature = (item) =>
-    [item.vegetableId, item.quantity, item.originLabel, item.winnerMandi, item.netRealization].join('|')
+    [item.vegetableId, item.quantity, item.originId || item.originLabel, item.winnerMandi, item.netRealization].join('|')
   if (current[0] && signature(current[0]) === signature(nextEntry)) return current
   return [nextEntry, ...current].slice(0, 5)
 }
@@ -251,30 +253,108 @@ export const loadAgentSubmissions = () =>
 export const saveAgentSubmissions = (value) =>
   saveJson(AGENT_SUBMISSIONS_KEY, sanitizeAgentSubmissions(value))
 
-export function buildPriceShareText({ vegetable, entry }) {
+const FALLBACK_LABELS = {
+  en: {
+    'brand.name': 'DigiMandi',
+    'brand.tagline': 'Sabji ka Sensex',
+    'alert.vegetable': 'Vegetable',
+    'alert.mandi': 'Mandi',
+    'gov.district': 'District',
+    'post.minPrice': 'Minimum price (₹ per quintal)',
+    'post.modalPrice': 'Modal price (₹ per quintal)',
+    'post.maxPrice': 'Maximum price (₹ per quintal)',
+    'compare.reportingAgent': 'Reporting Agent',
+    'gov.source': 'Source',
+    'price.updated': 'Updated',
+    'post.date': 'Date',
+    'price.todayRange': 'Today’s Range (Per Quintal)',
+    'common.perQuintal': 'Per Quintal',
+    'terminal.sellAt': 'Sell at {mandi} Mandi',
+    'terminal.netTotalLabel': 'Net Total',
+    'terminal.dispatchOrigin': 'Dispatch Origin',
+    'terminal.lotVolume': 'Quantity (Quintals)',
+    'board.sourceDemo': 'Demo Data',
+    'board.sourceAgent': 'Agent Submitted',
+    'board.sourceGovt': 'Government Price',
+    'share.demoNote': 'Demo/sample data, not a real price.',
+    'share.agentNote': 'Price entered by the agent.',
+    'share.govtNote': 'Government price. Source: AGMARKNET / data.gov.in.',
+    'share.decisionNote': 'Calculation based on demo/sample data.',
+  },
+  hi: {
+    'brand.name': 'DigiMandi',
+    'brand.tagline': 'सब्ज़ी का सेंसेक्स',
+    'alert.vegetable': 'सब्जी',
+    'alert.mandi': 'मंडी',
+    'gov.district': 'जिला',
+    'post.minPrice': 'न्यूनतम भाव (₹ प्रति क्विंटल)',
+    'post.modalPrice': 'मोडल भाव (₹ प्रति क्विंटल)',
+    'post.maxPrice': 'अधिकतम भाव (₹ प्रति क्विंटल)',
+    'compare.reportingAgent': 'भाव देने वाले एजेंट',
+    'gov.source': 'स्रोत',
+    'price.updated': 'अपडेट',
+    'post.date': 'तारीख़',
+    'price.todayRange': 'आज का दायरा (प्रति क्विंटल)',
+    'common.perQuintal': 'प्रति क्विंटल',
+    'terminal.sellAt': '{mandi} मंडी में बेचिए',
+    'terminal.netTotalLabel': 'कुल शुद्ध राशि',
+    'terminal.dispatchOrigin': 'भेजने की जगह',
+    'terminal.lotVolume': 'मात्रा (क्विंटल)',
+    'board.sourceDemo': 'डेमो डेटा',
+    'board.sourceAgent': 'एजेंट द्वारा डाला गया',
+    'board.sourceGovt': 'सरकारी भाव',
+    'share.demoNote': 'डेमो/नमूना डेटा है, असली भाव नहीं है।',
+    'share.agentNote': 'एजेंट द्वारा डाला गया भाव है।',
+    'share.govtNote': 'सरकारी भाव है। स्रोत: AGMARKNET / data.gov.in।',
+    'share.decisionNote': 'डेमो/नमूना डेटा पर आधारित हिसाब है।',
+  },
+}
+
+function labeler(language, t) {
+  const fallback = FALLBACK_LABELS[language] || FALLBACK_LABELS.en
+  return (key, vars) => {
+    let template = typeof t === 'function' ? t(key, vars) : null
+    if (!template || template === key) template = fallback[key] || key
+    if (!vars) return template
+    return template.replace(/\{(\w+)\}/g, (match, name) =>
+      vars[name] !== undefined ? String(vars[name]) : match,
+    )
+  }
+}
+
+export function buildPriceShareText({ vegetable, entry, language = 'hi', t }) {
+  const label = labeler(language, t)
   const modal = getQuoteModal(entry)
   return [
-    'DigiMandi (Sabji ka Sensex) — Mandi Bhav',
-    `${vegetable.hindi} (${vegetable.english}) · ${entry.mandi} mandi`,
-    `Modal bhav: ${formatINR(modal)} per quintal`,
-    `Range: ${formatINR(entry.minPrice)}–${formatINR(entry.maxPrice)} per quintal`,
-    `Date: ${formatDisplayDate(entry.date)}`,
+    `${label('brand.name')} (${label('brand.tagline')})`,
+    `${vegName(vegetable, language)} · ${mandiName(entry.mandi, language, t)} ${label('alert.mandi')}`,
+    `${label('post.modalPrice')}: ${formatINR(modal)}`,
+    `${label('price.todayRange')}: ${formatINR(entry.minPrice)}–${formatINR(entry.maxPrice)}`,
+    `${label('post.date')}: ${formatDisplayDate(entry.date)}`,
     entry.source === 'govt'
-      ? 'Sarkari bhav hai. Source: AGMARKNET / data.gov.in.'
+      ? label('share.govtNote')
       : entry.isDemo
-        ? 'Demo/sample data hai, asli bhav nahi hai.'
-        : 'Agent dwara dala gaya bhav hai.',
+        ? label('share.demoNote')
+        : label('share.agentNote'),
     SITE_URL,
   ].join('\n')
 }
 
-export function buildDecisionShareText({ vegetable, quantity, originLabel, best }) {
+export function buildDecisionShareText({
+  vegetable,
+  quantity,
+  originLabel,
+  best,
+  language = 'hi',
+  t,
+}) {
+  const label = labeler(language, t)
   return [
-    'DigiMandi (Sabji ka Sensex) — Mandi Agent salah',
-    `${vegetable.hindi} (${vegetable.english}) · ${quantity} quintal · ${originLabel} se`,
-    `Salah: ${best.mandi} mandi me bechein`,
-    `Shudh rakam: ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal)`,
-    'Demo/sample data par aadharit hisaab hai.',
+    `${label('brand.name')} (${label('brand.tagline')})`,
+    `${vegName(vegetable, language)} · ${label('terminal.lotVolume')}: ${quantity} · ${label('terminal.dispatchOrigin')}: ${originLabel}`,
+    label('terminal.sellAt', { mandi: mandiName(best.mandi, language, t) }),
+    `${label('terminal.netTotalLabel')}: ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} ${label('common.perQuintal')})`,
+    label('share.decisionNote'),
     SITE_URL,
   ].join('\n')
 }
@@ -288,22 +368,38 @@ function csvCell(value) {
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
-export function buildPricesCsv({ quotes, vegetables }) {
+export function buildPricesCsv({ quotes, vegetables, language = 'hi', t }) {
+  const label = labeler(language, t)
   const vegById = new Map(vegetables.map((veg) => [veg.id, veg]))
   const rows = [
-    ['DigiMandi (Sabji ka Sensex) — Mandi Bhav report'],
-    ['Vegetable', 'Vegetable English', 'Mandi', 'Min INR/quintal', 'Modal INR/quintal', 'Max INR/quintal', 'Source', 'Source type', 'Updated at', 'Date'],
+    [`${label('brand.name')} (${label('brand.tagline')}) — CSV`],
+    [
+      label('alert.vegetable'),
+      label('alert.mandi'),
+      label('gov.district'),
+      label('post.minPrice'),
+      label('post.modalPrice'),
+      label('post.maxPrice'),
+      label('compare.reportingAgent'),
+      label('gov.source'),
+      label('price.updated'),
+      label('post.date'),
+    ],
     ...quotes.map((entry) => {
       const veg = vegById.get(entry.vegetableId)
       return [
-        veg?.hindi || entry.vegetableId,
-        veg?.english || '',
-        entry.mandi,
+        veg ? vegName(veg, language) : vegName(entry.vegetableId, language),
+        mandiName(entry.mandi, language, t),
+        districtName(entry.district || '', language),
         entry.minPrice,
         getQuoteModal(entry),
         entry.maxPrice,
         entry.agentName,
-        entry.source === 'govt' ? 'Government AGMARKNET' : entry.isDemo ? 'Demo sample' : 'Agent submitted',
+        entry.source === 'govt'
+          ? label('board.sourceGovt')
+          : entry.isDemo
+            ? label('board.sourceDemo')
+            : label('board.sourceAgent'),
         new Date(entry.updatedAt).toISOString(),
         entry.date,
       ]

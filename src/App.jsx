@@ -10,6 +10,7 @@ import MissingMandiRequest from './components/MissingMandiRequest'
 import BrandLockup from './components/BrandLockup'
 import LogoMark from './components/LogoMark'
 import RoleEntry from './components/RoleEntry'
+import Ltr from './components/Ltr'
 import {
   loadDismissedStamp,
   saveDismissal,
@@ -17,6 +18,7 @@ import {
 } from './utils/priceNotice'
 import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
+import { canonicalVegetableKey } from './utils/localizedNames'
 import { formatDateDMY, getChangePercent } from './utils/format'
 import {
   addAgentSubmission,
@@ -267,8 +269,10 @@ export default function App() {
   }
 
   const ensureVegetable = (hindi, english) => {
+    const canonical = canonicalVegetableKey({ hindi, english })
     const existing = allVegetables.find(
       (v) =>
+        (canonical && canonicalVegetableKey(v) === canonical) ||
         v.hindi.toLowerCase() === hindi.toLowerCase() ||
         v.english.toLowerCase() === english.toLowerCase(),
     )
@@ -335,16 +339,15 @@ export default function App() {
   const handleSubmitQuote = (submission) => {
     const { nextQuotes } = upsertQuote(quotes, submission)
     setQuotes(nextQuotes)
-    const veg = allVegetables.find((v) => v.id === submission.vegetableId)
     const nextSubmissions = addAgentSubmission(agentSubmissions, {
       ...submission,
-      vegetableLabel: veg ? `${veg.hindi} / ${veg.english}` : submission.vegetableId,
+      vegetableLabel: submission.vegetableId,
     })
     setAgentSubmissions(nextSubmissions)
     saveAgentSubmissions(nextSubmissions)
     setPrefillSubmission(null)
     setJustPublished({
-      vegLabel: veg ? `${veg.hindi} / ${veg.english}` : submission.vegetableId,
+      vegetableId: submission.vegetableId,
       mandi: submission.mandi,
       minPrice: submission.minPrice,
       maxPrice: submission.maxPrice,

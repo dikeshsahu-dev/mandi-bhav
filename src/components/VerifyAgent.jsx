@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
+import { mandiName } from '../utils/localizedNames'
 import { formatDateDMY, maskGovId } from '../utils/format'
 import Ltr from './Ltr'
 import {
@@ -24,7 +25,7 @@ export default function VerifyAgent({ mandis,
   onClearVerifiedAgent,
   onGoPost,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [step, setStep] = useState(agentProfile?.isVerified ? 3 : 1)
   const [agentName, setAgentName] = useState(agentProfile?.agentName || '')
   const [mandi, setMandi] = useState(agentProfile?.mandi || mandis[0])
@@ -181,7 +182,7 @@ export default function VerifyAgent({ mandis,
                       : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
-                  {m}
+                  {mandiName(m, language, t)}
                 </button>
               ))}
             </div>
@@ -281,7 +282,7 @@ export default function VerifyAgent({ mandis,
             </span>
             <p className="text-sm font-semibold text-[#101828]">{agentName.trim()}</p>
             <p className="font-mono text-xs font-semibold text-[#0B2A4A] tabular-nums">
-              {previewMaskedId} &middot; {mandi} Mandi
+              {previewMaskedId} &middot; {mandiName(mandi, language, t)} Mandi
             </p>
           </div>
 
@@ -394,7 +395,7 @@ export default function VerifyAgent({ mandis,
                 {agentProfile.maskedId}
               </p>
               <div className="flex items-center justify-between text-[11px] text-[#475467] pt-2 border-t border-[#E4E7EC] font-mono">
-                <span>{t('verify.primaryMandi')}: {agentProfile.mandi}</span>
+                <span>{t('verify.primaryMandi')}: {mandiName(agentProfile.mandi, language, t)}</span>
                 <span><Ltr>{agentProfile.verifiedAt}</Ltr></span>
               </div>
             </div>

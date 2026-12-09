@@ -9,6 +9,7 @@ import {
 } from '../services/govData'
 import { formatDisplayDate, formatINR } from '../utils/format'
 import Ltr from './Ltr'
+import { districtName, mandiName, vegName } from '../utils/localizedNames'
 
 const CACHE_KEY = 'mandi_bhav_govt_prices_cache_v1'
 
@@ -23,7 +24,7 @@ function loadCache() {
 }
 
 export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [apiKey, setApiKey] = useState(() => loadGovApiKey())
   const [keyInput, setKeyInput] = useState('')
   const [status, setStatus] = useState(() => (loadGovApiKey() ? 'ready' : 'no-key'))
@@ -106,7 +107,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
       {govFilter ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#E0F2FE] px-3 py-2">
           <p className="text-sm font-semibold text-[#101828]">
-            {t('cgDir.selectedForGov', { market: govFilter.market, district: govFilter.district })}
+            {t('cgDir.selectedForGov', { market: mandiName(govFilter.market, language, t), district: districtName(govFilter.district, language) })}
           </p>
           <button
             type="button"
@@ -200,11 +201,11 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
               {targetRecords.map((record) => (
                 <tr key={record.id} className="bg-[#FFFFFF]">
                   <td className="px-3 py-3 font-semibold text-[#101828]">
-                    {record.vegetableLabel}
+                    {vegName(record.vegetableLabel, language)}
                     {record.variety ? <span className="block text-xs font-normal text-[#475467]">{record.variety}</span> : null}
                   </td>
-                  <td className="px-3 py-3">{record.market}</td>
-                  <td className="px-3 py-3">{record.district}</td>
+                  <td className="px-3 py-3">{mandiName(record.market, language, t)}</td>
+                  <td className="px-3 py-3">{districtName(record.district, language)}</td>
                   <td className="px-3 py-3 text-right font-mono tabular-nums">
                     <Ltr>{formatINR(record.minPrice)}–{formatINR(record.maxPrice)}</Ltr>
                   </td>

@@ -18,6 +18,7 @@ import MandiPicker from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 import PriceCard from './PriceCard'
+import { mandiName, matchesVegetableSearch } from '../utils/localizedNames'
 
 const GovDataPanel = lazy(() => import('./GovDataPanel'))
 const CgMandiDirectory = lazy(() => import('./CgMandiDirectory'))
@@ -38,7 +39,7 @@ export default function AajKeBhavBoard({
   onAddMandi,
   customMandis = [],
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [favourites, setFavourites] = useState(() => loadFavourites())
   const [favouritesOnly, setFavouritesOnly] = useState(false)
   const [reports, setReports] = useState(() => loadSuspiciousReports())
@@ -56,15 +57,9 @@ export default function AajKeBhavBoard({
   }
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
-  const matchingVegetables = vegetables.filter((veg) => {
-    if (!normalizedQuery) return true
-    return (
-      veg.hindi.toLowerCase().includes(normalizedQuery) ||
-      veg.english.toLowerCase().includes(normalizedQuery) ||
-      veg.hindiDevanagari.includes(normalizedQuery) ||
-      veg.code.toLowerCase().includes(normalizedQuery)
-    )
-  })
+  const matchingVegetables = vegetables.filter((veg) =>
+    matchesVegetableSearch(veg, normalizedQuery),
+  )
 
   const allCards = matchingVegetables
     .map((veg) => {
@@ -152,7 +147,7 @@ export default function AajKeBhavBoard({
             <p className="text-xs text-[#475467] mt-0.5">
               {selectedMandi === 'All'
                 ? t('board.subAll')
-                : t('board.subMandi', { mandi: selectedMandi })}
+                : t('board.subMandi', { mandi: mandiName(selectedMandi, language, t) })}
             </p>
           </div>
           <span className="font-mono text-xs font-semibold text-[#0B2A4A] bg-[#F0F9FF] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
@@ -208,7 +203,7 @@ export default function AajKeBhavBoard({
                       : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
-                  {mandi === 'All' ? t('board.allMandis') : mandi}
+                  {mandi === 'All' ? t('board.allMandis') : mandiName(mandi, language, t)}
                 </button>
               )
             })}

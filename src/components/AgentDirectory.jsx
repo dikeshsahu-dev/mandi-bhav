@@ -14,6 +14,7 @@ import MandiPicker from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 import { buildGoogleDirectionsUrl } from '../services/transport'
+import { localizeVegetableList, mandiName } from '../utils/localizedNames'
 
 const PLACE_TYPE_KEYS = {
   Gaon: 'directory.gaon',
@@ -31,7 +32,7 @@ export default function AgentDirectory({
   customMandis = [],
   onAddMandi,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [showMandiRequest, setShowMandiRequest] = useState(false)
 
   const filteredAgents = useMemo(
@@ -84,7 +85,7 @@ export default function AgentDirectory({
                       : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
-                  {mandi === 'All' ? t('directory.allMandis') : mandi}
+                  {mandi === 'All' ? t('directory.allMandis') : mandiName(mandi, language, t)}
                 </button>
               )
             })}
@@ -161,11 +162,11 @@ export default function AgentDirectory({
                   </div>
                   <p className="text-xs text-[#475467] mt-1.5 flex items-center gap-1.5 flex-wrap">
                     <MapPinIcon className="w-3.5 h-3.5 text-[#0B2A4A]" />
-                    <span className="font-medium text-[#101828]">{agent.place}</span>
+                    <span className="font-medium text-[#101828]">{mandiName(agent.place, language, t)}</span>
                     <span>({t(PLACE_TYPE_KEYS[agent.placeType])})</span>
                     <span aria-hidden="true">&middot;</span>
                     <span>
-                      {agent.mandi} {t('board.mandiFilter').replace(':', '')}
+                      {mandiName(agent.mandi, language, t)} {t('board.mandiFilter').replace(':', '')}
                     </span>
                   </p>
                   <dl className="mt-3 space-y-1 text-xs">
@@ -173,7 +174,7 @@ export default function AgentDirectory({
                       <dt className="text-[#475467] shrink-0">
                         {t('directory.specialization')}:
                       </dt>
-                      <dd className="font-medium text-[#101828]">{agent.specialization}</dd>
+                      <dd className="font-medium text-[#101828]">{localizeVegetableList(agent.specialization, language)}</dd>
                     </div>
                     <div className="flex gap-1.5">
                       <dt className="text-[#475467] shrink-0">{t('directory.languages')}:</dt>
@@ -225,13 +226,13 @@ export default function AgentDirectory({
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${t('transport.directions')}: ${agent.mandi}`}
+                  aria-label={`${t('transport.directions')}: ${mandiName(agent.mandi, language, t)}`}
                   className="mt-3 min-h-[52px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F0F9FF] text-[#0B2A4A] text-sm font-semibold flex flex-wrap items-center justify-center gap-1.5 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                 >
                   <MapPinIcon className="w-4 h-4" />
                   <span>{t('transport.directions')}</span>
                   <span aria-hidden="true">&middot;</span>
-                  <span>{agent.mandi}</span>
+                  <span>{mandiName(agent.mandi, language, t)}</span>
                 </a>
               </article>
             )

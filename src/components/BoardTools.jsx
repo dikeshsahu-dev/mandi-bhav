@@ -11,6 +11,7 @@ import {
 } from '../utils/productTools'
 import { BellIcon, DownloadIcon, MapPinIcon, StarIcon } from './Icons'
 import Ltr from './Ltr'
+import { mandiName, vegName } from '../utils/localizedNames'
 
 const inputClass =
   'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] focus:outline-none focus:border-[#0B2A4A]'
@@ -26,7 +27,7 @@ export default function BoardTools({
   preferredPlace,
   onPreferredPlaceChange,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [placeInput, setPlaceInput] = useState(preferredPlace || '')
   const [placeSaved, setPlaceSaved] = useState(false)
   const [alerts, setAlerts] = useState(() => loadPriceAlerts())
@@ -45,7 +46,7 @@ export default function BoardTools({
   const handleDownload = () => {
     downloadTextFile(
       `mandi-bhav-${new Date().toISOString().slice(0, 10)}.csv`,
-      buildPricesCsv({ quotes, vegetables }),
+      buildPricesCsv({ quotes, vegetables, language, t }),
     )
   }
 
@@ -81,7 +82,7 @@ export default function BoardTools({
 
   const vegetableLabel = (id) => {
     const veg = vegetables.find((item) => item.id === id)
-    return veg ? `${veg.hindi} / ${veg.english}` : id
+    return veg ? vegName(veg, language) : vegName(id, language)
   }
 
   return (
@@ -177,7 +178,7 @@ export default function BoardTools({
                         <li key={alert.id}>
                           {t('alert.triggered', {
                             veg: vegetableLabel(alert.vegetableId),
-                            mandi: alert.mandi,
+                            mandi: mandiName(alert.mandi, language, t),
                             current: `\u2066${formatINR(alert.currentPrice)}\u2069`,
                             target: `\u2066${formatINR(alert.targetPrice)}\u2069`,
                           })}
@@ -192,7 +193,7 @@ export default function BoardTools({
                     <label htmlFor="alert-veg" className={labelClass}>{t('alert.vegetable')}</label>
                     <select id="alert-veg" value={alertVegId} onChange={(e) => setAlertVegId(e.target.value)} className={inputClass}>
                       {vegetables.map((veg) => (
-                        <option key={veg.id} value={veg.id}>{veg.hindi} / {veg.english}</option>
+                        <option key={veg.id} value={veg.id}>{vegName(veg, language)}</option>
                       ))}
                     </select>
                   </div>
@@ -200,7 +201,7 @@ export default function BoardTools({
                     <label htmlFor="alert-mandi" className={labelClass}>{t('alert.mandi')}</label>
                     <select id="alert-mandi" value={alertMandi} onChange={(e) => setAlertMandi(e.target.value)} className={inputClass}>
                       {mandis.map((mandi) => (
-                        <option key={mandi} value={mandi}>{mandi}</option>
+                        <option key={mandi} value={mandi}>{mandiName(mandi, language, t)}</option>
                       ))}
                     </select>
                   </div>
@@ -235,7 +236,7 @@ export default function BoardTools({
                     {evaluatedAlerts.map((alert) => (
                       <li key={alert.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 bg-[#FFFFFF]">
                         <span className="text-sm text-[#101828]">
-                          <strong>{vegetableLabel(alert.vegetableId)}</strong> · {alert.mandi} ·{' '}
+                          <strong>{vegetableLabel(alert.vegetableId)}</strong> · {mandiName(alert.mandi, language, t)} ·{' '}
                           {t(alert.direction === 'below' ? 'alert.below' : 'alert.above')}{' '}
                           <Ltr>{formatINR(alert.targetPrice)}</Ltr>
                           <span className="block text-xs text-[#475467]">

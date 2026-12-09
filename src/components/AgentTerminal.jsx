@@ -31,6 +31,7 @@ import {
   saveGoogleMapsKey,
 } from '../services/transport'
 import { ShareIcon } from './Icons'
+import { mandiName, originName, vegName } from '../utils/localizedNames'
 
 const LOT_PRESETS = [10, 25, 50, 100]
 
@@ -48,7 +49,7 @@ export default function AgentTerminal({
   onOpenBoardForVeg,
   preferredPlace,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [visibleStepsCount, setVisibleStepsCount] = useState(0)
   const [status, setStatus] = useState('idle') // 'idle' | 'running' | 'complete'
   const [analysisSnapshot, setAnalysisSnapshot] = useState(null)
@@ -85,6 +86,8 @@ export default function AgentTerminal({
         lotQuintals: qtyToRun,
         originId: originToRun,
         routeOverrides: routeOverridesRef.current,
+        language,
+        t,
       })
 
       if (!result) {
@@ -109,7 +112,7 @@ export default function AgentTerminal({
         timersRef.current.push(timerId)
       })
     },
-    [clearTimers, quotes, vegetables],
+    [clearTimers, quotes, vegetables, language, t],
   )
 
   useEffect(() => {
@@ -155,11 +158,10 @@ export default function AgentTerminal({
     setDecisionHistory((current) => {
       const next = addDecisionHistory(current, {
         vegetableId: analysisSnapshot.vegetable.id,
-        vegetableLabel: `${analysisSnapshot.vegetable.hindi} / ${analysisSnapshot.vegetable.english}`,
+        vegetableLabel: analysisSnapshot.vegetable.id,
         quantity: analysisSnapshot.lotQuintals,
-        originLabel: preferredPlace
-          ? `${preferredPlace} · ${analysisSnapshot.origin.label}`
-          : analysisSnapshot.origin.label,
+        originId: analysisSnapshot.origin.id,
+        originLabel: preferredPlace || '',
         winnerMandi: analysisSnapshot.best.mandi,
         netRealization: analysisSnapshot.best.netRealization,
         netPerQuintal: analysisSnapshot.best.netPerQuintal,
@@ -202,8 +204,10 @@ export default function AgentTerminal({
       originId: analysisSnapshot.origin.id,
       priceAdjustments: { [whatIfMandi]: whatIfDelta },
       routeOverrides: transport.distances,
+      language,
+      t,
     })
-  }, [analysisSnapshot, quotes, vegetables, whatIfMandi, whatIfDelta, transport.distances])
+  }, [analysisSnapshot, quotes, vegetables, whatIfMandi, whatIfDelta, transport.distances, language, t])
 
   const runnerUp = analysisSnapshot?.rows?.[1] || null
   const confidence = analysisSnapshot?.confidence || null
@@ -267,7 +271,7 @@ export default function AgentTerminal({
             >
               {vegetables.map((veg) => (
                 <option key={veg.id} value={veg.id}>
-                  {veg.code} — {veg.hindi} / {veg.english} ({veg.hindiDevanagari})
+                  {veg.code} — {vegName(veg, language)}
                 </option>
               ))}
             </select>
@@ -331,7 +335,7 @@ export default function AgentTerminal({
             >
               {DISPATCH_ORIGINS.map((origin) => (
                 <option key={origin.id} value={origin.id}>
-                  {origin.label}
+                  {originName(origin, language, t)}
                 </option>
               ))}
             </select>
@@ -546,7 +550,7 @@ export default function AgentTerminal({
               <span className="section-label">{t('terminal.decisionReport')}</span>
               {analysisSnapshot ? (
                 <span className="font-mono text-[11px] text-[#475467] tabular-nums">
-                  <Ltr>{analysisSnapshot.vegetable.code} · {analysisSnapshot.lotQuintals}</Ltr> &middot; {analysisSnapshot.origin.label}
+                  <Ltr>{analysisSnapshot.vegetable.code} · {analysisSnapshot.lotQuintals}</Ltr> &middot; {vegName(analysisSnapshot.vegetable, language)} &middot; {originName(analysisSnapshot.origin, language, t)}
                 </span>
               ) : null}
             </div>
@@ -570,18 +574,18 @@ export default function AgentTerminal({
                       <span>{t('terminal.recommended')}</span>
                     </div>
                     <h2 className="font-serif text-[22px] sm:text-3xl font-bold tracking-[-0.025em] text-[#0B2A4A] leading-tight">
-                      {t('terminal.sellAt', { mandi: analysisSnapshot.best.mandi })}
+                      {t('terminal.sellAt', { mandi: mandiName(analysisSnapshot.best.mandi, language, t) })}
                     </h2>
                     <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
                       <MapPinIcon className="w-3.5 h-3.5 text-[#0B2A4A]" />
                       <span>
-                        {bestMeta ? `${bestMeta.market} · ${bestMeta.hindi}` : analysisSnapshot.best.mandi}
+                        {bestMeta ? (['hi', 'cg', 'mr'].includes(language) ? mandiName(analysisSnapshot.best.mandi, language, t) : bestMeta.market) : mandiName(analysisSnapshot.best.mandi, language, t)}
                       </span>
                     </p>
                   </div>
 
                   <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[#E4E7EC] pt-3 sm:pt-0 sm:pl-5 shrink-0">
-                    <span className="section-label block">{t('terminal.netAdvantageVs', { mandi: analysisSnapshot.baseline.mandi })}</span>
+                    <span className="section-label block">{t('terminal.netAdvantageVs', { mandi: mandiName(analysisSnapshot.baseline.mandi, language, t) })}</span>
                     <div className="font-mono text-[28px] sm:text-4xl font-bold text-[#15803D] tabular-nums tracking-tight mt-0.5 break-words">
                       <Ltr>{formatSignedINR(displayedProfitGain)}</Ltr>
                     </div>
@@ -624,8 +628,8 @@ export default function AgentTerminal({
                     {runnerUp ? (
                       <p className="text-sm font-medium text-[#101828] mt-2 leading-relaxed">
                         {t('terminal.whyWins', {
-                          mandi: analysisSnapshot.best.mandi,
-                          runner: runnerUp.mandi,
+                          mandi: mandiName(analysisSnapshot.best.mandi, language, t),
+                          runner: mandiName(runnerUp.mandi, language, t),
                           amount: `\u2066${formatINR(analysisSnapshot.best.netRealization - runnerUp.netRealization)}\u2069`,
                         })}
                       </p>
@@ -640,8 +644,8 @@ export default function AgentTerminal({
                       {analysisSnapshot.rows.slice(1, 6).map((row) => (
                         <li key={`why-not-${row.id}`}>
                           {t(row.modalPrice > analysisSnapshot.best.modalPrice ? 'terminal.whyNotHigher' : 'terminal.whyNotLower', {
-                            mandi: row.mandi,
-                            best: analysisSnapshot.best.mandi,
+                            mandi: mandiName(row.mandi, language, t),
+                            best: mandiName(analysisSnapshot.best.mandi, language, t),
                             amount: `\u2066${formatINR(analysisSnapshot.best.netRealization - row.netRealization)}\u2069`,
                             deductions: `\u2066${formatINR(row.totalDeductions)}\u2069`,
                           })}
@@ -652,8 +656,10 @@ export default function AgentTerminal({
                       href={whatsappShareUrl(buildDecisionShareText({
                         vegetable: analysisSnapshot.vegetable,
                         quantity: analysisSnapshot.lotQuintals,
-                        originLabel: preferredPlace || analysisSnapshot.origin.label,
+                        originLabel: preferredPlace || originName(analysisSnapshot.origin, language, t),
                         best: analysisSnapshot.best,
+                        language,
+                        t,
                       }))}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -677,11 +683,11 @@ export default function AgentTerminal({
                         })}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${t('transport.directions')}: ${row.mandi}`}
+                        aria-label={`${t('transport.directions')}: ${mandiName(row.mandi, language, t)}`}
                         className="min-h-[48px] px-3 rounded-[3px] border border-[#0B2A4A] text-[#0B2A4A] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                       >
                         <MapPinIcon className="w-4 h-4" />
-                        <span>{row.mandi}</span>
+                        <span>{mandiName(row.mandi, language, t)}</span>
                         <span className="font-mono text-[11px] tabular-nums">
                           <Ltr>{row.distanceKm} km</Ltr>
                         </span>
@@ -704,7 +710,7 @@ export default function AgentTerminal({
                         </span>
                         <span className="text-[#475467]">
                           {' '}
-                          &middot; {mandiAgent.place} &middot;{' '}
+                          &middot; {mandiName(mandiAgent.place, language, t)} &middot;{' '}
                         </span>
                         <span className="font-mono font-bold text-[#0B2A4A] tabular-nums">
                           <Ltr>{mandiAgent.phone}</Ltr>
@@ -739,7 +745,7 @@ export default function AgentTerminal({
                   </span>
                   <button
                     type="button"
-                    onClick={() => onOpenBoardForVeg(analysisSnapshot.vegetable.hindi)}
+                    onClick={() => onOpenBoardForVeg(vegName(analysisSnapshot.vegetable, language))}
                     className="inline-flex items-center gap-1 min-h-[48px] px-2 font-mono text-[11px] font-semibold text-[#0B2A4A] hover:underline cursor-pointer whitespace-normal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[4px]"
                   >
                     <span>{t('terminal.inspectBoard', { code: analysisSnapshot.vegetable.code })}</span><span aria-hidden="true" className="shrink-0">&rarr;</span>
@@ -755,7 +761,7 @@ export default function AgentTerminal({
               <span className="section-label">{t('terminal.comparisonTitle')}</span>
               {isDecisionReady ? (
                 <span className="font-mono text-[11px] text-[#475467] tabular-nums">
-                  {analysisSnapshot.vegetable.hindi} &middot; <Ltr>{analysisSnapshot.lotQuintals}</Ltr> {t('common.perQuintal')}
+                  {vegName(analysisSnapshot.vegetable, language)} &middot; <Ltr>{analysisSnapshot.lotQuintals}</Ltr> {t('common.perQuintal')}
                 </span>
               ) : null}
             </div>
@@ -796,7 +802,7 @@ export default function AgentTerminal({
                           <td className="py-3 px-3 font-sans">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <span className="font-semibold text-[#101828] text-sm">
-                                {row.mandi}
+                                {mandiName(row.mandi, language, t)}
                               </span>
                               {row.isBest ? (
                                 <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F97316] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider">
@@ -882,7 +888,7 @@ export default function AgentTerminal({
                   <tbody className="divide-y divide-[#E4E7EC] font-mono text-xs tabular-nums">
                     {analysisSnapshot.rows.map((row) => (
                       <tr key={`cost-${row.id}`} className={row.isBest ? 'bg-[#FFF1E6]' : 'bg-[#FFFFFF]'}>
-                        <td className="py-3 px-3 font-sans font-semibold text-[#101828]">{row.mandi}</td>
+                        <td className="py-3 px-3 font-sans font-semibold text-[#101828]">{mandiName(row.mandi, language, t)}</td>
                         <td className="py-3 px-3 text-right"><Ltr>{formatINR(row.grossValue)}</Ltr></td>
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.freightTotal)}</Ltr></td>
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.hamaliTotal)}</Ltr></td>
@@ -918,7 +924,7 @@ export default function AgentTerminal({
                       className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
                     >
                       {mandis.map((mandi) => (
-                        <option key={mandi} value={mandi}>{mandi}</option>
+                        <option key={mandi} value={mandi}>{mandiName(mandi, language, t)}</option>
                       ))}
                     </select>
                   </div>
@@ -966,10 +972,10 @@ export default function AgentTerminal({
                 <p role="status" aria-live="polite" className="text-sm font-semibold text-[#0B2A4A]">
                   {whatIfResult && whatIfResult.best.mandi !== analysisSnapshot.best.mandi
                     ? t('terminal.whatIfChanged', {
-                        old: analysisSnapshot.best.mandi,
-                        new: whatIfResult.best.mandi,
+                        old: mandiName(analysisSnapshot.best.mandi, language, t),
+                        new: mandiName(whatIfResult.best.mandi, language, t),
                       })
-                    : t('terminal.whatIfSame', { mandi: analysisSnapshot.best.mandi })}
+                    : t('terminal.whatIfSame', { mandi: mandiName(analysisSnapshot.best.mandi, language, t) })}
                 </p>
               </div>
             </div>
@@ -1000,9 +1006,15 @@ export default function AgentTerminal({
             {decisionHistory.map((item) => (
               <li key={item.id} className="px-3 py-3 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
                 <span className="text-sm text-[#101828]">
-                  <strong>{item.vegetableLabel}</strong> · <Ltr>{item.quantity}</Ltr> · {item.originLabel}
+                  <strong>{vegName(vegetables.find((veg) => veg.id === item.vegetableId) || item.vegetableLabel || item.vegetableId, language)}</strong> · <Ltr>{item.quantity}</Ltr> · {(() => {
+                    const origin = DISPATCH_ORIGINS.find((entry) => entry.id === item.originId)
+                    if (origin) return [item.originLabel, originName(origin, language, t)].filter(Boolean).join(' · ')
+                    const legacy = DISPATCH_ORIGINS.find((entry) => item.originLabel === entry.label || item.originLabel?.endsWith(` · ${entry.label}`))
+                    if (legacy) return [item.originLabel.replace(` · ${legacy.label}`, '').replace(legacy.label, ''), originName(legacy, language, t)].filter(Boolean).join(' · ')
+                    return item.originLabel
+                  })()}
                   <span className="block text-xs text-[#475467]">
-                    {item.winnerMandi} · <Ltr>{formatINR(item.netRealization)}</Ltr> (<Ltr>{formatINR(item.netPerQuintal)}</Ltr> {t('common.perQuintal')})
+                    {mandiName(item.winnerMandi, language, t)} · <Ltr>{formatINR(item.netRealization)}</Ltr> (<Ltr>{formatINR(item.netPerQuintal)}</Ltr> {t('common.perQuintal')})
                   </span>
                 </span>
                 <time className="font-mono text-[11px] text-[#475467] tabular-nums" dateTime={new Date(item.createdAt).toISOString()}>

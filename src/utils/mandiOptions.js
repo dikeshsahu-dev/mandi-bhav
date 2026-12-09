@@ -1,5 +1,6 @@
 import { MANDIS, MANDI_DETAILS } from '../data/seedData'
 import { flattenCgMandis } from '../data/chhattisgarhMandis'
+import { matchesMandiSearch } from './localizedNames'
 
 // Built-in demo mandis carry their district in MANDI_DETAILS.
 
@@ -36,13 +37,8 @@ export function buildRegisteredMandiOptions({ customMandis = [] } = {}) {
 }
 
 export function searchMandiOptions(options, query = '') {
-  const needle = String(query || '').trim().toLowerCase()
-  if (!needle) return options
-  return options.filter(
-    (option) =>
-      option.name.toLowerCase().includes(needle) ||
-      (option.district || '').toLowerCase().includes(needle),
-  )
+  if (!String(query || '').trim()) return options
+  return options.filter((option) => matchesMandiSearch(option, query))
 }
 
 export function findMandiOption(options, name) {

@@ -2,6 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { CloseIcon } from './Icons'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
+import { vegName } from '../utils/localizedNames'
 
 function timeAgo(createdAt, language) {
   const diffMs = Date.now() - createdAt
@@ -59,10 +60,7 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
                     className="w-7 h-7 shrink-0"
                   />
                   <span>
-                  {request.vegetableHindi}
-                  {request.vegetableEnglish !== request.vegetableHindi
-                    ? ` / ${request.vegetableEnglish}`
-                    : ''}
+                  {vegName(request, language)}
                   </span>
                 </h3>
                 <span className="text-[11px] text-[#475467]">

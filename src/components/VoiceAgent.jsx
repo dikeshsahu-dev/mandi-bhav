@@ -6,6 +6,7 @@ import { analyzeMandiLot } from '../utils/agentEngine'
 import { getChangePercent, getMidPrice } from '../utils/format'
 import { parseVoiceIntent, pickBestTranscript } from '../utils/voiceIntent'
 import { pickVoice, splitNumberParts } from '../utils/voiceText'
+import { mandiName, originName, vegName } from '../utils/localizedNames'
 import { CloseIcon, MicIcon, PhoneIcon, VolumeIcon } from './Icons'
 import Ltr from './Ltr'
 
@@ -160,27 +161,20 @@ export default function VoiceAgent({
     [],
   )
 
-  const vegDisplayName = useCallback((veg) => {
-    const lang = languageRef.current
-    if (lang === 'en') return veg.english
-    if (['hi', 'cg', 'mr'].includes(lang)) return veg.hindiDevanagari
-    return veg.hindi
-  }, [])
+  const vegDisplayName = useCallback((veg) => vegName(veg, languageRef.current), [])
 
   // Mandi and origin names in the selected language's script, so a Hindi
   // reply says भिलाई, not Bhilai. Falls back to the raw name if a
   // user-added mandi has no translation.
-  const placeDisplayName = useCallback((name) => {
-    const key = `mandi.${String(name).toLowerCase()}`
-    const translated = tRef.current(key)
-    return translated === key ? name : translated
-  }, [])
+  const placeDisplayName = useCallback(
+    (name) => mandiName(name, languageRef.current, tRef.current),
+    [],
+  )
 
-  const originDisplayName = useCallback((origin) => {
-    const key = `origin.${origin.id}`
-    const translated = tRef.current(key)
-    return translated === key ? origin.label : translated
-  }, [])
+  const originDisplayName = useCallback(
+    (origin) => originName(origin, languageRef.current, tRef.current),
+    [],
+  )
 
   const processQuestion = useCallback(
     (question) => {
@@ -255,7 +249,7 @@ export default function VoiceAgent({
               : pct < -0.04
                 ? translate('voice.trendDown', { pct: Math.abs(pct).toFixed(1) })
                 : translate('voice.trendSteady')
-          onShowBoard(veg.hindi, entry.mandi)
+          onShowBoard(vegDisplayName(veg), entry.mandi)
           return translate('voice.priceReply', {
             veg: vegDisplayName(veg),
             mandi: placeDisplayName(entry.mandi),

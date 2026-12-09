@@ -1,6 +1,7 @@
 import { DISPATCH_ORIGINS, MANDI_DETAILS, VEGETABLES } from '../data/seedData'
 import { formatChangePct, formatINR, getChangePercent } from './format'
 import { getQuoteAgeHours, getQuoteModal, getStaleLevel } from './priceTrust'
+import { mandiName, originName, vegName } from './localizedNames'
 
 const MANDI_SHULK_RATE = 0.015
 const COMMISSION_RATE = 0.02
@@ -45,10 +46,19 @@ function formatTimeStamp(dateObj) {
   return `${hh}:${mm}:${ss}.${ms}`
 }
 
-export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, routeOverrides = {}, now = Date.now(), vegetables = VEGETABLES }) {
+export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, routeOverrides = {}, now = Date.now(), vegetables = VEGETABLES, language = 'hi', t }) {
   const veg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const origin = DISPATCH_ORIGINS.find((o) => o.id === originId) || DISPATCH_ORIGINS[0]
   const qty = Math.max(1, Math.min(500, Number(lotQuintals) || 25))
+  const label = (key, vars, fallback) => {
+    const translated = typeof t === 'function' ? t(key, vars) : null
+    if (translated && translated !== key) return translated
+    return fallback.replace(/\{(\w+)\}/g, (match, name) =>
+      vars?.[name] !== undefined ? String(vars[name]) : match,
+    )
+  }
+  const vegLabel = vegName(veg, language)
+  const originLabel = originName(origin, language, t)
 
   const vegQuotes = quotes.filter((q) => q.vegetableId === veg.id)
 
@@ -156,63 +166,63 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
       time: stepTime(0),
       type: 'info',
       tag: 'INIT',
-      text: `Hisaab shuru: ${veg.hindi} (${veg.code}) · ${qty} quintal · Shuruaat: ${origin.label}`,
+      text: label('terminal.logInit', { veg: vegLabel, code: veg.code, qty, origin: originLabel }, 'हिसाब शुरू: {veg} ({code}) · {qty} क्विंटल · शुरुआत: {origin}'),
     },
     {
       id: 'step-quotes',
       time: stepTime(180),
       type: 'tool_call',
       tag: 'STEP',
-      text: `Bhav dekhe: ${veg.hindi} · Chhattisgarh ki ${rows.length} mandiyan · ₹/quintal`,
+      text: label('terminal.logQuotes', { veg: vegLabel, count: rows.length }, 'भाव देखे: {veg} · छत्तीसगढ़ की {count} मंडियाँ · ₹/क्विंटल'),
     },
     {
       id: 'res-quotes',
       time: stepTime(410),
       type: 'success',
       tag: 'OK',
-      text: `${rows.length} mandi bhav mile — modal bhav ${formatINR(minModal)} to ${formatINR(maxModal)} per quintal`,
+      text: label('terminal.logQuotesFound', { count: rows.length, min: formatINR(minModal), max: formatINR(maxModal) }, '{count} मंडी भाव मिले — मोडल भाव {min} से {max} प्रति क्विंटल'),
     },
     {
       id: 'step-trend',
       time: stepTime(620),
       type: 'tool_call',
       tag: 'STEP',
-      text: 'Kal ke modal bhav se badlav dekha',
+      text: label('terminal.logTrend', {}, 'कल के मोडल भाव से बदलाव देखा'),
     },
     {
       id: 'res-trend',
       time: stepTime(860),
       type: 'success',
       tag: 'OK',
-      text: `${best.mandi} kal se badlav ${formatChangePct(best.changePct)}; bhav dene wala ${best.agentName} (${best.isDemo ? 'DEMO' : 'AGENT SUBMITTED'})`,
+      text: label('terminal.logTrendResult', { mandi: mandiName(best.mandi, language, t), change: formatChangePct(best.changePct), agent: best.agentName, source: label(best.isDemo ? 'board.sourceDemo' : 'board.sourceAgent', {}, best.isDemo ? 'डेमो डेटा' : 'एजेंट द्वारा डाला गया') }, '{mandi} में कल से बदलाव {change}; भाव देने वाले {agent} ({source})'),
     },
     {
       id: 'step-costs',
       time: stepTime(1080),
       type: 'tool_call',
       tag: 'STEP',
-      text: `Net hisaab: ${origin.label} se ${qty} quintal · shulk 1.5% · commission 2% · hamali ₹${HAMALI_PER_QUINTAL}/quintal`,
+      text: label('terminal.logCosts', { origin: originLabel, qty, hamali: HAMALI_PER_QUINTAL }, 'शुद्ध हिसाब: {origin} से {qty} क्विंटल · शुल्क 1.5% · कमीशन 2% · हमाली ₹{hamali}/क्विंटल'),
     },
     {
       id: 'res-logistics',
       time: stepTime(1310),
       type: 'success',
       tag: 'OK',
-      text: `Bhada ${formatINR(minBhada)}–${formatINR(maxBhada)} per quintal + hamali, 1.5% shulk, 2% commission aur kharab hone ka kharcha kaat kar ${rows.length} mandi compare kiye`,
+      text: label('terminal.logLogistics', { minFreight: formatINR(minBhada), maxFreight: formatINR(maxBhada), count: rows.length }, 'भाड़ा {minFreight}–{maxFreight} प्रति क्विंटल + हमाली, 1.5% शुल्क, 2% कमीशन और खराब होने का खर्च काटकर {count} मंडियों की तुलना की'),
     },
     {
       id: 'step-rank',
       time: stepTime(1510),
       type: 'tool_call',
       tag: 'STEP',
-      text: 'Sabse zyada net bachat wali mandi chuni',
+      text: label('terminal.logRank', {}, 'सबसे ज़्यादा शुद्ध कमाई वाली मंडी चुनी'),
     },
     {
       id: 'res-final',
       time: stepTime(1740),
       type: 'success',
       tag: 'DECISION',
-      text: `SUJHAAV: ${best.mandi} (${MANDI_DETAILS[best.mandi]?.market || best.mandi}) -> Net ${formatINR(best.netRealization)} (+${formatINR(profitGain)} vs ${baseline.mandi})`,
+      text: label('terminal.logDecision', { mandi: mandiName(best.mandi, language, t), market: ['hi','cg','mr'].includes(language) ? mandiName(best.mandi, language, t) : (MANDI_DETAILS[best.mandi]?.market || best.mandi), net: formatINR(best.netRealization), gain: formatINR(profitGain), baseline: mandiName(baseline.mandi, language, t) }, 'सुझाव: {mandi} ({market}) -> शुद्ध {net} (+{gain} बनाम {baseline})'),
     },
   ]
 

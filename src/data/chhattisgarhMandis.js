@@ -2,6 +2,7 @@
 // Market names are AGMARKNET reporting-market names, grouped by district.
 // Chhattisgarh has 187 APMC mandis in total (official figure); this is the
 // list of reporting markets and may not be exhaustive.
+import { matchesMandiSearch } from '../utils/localizedNames'
 export const CG_TOTAL_APMC_MANDIS = 187
 
 export const CHHATTISGARH_MANDIS = [
@@ -81,13 +82,8 @@ export function cgMandiCounts(source = CHHATTISGARH_MANDIS) {
 }
 
 export function searchCgMandis({ query = '', district = 'All' } = {}, source = CHHATTISGARH_MANDIS) {
-  const needle = String(query || '').trim().toLowerCase()
   return flattenCgMandis(source).filter((entry) => {
     if (district && district !== 'All' && entry.district !== district) return false
-    if (!needle) return true
-    return (
-      entry.market.toLowerCase().includes(needle) ||
-      entry.district.toLowerCase().includes(needle)
-    )
+    return matchesMandiSearch(entry, query)
   })
 }

@@ -11,6 +11,7 @@ import { SearchIcon } from './Icons'
 import { Combobox } from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import Ltr from './Ltr'
+import { districtName, mandiName, matchesMandiSearch } from '../utils/localizedNames'
 
 export default function CgMandiDirectory({
   preferredPlace,
@@ -19,7 +20,7 @@ export default function CgMandiDirectory({
   onShowGovPrices,
   role = 'farmer',
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [query, setQuery] = useState('')
   const [district, setDistrict] = useState('All')
   const [justAdded, setJustAdded] = useState(null)
@@ -38,14 +39,18 @@ export default function CgMandiDirectory({
       ...districts.map((name) => ({
         key: name,
         value: name,
-        label: name,
+        label: districtName(name, language),
         count: perDistrict.get(name) || 0,
       })),
     ]
     const needle = districtQuery.trim().toLowerCase()
-    if (!needle || needle === district.toLowerCase()) return all
-    return all.filter((option) => option.label.toLowerCase().includes(needle))
-  }, [districts, counts.mandis, districtQuery, district, t])
+    if (!needle || needle === district.toLowerCase() || needle === districtName(district, language).toLowerCase()) return all
+    return all.filter(
+      (option) =>
+        option.label.toLowerCase().includes(needle) ||
+        matchesMandiSearch({ name: '', district: option.value }, districtQuery),
+    )
+  }, [districts, counts.mandis, districtQuery, district, t, language])
   const results = useMemo(
     () => searchCgMandis({ query, district }),
     [query, district],
@@ -99,12 +104,12 @@ export default function CgMandiDirectory({
           label={`1. ${t('mandiPicker.districtLabel')}`}
           query={districtQuery}
           onQueryChange={setDistrictQuery}
-          placeholder={district === 'All' ? t('cgDir.allDistricts') : district}
+          placeholder={district === 'All' ? t('cgDir.allDistricts') : districtName(district, language)}
           options={districtOptions}
           emptyText={t('mandiPicker.noResults')}
           onPick={(option) => {
             setDistrict(option.value)
-            setDistrictQuery(option.value === 'All' ? '' : option.label)
+            setDistrictQuery('')
           }}
           renderOption={(option) => (
             <>
@@ -132,8 +137,8 @@ export default function CgMandiDirectory({
                 className="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 bg-[#FFFFFF]"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-[#101828]">{entry.market}</p>
-                  <p className="text-xs text-[#475467]">{entry.district}</p>
+                  <p className="text-sm font-bold text-[#101828]">{mandiName(entry.market, language, t)}</p>
+                  <p className="text-xs text-[#475467]">{districtName(entry.district, language)}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a

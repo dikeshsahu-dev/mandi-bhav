@@ -109,8 +109,8 @@ describe('share, CSV and submission status', () => {
   it('builds Hindi-first WhatsApp text with source and site URL', () => {
     const text = buildPriceShareText({ vegetable, entry })
     expect(text).toContain('टमाटर')
-    expect(text).toContain('Bhilai')
-    expect(text).toContain('Demo/sample data')
+    expect(text).toContain('भिलाई')
+    expect(text).toContain('डेमो/नमूना डेटा')
     expect(text).toContain('https://mandi-bhav-drab.vercel.app')
     expect(whatsappShareUrl(text)).toContain('https://wa.me/?text=')
   })
@@ -122,11 +122,11 @@ describe('share, CSV and submission status', () => {
       originLabel: 'Kumhari',
       best: { mandi: 'Raipur', modalPrice: 2000, netPerQuintal: 1700, netRealization: 17000 },
     })
-    expect(decision).toContain('Raipur')
+    expect(decision).toContain('रायपुर')
     expect(decision).toContain('Kumhari')
     const csv = buildPricesCsv({ quotes: [entry], vegetables: [vegetable] })
-    expect(csv).toContain('Vegetable,Vegetable English,Mandi')
-    expect(csv).toContain('Demo sample')
+    expect(csv).toContain('सब्जी,मंडी,जिला')
+    expect(csv).toContain('डेमो डेटा')
     expect(csv).toContain('1800')
   })
 

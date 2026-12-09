@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { searchMandiOptions } from '../utils/mandiOptions'
+import { districtName, mandiName, matchesMandiSearch } from '../utils/localizedNames'
 import { SearchIcon } from './Icons'
 import Ltr from './Ltr'
 
@@ -156,7 +157,7 @@ export default function MandiPicker({
   onSelect,
   onMissingMandi,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [district, setDistrict] = useState('All')
   const [districtQuery, setDistrictQuery] = useState('')
   const [query, setQuery] = useState('')
@@ -172,14 +173,18 @@ export default function MandiPicker({
       ...[...counts.entries()].map(([name, count]) => ({
         key: name,
         value: name,
-        label: name,
+        label: districtName(name, language),
         count,
       })),
     ]
     const needle = districtQuery.trim().toLowerCase()
-    if (!needle || needle === district.toLowerCase()) return all
-    return all.filter((option) => option.label.toLowerCase().includes(needle))
-  }, [options, districtQuery, district, t])
+    if (!needle || needle === district.toLowerCase() || needle === districtName(district, language).toLowerCase()) return all
+    return all.filter(
+      (option) =>
+        option.label.toLowerCase().includes(needle) ||
+        matchesMandiSearch({ name: '', district: option.value }, districtQuery),
+    )
+  }, [options, districtQuery, district, t, language])
 
   const mandiOptions = useMemo(() => {
     const inDistrict =
@@ -199,12 +204,12 @@ export default function MandiPicker({
         label={`1. ${t('mandiPicker.districtLabel')}`}
         query={districtQuery}
         onQueryChange={setDistrictQuery}
-        placeholder={district === 'All' ? t('cgDir.allDistricts') : district}
+        placeholder={district === 'All' ? t('cgDir.allDistricts') : districtName(district, language)}
         options={districtOptions}
         emptyText={t('mandiPicker.noResults')}
         onPick={(option) => {
           setDistrict(option.value)
-          setDistrictQuery(option.value === 'All' ? '' : option.label)
+          setDistrictQuery('')
           setQuery('')
         }}
         renderOption={(option) => (
@@ -222,7 +227,7 @@ export default function MandiPicker({
         label={`2. ${t('mandiPicker.label')}`}
         query={query}
         onQueryChange={setQuery}
-        placeholder={value || t('mandiPicker.searchPlaceholder')}
+        placeholder={value ? mandiName(value, language, t) : t('mandiPicker.searchPlaceholder')}
         options={mandiOptions}
         emptyText={t('mandiPicker.noResults')}
         onPick={(option) => {
@@ -232,7 +237,7 @@ export default function MandiPicker({
         footer={
           <p className="px-3 py-2 font-mono text-[11px] font-semibold text-[#0B2A4A] border-b border-[#E4E7EC] tabular-nums">
             <Ltr>{t('mandiPicker.count', { count: mandiOptions.length })}</Ltr>
-            {district !== 'All' ? ` · ${district}` : ''}
+            {district !== 'All' ? ` · ${districtName(district, language)}` : ''}
           </p>
         }
         renderOption={(option) => {
@@ -241,11 +246,11 @@ export default function MandiPicker({
             <>
               <span className="min-w-0">
                 <span className="block text-sm font-bold text-[#101828] truncate">
-                  {option.name}
+                  {mandiName(option.name, language, t)}
                   {active ? ' ✓' : ''}
                 </span>
                 {option.district ? (
-                  <span className="block text-xs text-[#475467]">{option.district}</span>
+                  <span className="block text-xs text-[#475467]">{districtName(option.district, language)}</span>
                 ) : null}
               </span>
               <span className="shrink-0 px-2 py-1 rounded-[4px] border border-[#E4E7EC] text-[#475467] bg-[#F0F9FF] font-mono text-[10px] font-semibold">

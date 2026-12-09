@@ -1,3 +1,5 @@
+import { canonicalVegetableKey } from '../utils/localizedNames'
+
 // Hand-drawn vegetable icon set for DigiMandi (Sabji ka Sensex).
 // One consistent style: 24x24 viewBox, 1.4 stroke, round caps/joins,
 // muted natural fills. No emoji, no external images, no icon library.
@@ -445,6 +447,8 @@ const ALIAS_INDEX = Object.entries(ALIASES)
 const EXACT = new Map(ALIAS_INDEX.map(({ key, alias }) => [alias, key]))
 
 export function resolveVegetableIconKey(input) {
+  const canonical = canonicalVegetableKey(input)
+  if (canonical && ART[canonical]) return canonical
   const fields =
     input && typeof input === 'object'
       ? [input.id, input.english, input.hindi, input.hindiDevanagari, input.name]

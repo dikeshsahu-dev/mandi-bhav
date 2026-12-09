@@ -15,9 +15,10 @@ import VegetableIcon from './VegetableIcon'
 import MandiPicker from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
+import { districtName, mandiName, vegName } from '../utils/localizedNames'
 
 export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, mandis = [], customMandis = [], onAddMandi, role = 'farmer' }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [selectedVegId, setSelectedVegId] = useState(vegetables[0].id)
   const [showMandiRequest, setShowMandiRequest] = useState(false)
   const [pickedMandi, setPickedMandi] = useState('')
@@ -105,7 +106,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                 >
                   <span className="flex items-center gap-2 min-w-0">
                     <VegetableIcon vegetable={veg} className="w-6 h-6 shrink-0" />
-                    <span className="text-[13px] font-medium leading-tight">{veg.hindi}</span>
+                    <span className="text-[13px] font-medium leading-tight">{vegName(veg, language)}</span>
                   </span>
                   <span
                     className={`font-mono text-[10px] font-semibold ${
@@ -129,11 +130,11 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
               <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B2A4A] mt-1 flex items-center gap-2.5">
                 <VegetableIcon vegetable={selectedVeg} className="w-9 h-9 shrink-0" />
                 <span>
-                  {highest.mandi} &middot; {selectedVeg.hindi} / {selectedVeg.english}
+                  {mandiName(highest.mandi, language, t)} &middot; {vegName(selectedVeg, language)}
                 </span>
               </h3>
               <p className="text-xs text-[#475467] mt-0.5">
-                {selectedVeg.hindiDevanagari} &middot; {MANDI_DETAILS[highest.mandi]?.market}
+                {['hi', 'cg', 'mr'].includes(language) ? mandiName(highest.mandi, language, t) : MANDI_DETAILS[highest.mandi]?.market}
               </p>
             </div>
             <div className="sm:text-right border-t sm:border-t-0 sm:border-s border-[#E4E7EC] pt-3 sm:pt-0 sm:ps-5">
@@ -149,7 +150,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                 {extraPerQuintal > 0
                   ? t('compare.extraVsLowest', {
                       amount: `\u2066${formatINR(extraPerQuintal)}\u2069`,
-                      mandi: lowest.mandi,
+                      mandi: mandiName(lowest.mandi, language, t),
                     })
                   : t('compare.sameRate')}
               </span>
@@ -217,7 +218,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                             <Ltr>#{index + 1}</Ltr>
                           </span>
                           <span className="font-semibold text-sm text-[#101828]">
-                            {entry.mandi}
+                            {mandiName(entry.mandi, language, t)}
                           </span>
                           {isHighest ? (
                             <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F97316] text-[#101828] text-[10px] font-semibold uppercase tracking-wider">
@@ -231,7 +232,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                           ) : null}
                         </div>
                         <span className="block text-[11px] text-[#475467] mt-0.5">
-                          {meta ? `${meta.market} · ${meta.district} · ${meta.hindi}` : entry.mandi}
+                          {meta ? `${['hi', 'cg', 'mr'].includes(language) ? mandiName(entry.mandi, language, t) : meta.market} · ${districtName(meta.district, language)}` : mandiName(entry.mandi, language, t)}
                         </span>
                       </td>
                       <td className="py-3.5 px-3 sm:px-4 text-right text-[#101828] whitespace-nowrap">

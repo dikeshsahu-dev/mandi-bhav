@@ -1,4 +1,5 @@
 import { MANDIS, VEGETABLES } from '../data/seedData'
+import { canonicalVegetableKey, normalizeName, vegSearchTerms } from './localizedNames'
 
 export const CUSTOM_MANDIS_KEY = 'mandi_bhav_custom_mandis'
 export const CUSTOM_VEGETABLES_KEY = 'mandi_bhav_custom_vegetables'
@@ -37,16 +38,14 @@ export function vegetableCodeFromEnglish(englishName, existingCodes = []) {
 export function sanitizeCustomVegetables(value) {
   if (!Array.isArray(value)) return []
   const seenIds = new Set(VEGETABLES.map((v) => v.id))
-  const seenNames = new Set(
-    VEGETABLES.flatMap((v) => [v.hindi.toLowerCase(), v.english.toLowerCase()]),
-  )
+  const seenNames = new Set(VEGETABLES.flatMap((v) => vegSearchTerms(v)))
   const codes = VEGETABLES.map((v) => v.code)
   const result = []
   for (const item of value) {
     const hindi = cleanText(item?.hindi, 40)
     const english = cleanText(item?.english, 40)
     if (hindi.length < 2 || english.length < 2) continue
-    if (seenNames.has(hindi.toLowerCase()) || seenNames.has(english.toLowerCase())) continue
+    if (seenNames.has(normalizeName(hindi)) || seenNames.has(normalizeName(english))) continue
     let id = cleanText(item?.id, 40).toLowerCase().replace(/[^a-z0-9-]/g, '')
     if (!id || seenIds.has(id)) {
       id = english.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom-veg'
@@ -60,8 +59,10 @@ export function sanitizeCustomVegetables(value) {
     const code = vegetableCodeFromEnglish(english, codes)
     codes.push(code)
     seenIds.add(id)
-    seenNames.add(hindi.toLowerCase())
-    seenNames.add(english.toLowerCase())
+    for (const term of vegSearchTerms({ hindi, english })) seenNames.add(term)
+    if (canonicalVegetableKey({ hindi, english })) {
+      for (const term of vegSearchTerms(english)) seenNames.add(term)
+    }
     result.push({
       id,
       code,

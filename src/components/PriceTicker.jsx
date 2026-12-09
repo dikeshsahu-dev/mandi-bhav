@@ -3,9 +3,10 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatINR, getChangePercent } from '../utils/format'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
+import { mandiName, vegName } from '../utils/localizedNames'
 
 export default function PriceTicker({ quotes }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const tickerItems = VEGETABLES.map((veg) => {
     const vegQuotes = quotes
       .filter((q) => q.vegetableId === veg.id)
@@ -34,7 +35,7 @@ export default function PriceTicker({ quotes }) {
             <Ltr>{veg.code}</Ltr>
           </span>
           <span className="text-[12px] text-white/80 font-sans">
-            {veg.hindi} · {entry.mandi}
+            {vegName(veg, language)} · {mandiName(entry.mandi, language, t)}
           </span>
           <span className="text-[13px] font-medium text-white tabular-nums">
             <Ltr>

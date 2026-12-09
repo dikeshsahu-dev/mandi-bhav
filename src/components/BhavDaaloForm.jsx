@@ -17,6 +17,7 @@ import MandiPicker from './MandiPicker'
 import MissingMandiRequest from './MissingMandiRequest'
 import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 import VegetableIcon from './VegetableIcon'
+import { mandiName, vegName } from '../utils/localizedNames'
 import {
   AlertIcon,
   CalendarIcon,
@@ -44,7 +45,7 @@ export default function BhavDaaloForm({
   onSubmitQuote,
   onGoVerify,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [agentName, setAgentName] = useState(agentProfile?.agentName || '')
   const [vegetableId, setVegetableId] = useState(vegetables[0].id)
   const [mandi, setMandi] = useState(agentProfile?.mandi || mandis[0])
@@ -220,8 +221,11 @@ export default function BhavDaaloForm({
             </span>
             <span className="mt-0.5 block">
               {t('post.publishedBody', {
-                veg: justPublished.vegLabel,
-                mandi: justPublished.mandi,
+                veg: vegName(
+                  vegetables.find((v) => v.id === justPublished.vegetableId) || justPublished.vegLabel,
+                  language,
+                ),
+                mandi: mandiName(justPublished.mandi, language, t),
                 range: `\u2066${formatINR(justPublished.minPrice)}–${formatINR(justPublished.maxPrice)}\u2069`,
               })}
             </span>
@@ -322,7 +326,7 @@ export default function BhavDaaloForm({
                       : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
-                  {m}
+                  {mandiName(m, language, t)}
                   {customMandis.some((custom) => custom.name === m) ? (
                     <span className="block text-[9px] font-medium opacity-80">{t('post.userAdded')}</span>
                   ) : null}
@@ -374,7 +378,7 @@ export default function BhavDaaloForm({
           >
             {vegetables.map((veg) => (
               <option key={veg.id} value={veg.id}>
-                {veg.code} — {veg.hindi} / {veg.english} ({veg.hindiDevanagari})
+                {veg.code} — {vegName(veg, language)}
               </option>
             ))}
           </select>
@@ -426,7 +430,7 @@ export default function BhavDaaloForm({
           {currentQuote ? (
             <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#475467]">
               <span>
-                {t('post.currentModal')} ({mandi}):{' '}
+                {t('post.currentModal')} ({mandiName(mandi, language, t)}):{' '}
                 <strong className="font-mono text-[#0B2A4A] tabular-nums">
                   <Ltr>{formatINR(getQuoteModal(currentQuote))}</Ltr> {t('common.perQuintal')}
                 </strong>
@@ -596,7 +600,7 @@ export default function BhavDaaloForm({
           <CheckIcon className="w-4 h-4" />
           <span>
             {agentProfile?.isVerified
-              ? `${t('tab.post')}: ${selectedVeg.hindi}`
+              ? `${t('tab.post')}: ${vegName(selectedVeg, language)}`
               : t('post.verifyRequiredTitle')}
           </span>
         </button>
@@ -614,7 +618,7 @@ export default function BhavDaaloForm({
               return (
                 <li key={submission.id} className="px-3 py-3 bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
                   <span className="text-sm text-[#101828] min-w-0">
-                    <strong>{submission.vegetableLabel}</strong> · {submission.mandi}
+                    <strong>{vegName(vegetables.find((v) => v.id === submission.vegetableId) || submission.vegetableLabel || submission.vegetableId, language)}</strong> · {mandiName(submission.mandi, language, t)}
                     <span className="block text-xs text-[#475467] mt-0.5">
                       <Ltr>{formatINR(submission.minPrice)}–{formatINR(submission.maxPrice)}</Ltr>
                       {' · '}{t('compare.modal')} <Ltr>{formatINR(submission.modalPrice)}</Ltr>

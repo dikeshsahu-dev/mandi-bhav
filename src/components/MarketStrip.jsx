@@ -4,9 +4,10 @@ import { formatChangePct } from '../utils/format'
 import { buildSabjiIndex, getIstMarketStatus } from '../utils/marketIndex'
 import Ltr from './Ltr'
 import Sparkline from './Sparkline'
+import { vegName } from '../utils/localizedNames'
 
 function Movers({ title, items, tone }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   if (items.length === 0) return null
   return (
     <div className="min-w-0">
@@ -15,7 +16,7 @@ function Movers({ title, items, tone }) {
         {items.map(({ vegetable, changePct }) => (
           <li key={vegetable.id} className="flex items-center justify-between gap-2 text-xs">
             <span className="truncate font-medium text-[#101828]">
-              {vegetable.hindi} <span className="text-[#475467]">{vegetable.hindiDevanagari}</span>
+              {vegName(vegetable, language)}
             </span>
             <span className={`font-mono font-semibold tabular-nums ${tone}`}>
               <Ltr>{formatChangePct(changePct)}</Ltr>

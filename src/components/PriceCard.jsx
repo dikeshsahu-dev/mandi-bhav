@@ -16,6 +16,7 @@ import QuoteSource from './QuoteSource'
 import VegetableIcon from './VegetableIcon'
 import { buildPriceShareText, whatsappShareUrl } from '../utils/productTools'
 import { getQuoteModal } from '../utils/priceTrust'
+import { mandiName, vegName } from '../utils/localizedNames'
 import Sparkline from './Sparkline'
 
 export default function PriceCard({
@@ -28,7 +29,7 @@ export default function PriceCard({
   reportCount = 0,
   reportThanks = false,
 }) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const pct = getChangePercent(entry)
   const isUp = pct > 0.04
   const isDown = pct < -0.04
@@ -55,18 +56,16 @@ export default function PriceCard({
           </div>
           <div className="min-w-0">
             <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#101828] leading-tight">
-              {vegetable.hindi} <span className="block sm:inline font-sans font-normal text-[#475467] text-[13px] sm:text-sm">{vegetable.english}</span>
+              {vegName(vegetable, language)}
             </h3>
             <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
-              <span>{vegetable.hindiDevanagari}</span>
-              <span aria-hidden="true">&middot;</span>
               <span data-latin className="font-mono font-semibold tracking-wider text-[#475467]">
                 <Ltr>{vegetable.code}</Ltr>
               </span>
               <span aria-hidden="true">&middot;</span>
               <span className="inline-flex items-center gap-1 font-medium text-[#0B2A4A]">
                 <MapPinIcon className="w-3 h-3" />
-                {entry.mandi}
+                {mandiName(entry.mandi, language, t)}
               </span>
             </p>
           </div>
@@ -169,7 +168,7 @@ export default function PriceCard({
             <Ltr>{formatDisplayDate(entry.date)}</Ltr>
           </span>
           <a
-            href={whatsappShareUrl(buildPriceShareText({ vegetable, entry }))}
+            href={whatsappShareUrl(buildPriceShareText({ vegetable, entry, language, t }))}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('board.shareWhatsApp')}

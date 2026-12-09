@@ -64,7 +64,7 @@ export default function Header({
     const active = bar?.querySelector('[aria-current="page"]')
     if (!bar || !active) return
     const target = active.offsetLeft - (bar.clientWidth - active.clientWidth) / 2
-    bar.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
+    bar.scrollTo?.({ left: Math.max(0, target), behavior: 'smooth' })
   }, [activeTab, role])
   const isUp = marketAvgChange >= 0
   const tabs =
