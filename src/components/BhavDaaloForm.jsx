@@ -350,10 +350,12 @@ export default function BhavDaaloForm({
                 value={mandi}
                 onSelect={handlePickRegisteredMandi}
                 onMissingMandi={() => setShowMandiRequest((value) => !value)}
+                missingContent={
+                  showMandiRequest ? (
+                    <MissingMandiRequest defaultRole="agent" idPrefix="bhav-mandi-request" />
+                  ) : null
+                }
               />
-              {showMandiRequest ? (
-                <MissingMandiRequest defaultRole="agent" idPrefix="bhav-mandi-request" />
-              ) : null}
               <button type="button" onClick={() => setShowAddMandi(false)} className="w-full sm:w-auto min-h-[52px] px-4 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-sm font-semibold text-[#1A1A1A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]">
                 {t('post.cancel')}
               </button>

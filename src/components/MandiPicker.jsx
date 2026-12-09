@@ -156,6 +156,7 @@ export default function MandiPicker({
   value = '',
   onSelect,
   onMissingMandi,
+  missingContent = null,
 }) {
   const { t, language } = useLanguage()
   const [district, setDistrict] = useState('All')
@@ -222,6 +223,7 @@ export default function MandiPicker({
         )}
       />
 
+      <div className="space-y-2">
       <Combobox
         id={`${idPrefix}-mandi`}
         label={`2. ${t('mandiPicker.label')}`}
@@ -272,6 +274,9 @@ export default function MandiPicker({
           {t('mandiPicker.missing')}
         </button>
       ) : null}
+
+      {missingContent}
+      </div>
     </div>
   )
 }
