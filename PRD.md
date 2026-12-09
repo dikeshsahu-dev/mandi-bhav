@@ -6,8 +6,8 @@
 DigiMandi helps a vegetable farmer decide where to sell. It shows mandi prices, compares net realization after costs, connects the farmer with local agents, and labels every price by source.
 
 ## Users
-- Farmer: sees prices, compares mandis, uses Agent Desk, voice help, favourites, alerts and agent directory.
-- Visitor: sees prices and comparison only. No phone numbers, analysis, voice agent or Agent Desk.
+- Farmer: sees prices, compares mandis, uses Agent Desk, direct search, favourites, alerts and agent directory.
+- Visitor: sees prices and comparison only. No phone numbers, analysis or Agent Desk.
 - Agent: posts approximate prices after demo ID verification and manages own submissions.
 
 ## Five pillars

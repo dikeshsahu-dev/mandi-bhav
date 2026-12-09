@@ -3,7 +3,7 @@
 **DigiMandi** — *Sabji ka Sensex*.
 
 ## Look
-iGOD government-portal theme: white background and header with a pale blue `#EAF6FD` wash, primary blue `#147CBD`, dark blue `#0B5F94`, border blue `#5B9CC4`, hairlines `#DDDDDD`, text `#1A1A1A`, muted text `#595959`, tint `#D6EEFA`, and dark slate footer `#263645` with white links. Orange `#F7941E` is used sparingly for the logo awning edge, voice mic, ticker label and highest-bhav marker. Pill-shaped navigation, tabs, search fields and buttons; flat hairline dividers, minimal shadows and generous white space. Pale blue panels/sidebars, blue compare heatmap, blue/teal charts, and a teal `#25A6B2` to blue `#2783C5` gradient accent band on the entry hero. Price up/down keep green/red for change values only. No fake live indicators.
+iGOD government-portal theme: white background and header with a pale blue `#EAF6FD` wash, primary blue `#147CBD`, dark blue `#0B5F94`, border blue `#5B9CC4`, hairlines `#DDDDDD`, text `#1A1A1A`, muted text `#595959`, tint `#D6EEFA`, and dark slate footer `#263645` with white links. Orange `#F7941E` is used sparingly for the logo awning edge, ticker label and highest-bhav marker. Pill-shaped navigation, tabs, search fields and buttons; flat hairline dividers, minimal shadows and generous white space. Pale blue panels/sidebars, blue compare heatmap, blue/teal charts, and a teal `#25A6B2` to blue `#2783C5` gradient accent band on the entry hero. Price up/down keep green/red for change values only. No fake live indicators.
 
 ## Typography
 Fraunces for headings, Inter for body text, IBM Plex Mono for numbers and Noto fonts for Indian scripts. Letter spacing is disabled for non-English scripts where it breaks shaping.
@@ -13,7 +13,7 @@ Fraunces for headings, Inter for body text, IBM Plex Mono for numbers and Noto f
 - Money values are final immediately; no count-up that shows wrong amounts.
 - Source and freshness sit beside every price.
 - Urdu uses RTL layout with LTR-isolated numbers, ranges, dates and phone numbers.
-- Text size, high contrast, skip link, focus rings, ARIA labels and reduced motion are supported.
+- Text size, dark mode, skip link, focus rings, ARIA labels and reduced motion are supported.
 
 
 ## Portal layout

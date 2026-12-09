@@ -6,7 +6,7 @@
 - No backend, no account password and no committed API key.
 - The user's data.gov.in key stays in localStorage and goes only to api.data.gov.in.
 - Demo ID verification stores only a masked ID label, never a raw government ID.
-- Visitor role cannot see agent phone numbers, analysis, voice agent or Agent Desk.
+- Visitor role cannot see agent phone numbers, analysis or Agent Desk.
 - Unverified agents cannot publish prices or expose contact numbers.
 
 ## Production requirements

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import AajKeBhavBoard from './components/AajKeBhavBoard'
 import BhavDaaloForm from './components/BhavDaaloForm'
 import Header from './components/Header'
@@ -56,17 +56,16 @@ import {
   saveAgentProfile,
   upsertQuote,
 } from './utils/storage'
+import { hasSavedDarkMode, loadDarkMode, saveDarkMode } from './utils/theme'
 
 const ROLE_STORAGE_KEY = 'mandi_bhav_role'
 const TEXT_SCALE_KEY = 'mandi_bhav_text_scale'
-const CONTRAST_KEY = 'mandi_bhav_contrast'
 
 const Analysis = lazy(() => import('./components/Analysis'))
 const AgentDirectory = lazy(() => import('./components/AgentDirectory'))
 const HelpCentre = lazy(() => import('./components/HelpCentre'))
 const AgentTerminal = lazy(() => import('./components/AgentTerminal'))
 const VerifyAgent = lazy(() => import('./components/VerifyAgent'))
-const VoiceAgent = lazy(() => import('./components/VoiceAgent'))
 
 function ScreenFallback({ label }) {
   return (
@@ -101,14 +100,6 @@ function loadTextScale() {
   return 1
 }
 
-function loadContrast() {
-  try {
-    return window.localStorage.getItem(CONTRAST_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
 export default function App() {
   const { t } = useLanguage()
   const [customMandis, setCustomMandis] = useState(() => loadCustomMandis())
@@ -128,7 +119,6 @@ export default function App() {
   )
   const [selectedVegId, setSelectedVegId] = useState(VEGETABLES[0].id)
   const [lotQuintals, setLotQuintals] = useState(25)
-  const [terminalRunSignal, setTerminalRunSignal] = useState(0)
   const [terminalOriginId, setTerminalOriginId] = useState(DISPATCH_ORIGINS[0].id)
   const [directorySearchQuery, setDirectorySearchQuery] = useState('')
   const [directoryMandi, setDirectoryMandi] = useState('All')
@@ -175,7 +165,8 @@ export default function App() {
       }))
   })
   const [textScale, setTextScale] = useState(() => loadTextScale())
-  const [highContrast, setHighContrast] = useState(() => loadContrast())
+  const [darkMode, setDarkMode] = useState(() => loadDarkMode())
+  const darkModeChosenRef = useRef(hasSavedDarkMode())
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   )
@@ -214,13 +205,18 @@ export default function App() {
   }, [textScale])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('high-contrast', highContrast)
-    try {
-      window.localStorage.setItem(CONTRAST_KEY, highContrast ? '1' : '0')
-    } catch {
-      // Ignore storage errors
-    }
-  }, [highContrast])
+    document.documentElement.classList.toggle('dark', darkMode)
+    document.documentElement.style.colorScheme = darkMode ? 'dark' : 'light'
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', darkMode ? '#0F172A' : '#147CBD')
+    if (darkModeChosenRef.current) saveDarkMode(darkMode)
+  }, [darkMode])
+
+  const handleToggleDarkMode = () => {
+    darkModeChosenRef.current = true
+    setDarkMode((value) => !value)
+  }
 
   const navigateTab = (tabId) => {
     setActiveTab(tabId)
@@ -388,12 +384,6 @@ export default function App() {
     navigateTab('board')
   }
 
-  const handleVoiceShowTerminal = (vegId, quantity) => {
-    setSelectedVegId(vegId)
-    if (quantity) setLotQuintals(quantity)
-    setTerminalRunSignal((n) => n + 1)
-    navigateTab('terminal')
-  }
 
   if (showEntry) {
     return (
@@ -401,14 +391,14 @@ export default function App() {
         onSelectRole={handleSelectRole}
         textScale={textScale}
         onTextScale={setTextScale}
-        highContrast={highContrast}
-        onToggleContrast={() => setHighContrast((v) => !v)}
+        darkMode={darkMode}
+        onToggleDarkMode={handleToggleDarkMode}
       />
     )
   }
 
   return (
-    <div className="app-shell-enter min-h-screen bg-[#EAF6FD] text-[#1A1A1A] flex flex-col">
+    <div className="theme-page app-shell-enter min-h-screen bg-[#EAF6FD] text-[#1A1A1A] flex flex-col">
       <a href="#main-content" className="skip-link">
         {t('header.skipToContent')}
       </a>
@@ -425,8 +415,8 @@ export default function App() {
           onResetDemo={handleResetDemo}
           textScale={textScale}
           onTextScale={setTextScale}
-          highContrast={highContrast}
-          onToggleContrast={() => setHighContrast((v) => !v)}
+          darkMode={darkMode}
+          onToggleDarkMode={handleToggleDarkMode}
           unreadNotifications={badgeCount}
           onOpenNotifications={handleOpenNotifications}
           onOpenHelp={() => setHelpOpen(true)}
@@ -439,7 +429,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         key={effectiveTab}
-        className={`screen-enter flex-1 w-full app-container py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
+        className={`screen-enter flex-1 w-full app-container py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none`}
       >
         {/* Print rate-sheet header (screen-hidden) */}
         <div className="hidden print:flex items-center justify-between border-b-2 border-[#5B9CC4] pb-2 mb-2">
@@ -478,7 +468,6 @@ export default function App() {
             onLotQuintalsChange={setLotQuintals}
             originId={terminalOriginId}
             onOriginChange={setTerminalOriginId}
-            runSignal={terminalRunSignal}
             onOpenBoardForVeg={handleOpenBoardForVeg}
             preferredPlace={preferredPlace}
             preferredPlaceDetails={preferredPlaceDetails}
@@ -767,17 +756,6 @@ export default function App() {
         <PolicyModal policy={policyOpen} onClose={() => setPolicyOpen(null)} />
       ) : null}
 
-      {role === 'farmer' ? (
-        <Suspense fallback={null}>
-        <VoiceAgent
-          quotes={quotes}
-          onShowBoard={handleOpenBoardForVeg}
-          onShowTerminal={handleVoiceShowTerminal}
-          onNavigateTab={navigateTab}
-          originId={terminalOriginId}
-        />
-        </Suspense>
-      ) : null}
     </div>
   )
 }

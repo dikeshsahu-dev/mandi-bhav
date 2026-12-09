@@ -49,8 +49,8 @@ export default function Header({
   onResetDemo,
   textScale,
   onTextScale,
-  highContrast,
-  onToggleContrast,
+  darkMode,
+  onToggleDarkMode,
   unreadNotifications = 0,
   onOpenNotifications,
   onOpenHelp,
@@ -153,8 +153,8 @@ export default function Header({
             <AccessibilityControls
               textScale={textScale}
               onTextScale={onTextScale}
-              highContrast={highContrast}
-              onToggleContrast={onToggleContrast}
+              darkMode={darkMode}
+              onToggleDarkMode={onToggleDarkMode}
             />
             <button
               type="button"

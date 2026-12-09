@@ -34,13 +34,13 @@ const BODIES = {
   },
   accessibility: {
     en: [
-      'DigiMandi aims to be usable by everyone: text size can be increased, a high contrast toggle is available, and the app works in 14 languages.',
-      'Buttons and links are large enough to tap, pages can be used with a keyboard, and the voice agent helps farmers who cannot read.',
+      'DigiMandi aims to be usable by everyone: text size can be increased, a dark mode toggle is available, and the app works in 14 languages.',
+      'Buttons and links are large enough to tap, pages can be used with a keyboard, and mandi or vegetable search works in the selected language.',
       'If any part of the app is hard to use, please tell us through the Feedback link in the footer.',
     ],
     hi: [
-      'DigiMandi ka lakshya hai ki har koi ise aasani se chala sake: aksharon ka aakar badhaya ja sakta hai, zyada contrast ka toggle hai, aur app 14 bhashaon me chalta hai.',
-      'Button aur link dabane ke liye bade hain, keyboard se bhi chalta hai, aur jo kisaan padh nahi sakte unke liye awaaz wala sahayak hai.',
+      'DigiMandi ka lakshya hai ki har koi ise aasani se chala sake: aksharon ka aakar badhaya ja sakta hai, dark mode ka toggle hai, aur app 14 bhashaon me chalta hai.',
+      'Button aur link dabane ke liye bade hain, keyboard se bhi chalta hai, aur mandi ya sabzi ki khoj chuni hui bhasha me hoti hai.',
       'Agar app ka koi hissa chalane me kathin lage, to footer ke Feedback link se humein batayein.',
     ],
   },

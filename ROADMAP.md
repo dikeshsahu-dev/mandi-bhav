@@ -3,7 +3,7 @@
 **DigiMandi** — *Sabji ka Sensex*.
 
 ## Phase 1: Chhattisgarh prototype
-Chhattisgarh-wide price board (17 seeded mandis, 92-mandi reporting directory), comparison, Agent Desk, directory, voice help, 14 languages, help centre and optional government data with a user API key.
+Chhattisgarh-wide price board (17 seeded mandis, 92-mandi reporting directory), comparison, Agent Desk, directory, direct search, 14 languages, help centre and optional government data with a user API key.
 
 ## Phase 2: trusted data
 Server ingestion from approved government sources, cache and audit logs, agent onboarding with authorised verification, price moderation and freshness service levels.

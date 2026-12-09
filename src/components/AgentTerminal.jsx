@@ -46,7 +46,6 @@ export default function AgentTerminal({
   onLotQuintalsChange,
   originId,
   onOriginChange,
-  runSignal,
   onOpenBoardForVeg,
   preferredPlace,
   preferredPlaceDetails,
@@ -148,12 +147,6 @@ export default function AgentTerminal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preferredPlace, preferredPlaceDetails, googleKey])
 
-  const firstRunSignalRef = useRef(runSignal)
-  useEffect(() => {
-    if (runSignal === firstRunSignalRef.current) return
-    runAgent(selectedVegId, lotQuintalsRef.current, originIdRef.current)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [runSignal])
 
   useEffect(() => {
     if (status !== 'complete' || !analysisSnapshot) return

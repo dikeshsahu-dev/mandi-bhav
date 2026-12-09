@@ -37,9 +37,19 @@ function renderApp(seed) {
 
 describe('App render smoke test', () => {
   it('renders the main shell for a saved farmer role in English', () => {
-    const html = renderApp({ mandi_bhav_role: 'farmer', mandi_bhav_lang: 'en' })
+    const html = renderApp({
+      mandi_bhav_role: 'farmer',
+      mandi_bhav_lang: 'en',
+      mandi_bhav_dark_mode: '1',
+    })
     expect(html).toContain('DigiMandi')
     expect(html).toContain('Tomato')
+    expect(html).toContain('Dark Mode')
+    expect(html).toContain('aria-checked="true"')
+    expect(html).not.toContain('High Contrast')
+    expect(html).toContain('Search Mandi or Vegetable')
+    expect(html).not.toContain('Voice Agent')
+    expect(html).not.toContain('Tap to talk')
     expect(html).not.toContain('Tamatar')
     expect(html).not.toContain('कुछ गड़बड़ हो गई')
   })
@@ -53,6 +63,8 @@ describe('App render smoke test', () => {
   it('renders the entry screen with no saved state', () => {
     const html = renderApp({})
     expect(html).toContain('DigiMandi')
+    expect(html).toContain('डार्क मोड')
+    expect(html).not.toContain('High Contrast')
     expect(html).not.toContain('कुछ गड़बड़ हो गई')
   })
 })

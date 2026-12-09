@@ -1,5 +1,5 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { ContrastIcon, GlobeIcon } from './Icons'
+import { MoonIcon, GlobeIcon } from './Icons'
 import Ltr from './Ltr'
 
 export function LanguageSelect({ id = 'language-select' }) {
@@ -27,7 +27,7 @@ export function LanguageSelect({ id = 'language-select' }) {
   )
 }
 
-export function AccessibilityControls({ textScale, onTextScale, highContrast, onToggleContrast }) {
+export function AccessibilityControls({ textScale, onTextScale, darkMode, onToggleDarkMode }) {
   const { t } = useLanguage()
   const sizeButton = (value, label, ariaLabel, textClass) => (
     <button
@@ -60,30 +60,30 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
       <button
         type="button"
         role="switch"
-        aria-checked={highContrast}
-        onClick={onToggleContrast}
-        aria-label={t('a11y.contrast')}
-        title={t('a11y.contrast')}
+        aria-checked={darkMode}
+        onClick={onToggleDarkMode}
+        aria-label={t('a11y.darkMode')}
+        title={t('a11y.darkMode')}
         className="inline-flex items-center gap-2 min-h-[48px] px-2 rounded-full text-sm font-medium text-[#1A1A1A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
       >
-        <ContrastIcon className="w-4 h-4 shrink-0" />
-        <span>{t('a11y.contrast')}</span>
+        <MoonIcon className="w-4 h-4 shrink-0" />
+        <span>{t('a11y.darkMode')}</span>
         <span
           aria-hidden="true"
           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
-            highContrast
+            darkMode
               ? 'bg-[#147CBD] border-[#5B9CC4]'
               : 'bg-[#FFFFFF] border-[#5B9CC4]'
           }`}
         >
           <span
-            className={`absolute start-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-              highContrast ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
+            className={`dark-mode-knob absolute start-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+              darkMode ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
             }`}
           />
         </span>
         <span aria-hidden="true" className="font-mono text-[11px] font-semibold uppercase">
-          {highContrast ? 'On' : 'Off'}
+          {darkMode ? 'On' : 'Off'}
         </span>
       </button>
     </div>

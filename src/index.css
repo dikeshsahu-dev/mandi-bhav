@@ -100,52 +100,342 @@ html:not([lang='en']) :where(*):not([data-latin]) {
   left: 0;
 }
 
-/* High contrast mode: subtle strengthening only. Same layout, same
-   iGOD blue/white theme and components; only text, borders, links and
-   focus rings get stronger. No background or colour swaps. */
-html.high-contrast {
-  --text-primary: #000000;
-  --text-secondary: #262626;
-  --border-hairline: #9CA3AF;
-  --igod-border-blue: #0B5F94;
-}
+/* Dark mode: identical layout/components, dark slate surfaces with the
+   same iGOD blue identity. Screen-only so printed rate sheets stay light. */
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --bg-page: #0F172A;
+    --surface: #1E293B;
+    --border-hairline: #334155;
+    --igod-primary: #38BDF8;
+    --igod-primary-dark: #7DD3FC;
+    --igod-border-blue: #475569;
+    --igod-tint: #162E47;
+    --igod-tint-mid: #1E3A52;
+    --igod-footer: #020617;
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --price-up: #4ADE80;
+    --price-down: #F87171;
+  }
 
-html.high-contrast body {
-  color: #000000;
-}
+  html.dark body,
+  html.dark .theme-page {
+    background-color: #0F172A;
+    color: #F8FAFC;
+  }
 
-/* Muted grey text darkens; coloured text (blue, green, red, footer
-   light text on slate) is untouched. */
-html.high-contrast :where(.text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500) {
-  color: #334155;
-}
+  html.dark ::selection {
+    background-color: #0369A1;
+    color: #FFFFFF;
+  }
 
-html.high-contrast :where(.text-slate-600, .text-gray-600) {
-  color: #1E293B;
-}
+  html.dark :focus-visible {
+    outline-color: #38BDF8;
+  }
 
-/* Hairline borders darken slightly; backgrounds stay as designed. */
-html.high-contrast :where(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200) {
-  border-color: #94A3B8;
-}
+  html.dark .skip-link {
+    background-color: #0369A1;
+  }
 
-html.high-contrast :where(input, select, textarea) {
-  border-color: #64748B;
-}
+  html.dark .section-label {
+    color: #7DD3FC;
+  }
 
-html.high-contrast :where(main a, footer a) {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
+  html.dark .double-rule {
+    border-top-color: #38BDF8;
+  }
 
-html.high-contrast .section-label {
-  color: #0B5F94;
-  font-weight: 800;
-}
+  html.dark .igod-gradient-band {
+    background: linear-gradient(90deg, #0F766E 0%, #0369A1 100%);
+  }
 
-html.high-contrast :focus-visible {
-  outline: 3px solid #0B5F94;
-  outline-offset: 2px;
+  /* Surfaces: cards/header/nav/dialogs, pale panels, and index/ticker. */
+  html.dark [class~='bg-[#FFFFFF]'],
+  html.dark [class~='bg-white'],
+  html.dark [class~='focus:bg-[#FFFFFF]']:focus{
+    background-color: #1E293B;
+  }
+
+  html.dark [class~='hover:bg-[#FFFFFF]']:hover,
+  html.dark [class~='hover:bg-[#FDFDFD]']:hover{
+    background-color: #263449;
+  }
+
+  html.dark [class~='bg-[#EAF6FD]'] {
+    background-color: #162E47;
+  }
+
+  html.dark [class~='hover:bg-[#EAF6FD]']:hover {
+    background-color: #1D3A56;
+  }
+
+  html.dark [class~='bg-[#D6EEFA]'] {
+    background-color: #1E3A52;
+  }
+
+  html.dark [class~='bg-[#147CBD]'],
+  html.dark [class~='active:bg-[#147CBD]']:active{
+    background-color: #0369A1;
+  }
+
+  html.dark [class~='hover:bg-[#0B5F94]']:hover {
+    background-color: #075985;
+  }
+
+  html.dark [class~='bg-[#263645]'] {
+    background-color: #020617;
+  }
+
+  html.dark [class~='bg-[#147CBD]/60'] {
+    background-color: rgba(2, 6, 23, 0.78);
+  }
+
+  html.dark [class~='bg-[#147CBD]/25'] {
+    background-color: rgba(56, 189, 248, 0.25);
+  }
+
+  /* Text: primary, secondary, blue accents and price direction. */
+  html.dark [class~='text-[#1A1A1A]'],
+  html.dark [class~='text-[#1D2939]']{
+    color: #F8FAFC;
+  }
+
+  /* Orange badges/ticker label keep dark text for AA contrast. */
+  html.dark [class~='bg-[#F7941E]'][class~='text-[#1A1A1A]'],
+  html.dark [class~='bg-[#F7941E]'] [class~='text-[#1A1A1A]']{
+    color: #1A1A1A;
+  }
+
+  html.dark [class~='text-[#595959]'] {
+    color: #CBD5E1;
+  }
+
+  html.dark [class~='placeholder:text-[#595959]']::placeholder {
+    color: #94A3B8;
+    opacity: 1;
+  }
+
+  html.dark [class~='text-[#147CBD]'],
+  html.dark [class~='text-[#0B5F94]']{
+    color: #38BDF8;
+  }
+
+  html.dark [class~='hover:text-[#0B5F94]']:hover {
+    color: #7DD3FC;
+  }
+
+  html.dark [class~='text-[#15803D]'] {
+    color: #4ADE80;
+  }
+
+  html.dark [class~='text-[#B91C1C]'] {
+    color: #F87171;
+  }
+
+  html.dark [class~='hover:text-[#B91C1C]']:hover {
+    color: #FCA5A5;
+  }
+
+  html.dark [class~='text-[#93370D]'] {
+    color: #FDBA74;
+  }
+
+  /* Borders and dividers. */
+  html.dark [class~='border-[#DDDDDD]'],
+  html.dark [class~='border-[#5B9CC4]'],
+  html.dark [class~='border-[#5B9CC4]/30'],
+  html.dark [class~='border-[#5B9CC4]/40'],
+  html.dark [class~='hover:border-[#5B9CC4]']:hover{
+    border-color: #475569;
+  }
+
+  html.dark [class~='border-[#147CBD]'],
+  html.dark [class~='border-[#0B5F94]'],
+  html.dark [class~='border-s-[#147CBD]'],
+  html.dark [class~='border-t-[#147CBD]'],
+  html.dark [class~='border-[#147CBD]/40'],
+  html.dark [class~='hover:border-[#147CBD]']:hover,
+  html.dark [class~='hover:border-[#147CBD]/40']:hover,
+  html.dark [class~='focus:border-[#147CBD]']:focus,
+  html.dark [class~='focus-within:border-[#0B5F94]']:focus-within{
+    border-color: #38BDF8;
+  }
+
+  html.dark [class~='border-[#15803D]'],
+  html.dark [class~='border-[#15803D]/30'],
+  html.dark [class~='border-[#15803D]/40'] {
+    border-color: #4ADE80;
+  }
+
+  html.dark [class~='border-[#B91C1C]'],
+  html.dark [class~='border-s-[#B91C1C]'],
+  html.dark [class~='border-[#B91C1C]/30'],
+  html.dark [class~='hover:border-[#B91C1C]']:hover{
+    border-color: #F87171;
+  }
+
+  html.dark [class~='border-[#93370D]'] {
+    border-color: #FDBA74;
+  }
+
+  html.dark [class~='border-[#263645]'] {
+    border-color: #334155;
+  }
+
+  html.dark [class~='divide-[#DDDDDD]'] > :not([hidden]) ~ :not([hidden]),
+  html.dark [class~='divide-[#5B9CC4]/30'] > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+  }
+
+  /* Focus rings use Tailwind's ring colour variable. */
+  html.dark [class~='focus-visible:ring-[#147CBD]']:focus-visible,
+  html.dark [class~='focus:ring-[#147CBD]']:focus{
+    --tw-ring-color: #38BDF8;
+  }
+
+  html.dark [class~='focus:ring-offset-[#FFFFFF]']:focus {
+    --tw-ring-offset-color: #0F172A;
+  }
+
+  /* Form controls without an explicit surface class. */
+  html.dark input,
+  html.dark select,
+  html.dark textarea{
+    color: #F8FAFC;
+    caret-color: #38BDF8;
+  }
+
+  html.dark :where(input:not([type='range']):not([type='checkbox']):not([type='radio']), select, textarea){
+    background-color: #0F172A;
+  }
+
+  /* Class-mapped controls keep the raised surface instead of page colour. */
+  html.dark input[class~='bg-[#FFFFFF]'],
+  html.dark select[class~='bg-[#FFFFFF]'],
+  html.dark textarea[class~='bg-[#FFFFFF]']{
+    background-color: #1E293B;
+  }
+
+  html.dark input[class~='bg-[#EAF6FD]'],
+  html.dark select[class~='bg-[#EAF6FD]'],
+  html.dark textarea[class~='bg-[#EAF6FD]']{
+    background-color: #162E47;
+  }
+
+  html.dark input:disabled,
+  html.dark select:disabled,
+  html.dark textarea:disabled{
+    color: #94A3B8;
+  }
+
+  html.dark .dark-mode-knob {
+    background-color: #F8FAFC;
+  }
+
+  /* Tables, sticky columns and scrollbars. */
+  html.dark .sticky-first-col th:first-child,
+  html.dark .sticky-first-col td:first-child {
+    background-color: #1E293B;
+    box-shadow: 1px 0 0 #334155;
+  }
+
+  html.dark .sticky-first-col thead th:first-child {
+    background-color: #162E47;
+  }
+
+  html.dark .sticky-first-col.gov-table thead th:first-child {
+    background-color: #0369A1;
+  }
+
+  html.dark .overflow-x-auto {
+    scrollbar-color: #475569 transparent;
+  }
+
+  /* Range slider. */
+  html.dark input[type='range']::-webkit-slider-runnable-track {
+    background: #334155;
+  }
+
+  html.dark input[type='range']::-moz-range-track {
+    background: #334155;
+  }
+
+  html.dark input[type='range']::-webkit-slider-thumb {
+    border-color: #38BDF8;
+  }
+
+  html.dark input[type='range']::-moz-range-thumb {
+    border-color: #38BDF8;
+  }
+
+  /* Charts: SVG presentation attributes are recoloured for dark surfaces.
+     The logo mark is excluded so its white field and brand colours remain. */
+  html.dark svg:not(.logo-mark) text[fill='#595959'] {
+    fill: #CBD5E1;
+  }
+
+  html.dark svg:not(.logo-mark) text[fill='#1A1A1A'] {
+    fill: #F8FAFC;
+  }
+
+  html.dark svg:not(.logo-mark) text[fill='#0B5F94'] {
+    fill: #7DD3FC;
+  }
+
+  html.dark svg:not(.logo-mark) line[stroke='#DDDDDD'],
+  html.dark svg:not(.logo-mark) path[stroke='#DDDDDD']{
+    stroke: #334155;
+  }
+
+  html.dark svg:not(.logo-mark) line[stroke='#98A2B3'],
+  html.dark svg:not(.logo-mark) path[stroke='#98A2B3']{
+    stroke: #64748B;
+  }
+
+  html.dark svg:not(.logo-mark) polyline[stroke='#147CBD'],
+  html.dark svg:not(.logo-mark) path[stroke='#147CBD'],
+  html.dark svg:not(.logo-mark) circle[stroke='#147CBD']{
+    stroke: #38BDF8;
+  }
+
+  html.dark svg:not(.logo-mark) polygon[fill='#147CBD'],
+  html.dark svg:not(.logo-mark) rect[fill='#147CBD']{
+    fill: #38BDF8;
+  }
+
+  html.dark svg:not(.logo-mark) circle[fill='#FFFFFF'] {
+    fill: #1E293B;
+  }
+
+  html.dark svg:not(.logo-mark) circle[stroke='#FFFFFF'] {
+    stroke: #1E293B;
+  }
+
+  html.dark svg:not(.logo-mark) polyline[stroke='#25A6B2'],
+  html.dark svg:not(.logo-mark) path[stroke='#25A6B2'],
+  html.dark svg:not(.logo-mark) circle[stroke='#25A6B2']{
+    stroke: #2DD4BF;
+  }
+
+  html.dark svg:not(.logo-mark) polyline[stroke='#6941C6'],
+  html.dark svg:not(.logo-mark) path[stroke='#6941C6'],
+  html.dark svg:not(.logo-mark) circle[stroke='#6941C6']{
+    stroke: #A78BFA;
+  }
+
+  html.dark svg:not(.logo-mark) polyline[stroke='#027A48'],
+  html.dark svg:not(.logo-mark) path[stroke='#027A48'],
+  html.dark svg:not(.logo-mark) circle[stroke='#027A48']{
+    stroke: #4ADE80;
+  }
+
+  html.dark svg:not(.logo-mark) polyline[stroke='#B42318'],
+  html.dark svg:not(.logo-mark) path[stroke='#B42318'],
+  html.dark svg:not(.logo-mark) circle[stroke='#B42318']{
+    stroke: #F87171;
+  }
 }
 
 @keyframes ticker-marquee {
@@ -188,38 +478,6 @@ html.high-contrast :focus-visible {
 .animate-log-line {
   animation: log-fade-slide 180ms ease-out forwards;
 }
-
-/* Voice agent listening indicators */
-@keyframes voice-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(247, 148, 30, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 18px rgba(247, 148, 30, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(247, 148, 30, 0);
-  }
-}
-
-.voice-listening-pulse {
-  animation: voice-pulse 1.4s ease-out infinite;
-}
-
-@keyframes voice-dot-blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-.voice-listening-dot {
-  animation: voice-dot-blink 1s ease-in-out infinite;
-}
-
 
 /* Minimal professional entrance and micro-interactions */
 @keyframes app-fade-in {
@@ -333,8 +591,6 @@ a:active {
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
   .animate-log-line,
-  .voice-listening-pulse,
-  .voice-listening-dot,
   .app-shell-enter,
   .entry-rise,
   .entry-card,
@@ -485,15 +741,6 @@ input[type='range']::-moz-range-thumb {
   box-shadow: 0 1px 4px rgba(38, 54, 69, 0.35);
 }
 
-/* Voice mic + panel respect notched-phone safe areas */
-.mic-fab {
-  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-  inset-inline-end: calc(16px + env(safe-area-inset-right, 0px));
-}
-.voice-sheet {
-  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
-}
-
 @media (max-width: 639px) {
   body { font-size: 16px; line-height: 1.5; }
   /* 16px form text stops iOS Safari auto-zoom on focus */
@@ -512,11 +759,6 @@ input[type='range']::-moz-range-thumb {
   [dir='rtl'] .tab-scroll {
     mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
     -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
-  }
-  .voice-sheet {
-    inset-inline: 12px;
-    width: auto;
-    max-height: calc(100dvh - 120px);
   }
   /* Long unbroken strings (keys, URLs) wrap instead of overflowing */
   main a, main p, main li, main dd { overflow-wrap: anywhere; }

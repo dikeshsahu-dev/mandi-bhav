@@ -6,7 +6,7 @@
 React 19, Vite, Tailwind CSS and JavaScript/JSX. No backend. State is stored in localStorage. Heavy screens and non-default languages are lazy-loaded. A service worker and web app manifest provide basic PWA behaviour.
 
 Main areas:
-- `src/components`: board, comparison, Agent Desk, directory, voice, analysis, posting and help.
+- `src/components`: board, comparison, Agent Desk, directory, analysis, posting and help.
 - `src/utils`: deterministic decision engine, price trust, units, availability and product tools.
 - `src/services/govData.js`: data.gov.in client and record normalization.
 - `src/i18n/lang`: 14 language dictionaries with identical key sets.

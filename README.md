@@ -18,7 +18,7 @@ should I sell today so that the most money actually reaches my hand?**
 The app shows today's mandi rates with their source and time, deducts
 freight, hamali, mandi shulk, commission and spoilage risk, and recommends
 the mandi with the highest net realization — in the farmer's own language,
-and by voice for farmers who cannot read.
+with direct search in the farmer's own language.
 
 ## The problem
 
@@ -32,7 +32,7 @@ publish them.
 DigiMandi treats vegetable prices like a stock index: a Sabji Index
 with gainers and losers, a price ticker, a price board with 7-day trends,
 a decision agent that ranks mandis by net realization per quintal, and a
-voice agent a farmer can simply talk to.
+prominent search bar for a mandi, a vegetable, or both together.
 
 ## Data story: agent-first
 
@@ -78,18 +78,16 @@ right. So every number in this app carries its evidence:
   transparency — whoever wants to see how the agent works can open it. A
   mandi agent sees only Bhav Daalo (post today's approximate price) and
   Verify ID. A visitor who only wants prices sees Aaj ke Bhav and Compare
-  only: no directory, no phone numbers, no Agent Desk, no voice agent.
+  only: no directory, no phone numbers and no Agent Desk.
   The role is remembered and can be changed anytime from the header.
 - **Sabji Index strip.** An index value derived from the average modal
   price change, a 7-day spark chart, the top two gainers and losers, and
   a market open/closed pill with an IST clock (demo timing
   06:00–14:00 IST).
-- **Voice agent for farmers who cannot read.** One large mic button starts
-  a hands-free conversation in the selected language: "Tamatar ka bhav kya
-  hai?", "Mere paas 50 quintal pyaaz hai, kahan bechun?", "Bhilai ke agent
-  ka number do." Replies are spoken aloud, the matching screen opens, and
-  the agent keeps listening until stopped. Typed questions work too, and
-  are answered by voice.
+- **Direct mandi and vegetable search.** One prominent search bar accepts
+  a mandi, a vegetable, or both together, such as "Raipur Tamatar", in any
+  supported language or script. Results and vegetable names are always
+  shown in the selected app language.
 - **Agent Desk decision engine.** For a chosen vegetable, lot size and
   dispatch origin, it deducts route freight, ₹25 per quintal hamali, 1.5%
   mandi shulk, 2% commission and spoilage risk from each mandi's modal
@@ -120,16 +118,14 @@ right. So every number in this app carries its evidence:
   city (Gaon / Kasba / Shahar) across Chhattisgarh,
   Kawardha and Bemetara, with verified badges, languages, specialization,
   and one-tap Call / WhatsApp. Phone numbers appear only in the
-  directory, in voice answers, and for the recommended mandi in the
-  decision report. Unverified agents show no number and cannot publish
+  directory and for the recommended mandi in the decision report. Unverified agents show no number and cannot publish
   prices.
 - **14 languages.** Hindi, English, Chhattisgarhi, Marathi, Odia, Bengali,
   Punjabi, Gujarati, Telugu, Tamil, Kannada, Malayalam, Assamese and Urdu
   (with right-to-left layout; numbers and phone numbers stay LTR),
-  inspired by india.gov.in. The voice agent listens and speaks in the
-  selected language.
-- **Accessibility tools.** Text size controls (A- / A / A+), high contrast
-  mode, skip-to-main-content link, ARIA labels and live regions, visible
+  inspired by india.gov.in. Search accepts names in any supported
+  language or script and displays results in the selected language.
+- **Accessibility tools.** Text size controls (A- / A / A+), dark mode, skip-to-main-content link, ARIA labels and live regions, visible
   focus states, labelled form inputs, semantic landmarks and 48px touch
   targets, inspired by india.gov.in. Muted text meets WCAG AA contrast.
 - **Price board and ticker.** Ten vegetables across three mandis, modal
@@ -163,7 +159,7 @@ right. So every number in this app carries its evidence:
 - **Offline ready and fast.** Quotes, role, language and accessibility
   settings persist in localStorage. A service worker caches the app shell
   (network-first navigation, cache-first hashed assets, versioned cache),
-  and heavy screens (Agent Desk, voice agent, verification, directory)
+  and heavy screens (Agent Desk, verification, directory)
   are lazy-loaded, and each of the 14 language dictionaries is its own
   chunk loaded on demand (only Hindi + English ship upfront), so the
   first screen stays lean on slow networks.
@@ -211,8 +207,7 @@ right. So every number in this app carries its evidence:
 - No backend: seed demo data + localStorage persistence, sanitized on read
 - Deterministic decision engine in plain JavaScript (freight, hamali,
   shulk, commission, spoilage, confidence, what-if)
-- Web Speech API (SpeechRecognition + SpeechSynthesis) for the voice agent
-- Vitest unit tests (decision engine, voice intents, price validation,
+- Vitest unit tests (decision engine, search parsing, price validation,
   stale thresholds, storage sanitization, directory filtering, spoilage,
   what-if winner flip, role tab sets, Sabji Index) and ESLint
 
@@ -239,9 +234,8 @@ right. So every number in this app carries its evidence:
    (Done in this build.)
 3. **Real integration.** Backend, database, real agent onboarding,
    maps/distance and weather data, verified rate publishing from mandis.
-4. **AI and regional access.** Voice-first access in more dialects,
-   spoken daily summary, price alerts, and AI explanations of the
-   deterministic decision in simple local language.
+4. **AI and regional access.** More dialects, price alerts, and AI
+   explanations of the deterministic decision in simple local language.
 5. **Pilot with real farmers.** Field pilot with farmers and agents across
    Chhattisgarh; measure whether farmers actually earn more
    per quintal, then expand mandi by mandi.
@@ -272,10 +266,6 @@ npm run lint     # ESLint over src/
 npm test         # Vitest unit tests
 ```
 
-The voice agent works best in Chrome, where SpeechRecognition is
-available, and needs microphone permission. In other browsers, type the
-question instead; the reply is still spoken.
-
 ## Demo data disclaimer
 
 All prices, agents and phone numbers in this build are **sample demo
@@ -293,17 +283,17 @@ PromptWars x Rungta University · Dikesh Sahu
 DigiMandi is submitted under **Challenge 3: Human-AI Interaction**. It goes
 beyond buttons and forms in four concrete ways:
 
-1. **Conversational voice agent.** A farmer can ask by voice in any of the
-   supported languages or scripts, and the answer is always spoken and shown
-   in the selected app language.
+1. **Multilingual direct search.** A farmer can type a mandi, a vegetable,
+   or both together in any supported language or script, and results are
+   always shown in the selected app language.
 2. **Accessibility-first access.** Fourteen languages, text-size controls,
-   a high-contrast toggle, keyboard-operable comboboxes, visible focus,
+   a dark-mode toggle, keyboard-operable comboboxes, visible focus,
    skip link, ARIA labels, 48px touch targets and reduced-motion support.
 3. **Explainable decision support.** Agent Desk shows the full cost
    breakdown, confidence, why this mandi wins and why another does not.
    Deterministic code calculates; AI-style explanation never invents a price.
-4. **Direct search.** One prominent search bar accepts a mandi, a vegetable,
-   or both together, such as "Raipur Tamatar", and returns the direct price.
+4. **Guided role flows.** Farmer, visitor and agent each see only the
+   screens and actions meant for them, with plain-language help throughout.
 
 Built with **Google Antigravity** as the main development tool and
 **Google AI Studio** for audit and refinement support during PromptWars.
@@ -325,5 +315,5 @@ Built with **Google Antigravity** as the main development tool and
 - Security headers, CSP report-only policy, input validation, sanitized
   local storage, no committed secrets and user-owned API keys only.
 - 150+ automated tests covering search, index calculation, Agent Desk,
-  voice intents, validation, i18n parity, saved-role rendering and release
+  search parsing, theme preference, validation, i18n parity, saved-role rendering and release
   guards. Run `npm test`, `npm run lint` and `npm run build` to verify.

@@ -7,6 +7,24 @@
     <link rel="apple-touch-icon" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#147CBD" />
+    <script>
+      ;(() => {
+        try {
+          const saved = window.localStorage.getItem('mandi_bhav_dark_mode')
+          const dark =
+            saved === '1' ||
+            (saved !== '0' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', dark ? '#0F172A' : '#147CBD')
+        } catch {
+          // Theme preference is optional; light theme remains available.
+        }
+      })()
+    </script>
     <link rel="canonical" href="https://mandi-bhav-drab.vercel.app/" />
     <meta name="robots" content="index, follow" />
     <meta
@@ -18,7 +36,7 @@
     <meta property="og:title" content="DigiMandi | Sabji ka Sensex | मंडी भाव और सही बेचने का फैसला" />
     <meta
       property="og:description"
-      content="Kisaan ke liye mandi bhav, kharcha kaat ke shudh kamai aur awaaz agent. Mandi prices, net earnings after costs, and a voice agent for farmers. Demo data."
+      content="Kisaan ke liye mandi bhav, kharcha kaat ke shudh kamai aur mandi khoj. Mandi prices, net earnings after costs, and direct mandi search for farmers. Demo data."
     />
     <meta property="og:url" content="https://mandi-bhav-drab.vercel.app/" />
     <meta property="og:image" content="https://mandi-bhav-drab.vercel.app/logo.svg" />
@@ -47,7 +65,7 @@
             "name": "DigiMandi",
             "alternateName": "Sabji ka Sensex",
             "inLanguage": ["hi", "en", "cg", "mr", "or", "bn", "pa", "gu", "te", "ta", "kn", "ml", "as", "ur"],
-            "description": "Mandi bhav, kharcha kaat ke shudh kamai aur awaaz agent, Chhattisgarh ke kisaanon ke liye. Demo data."
+            "description": "Mandi bhav, kharcha kaat ke shudh kamai aur mandi khoj, Chhattisgarh ke kisaanon ke liye. Demo data."
           },
           {
             "@type": "FAQPage",
@@ -84,7 +102,7 @@
     <noscript>
       <div style="max-width:640px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#1A1A1A">
         <h1>DigiMandi | Sabji ka Sensex</h1>
-        <p>Chhattisgarh ke kisaanon ke liye mandi bhav, kharcha kaat ke shudh kamai, mandi tulna aur awaaz agent. Mandi prices, net earnings after transport and commission, mandi comparison and a voice agent for farmers, in 14 languages. Prices shown are demo data; confirm the fresh rate with the agent before selling.</p>
+        <p>Chhattisgarh ke kisaanon ke liye mandi bhav, kharcha kaat ke shudh kamai, mandi tulna aur seedhi khoj. Mandi prices, net earnings after transport and commission, mandi comparison and direct search for farmers, in 14 languages. Prices shown are demo data; confirm the fresh rate with the agent before selling.</p>
         <p>Is website ke liye JavaScript chahiye. Kripya browser me JavaScript chalu karein.</p>
         <p>Sampark / Contact: <a href="mailto:support@digimandi.in" style="color:#0B5F94">support@digimandi.in</a></p>
       </div>

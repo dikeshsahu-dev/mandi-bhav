@@ -12,7 +12,7 @@ npm run build
 ## Coverage areas
 - Deterministic net-realization engine and confidence.
 - Analysis rankings and seasonal calculations.
-- Voice intent parsing in Hindi, roman Hindi and English.
+- Mandi/vegetable search parsing in Hindi, roman Hindi and English.
 - Role division, price trust, units and availability sanitizers.
 - Favourites, price alerts, decision history, sharing, CSV and submission freshness.
 - Government record normalization, target-market filtering, URL filters and mocked no-key, invalid-key, network, empty and success states.
@@ -26,4 +26,4 @@ Open the deployed site on a phone, test farmer, visitor and agent roles, check U
 - `npm run build`: production bundle with vendor/icon manual chunks and
   lazy feature/language chunks.
 - Critical paths: saved-role render, search parsing, Sabji Index,
-  Agent Desk calculation, voice intent, validation and footer metadata.
+  Agent Desk calculation, search parsing, theme preference, validation and footer metadata.

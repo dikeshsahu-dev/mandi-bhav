@@ -40,7 +40,7 @@ export default class ErrorBoundary extends Component {
   render() {
     if (!this.state.hasError) return this.props.children
     return (
-      <div className="min-h-screen bg-[#EAF6FD] text-[#1A1A1A] flex items-center justify-center px-4 py-10">
+      <div className="theme-page min-h-screen bg-[#EAF6FD] text-[#1A1A1A] flex items-center justify-center px-4 py-10">
         <div className="max-w-md w-full bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-6 text-center">
           <p className="font-serif text-2xl font-bold text-[#1A1A1A]">DigiMandi</p>
           <h1 className="mt-3 text-lg font-bold">कुछ गड़बड़ हो गई</h1>

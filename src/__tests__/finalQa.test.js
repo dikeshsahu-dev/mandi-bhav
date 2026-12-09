@@ -14,7 +14,7 @@ describe('final QA release guards', () => {
     expect(byKey['X-Content-Type-Options']).toBe('nosniff')
     expect(byKey['X-Frame-Options']).toBe('SAMEORIGIN')
     expect(byKey['Referrer-Policy']).toContain('strict-origin')
-    expect(byKey['Permissions-Policy']).toContain('microphone=(self)')
+    expect(byKey['Permissions-Policy']).toContain('microphone=()')
     expect(byKey['Content-Security-Policy-Report-Only']).toContain("default-src 'self'")
   })
 
@@ -46,7 +46,7 @@ describe('final QA release guards', () => {
     for (const dictionary of dictionaries) {
       expect(flatten(dictionary)).toEqual(expected)
     }
-    expect(expected.length).toBeGreaterThan(500)
+    expect(expected.length).toBeGreaterThan(450)
   })
 
   it('does not use unsafe HTML injection APIs in app source', () => {

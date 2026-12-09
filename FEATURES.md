@@ -10,7 +10,7 @@
 - Seller-side mandi comparison.
 - Agent Desk net-realization decision, why-not explanations, decision history and WhatsApp sharing.
 - Agent directory with verified sample agents; unverified agents expose no number.
-- Voice agent for farmers, analysis charts and 14 languages.
+- Direct mandi/vegetable search, analysis charts and 14 languages.
 - Agent price posting, unit conversion, abnormal-price guard, demo ID verification and My Submissions.
 - Help centre with plain-language explanations and official government links.
 - Optional government prices from data.gov.in using the user's own free API key.

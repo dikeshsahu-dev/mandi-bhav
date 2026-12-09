@@ -1,7 +1,7 @@
 {
   "name": "DigiMandi - Sabji ka Sensex",
   "short_name": "DigiMandi",
-  "description": "DigiMandi (Sabji ka Sensex): kisaan ke liye mandi bhav, bechne ka sahi faisla aur awaaz agent. Mandi prices and selling decisions for farmers. Demo data.",
+  "description": "DigiMandi (Sabji ka Sensex): kisaan ke liye mandi bhav, bechne ka sahi faisla aur seedhi mandi khoj. Mandi prices and selling decisions for farmers. Demo data.",
   "lang": "hi",
   "start_url": "/",
   "scope": "/",

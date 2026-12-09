@@ -1,6 +1,6 @@
 // Localized display names for vegetables, mandis, districts and dispatch
-// origins. Display always follows the language selected in the UI; voice
-// input may still be spoken/typed in any language (see voiceIntent.js).
+// origins. Display always follows the language selected in the UI; search
+// input may still be typed in any language or script.
 //
 // Vegetable rows are in LANGUAGE_CODES order:
 // en, hi, cg, mr, or, bn, pa, gu, te, ta, kn, ml, as, ur.

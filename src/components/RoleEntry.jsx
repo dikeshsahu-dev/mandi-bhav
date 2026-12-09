@@ -9,13 +9,13 @@ export default function RoleEntry({
   onSelectRole,
   textScale,
   onTextScale,
-  highContrast,
-  onToggleContrast,
+  darkMode,
+  onToggleDarkMode,
 }) {
   const { t } = useLanguage()
 
   return (
-    <div className="app-shell-enter min-h-screen bg-[#FFFFFF] text-[#1A1A1A] flex flex-col">
+    <div className="theme-page app-shell-enter min-h-screen bg-[#FFFFFF] text-[#1A1A1A] flex flex-col">
       <header className="bg-[#FFFFFF] text-[#1A1A1A]">
         <div className="app-container pt-4 sm:pt-5 pb-4">
           <BrandLockup variant="stacked" size="lg" animate edition={t('brand.edition')} />
@@ -26,8 +26,8 @@ export default function RoleEntry({
             <AccessibilityControls
               textScale={textScale}
               onTextScale={onTextScale}
-              highContrast={highContrast}
-              onToggleContrast={onToggleContrast}
+              darkMode={darkMode}
+              onToggleDarkMode={onToggleDarkMode}
             />
           </div>
         </div>
