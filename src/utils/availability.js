@@ -75,9 +75,6 @@ export function markRequestSeen(requests, id) {
   )
 }
 
-export function markAllRequestsSeen(requests) {
-  return saveAvailabilityRequests(requests.map((request) => ({ ...request, seen: true })))
-}
 
 export function unreadCount(requests) {
   return requests.filter((request) => !request.seen).length

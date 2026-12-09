@@ -11,6 +11,34 @@ University** (GDG On Campus Rungta, Google for Developers, Hack2skill).
 
 **Deployed demo:** https://mandi-bhav-drab.vercel.app
 
+## PromptWars theme: Challenge 3, Human-AI Interaction
+
+DigiMandi is built around one human decision, not around a dashboard.
+The author's elder brother is a vegetable commission agent; every
+morning farmers ask him where to sell today. The highest mandi price is
+often not the highest money in hand once freight, hamali, mandi shulk,
+commission and spoilage are deducted. DigiMandi turns that daily human
+conversation into a guided, explainable interaction.
+
+| Human need | Interaction in DigiMandi | How it serves Challenge 3 |
+|---|---|---|
+| "Where should I sell today?" | Agent Desk asks vegetable, quantity and dispatch place, then ranks every mandi by estimated net realization | Guided question-and-answer decision flow, not raw data dumping |
+| "Why this mandi, not that one?" | Plain-language why / why-not reason, full cost breakdown, confidence score and what-if price slider | The system explains its recommendation and lets the human challenge it |
+| "I do not read English" | Search accepts a mandi or vegetable in any of 14 languages or scripts; every answer, name and number label returns in the selected language | Language of the human wins over language of the system |
+| "I am in a hurry" | One search bar, example chips, recent searches, role entry for farmer / agent / visitor | Fewest steps to the answer, each role sees only its own tools |
+| "Can I trust this rate?" | Source, agent, update time, stale warning and abnormal-price guard on every price | Trust is shown as evidence the human can inspect |
+| "My eyes / phone are weak" | Dark mode, A- / A / A+ text size, 48px targets, keyboard search, Urdu RTL | Interaction adapts to the human, not the reverse |
+
+**Deterministic and explainable by design.** Every rupee figure is
+computed by plain arithmetic in `src/utils/agentEngine.js`: gross value
+minus freight, hamali, mandi shulk, commission and spoilage risk. No
+price is invented by a model, no recommendation is a black box, and the
+same inputs always produce the same answer, which the farmer can verify
+line by line before loading a single crate.
+
+**Built with Google Antigravity and Google AI Studio** during
+PromptWars x Rungta University.
+
 ## Core objective
 
 Help a vegetable farmer answer one question before leaving home: **where
@@ -37,8 +65,8 @@ prominent search bar for a mandi, a vegetable, or both together.
 ## Data story: agent-first
 
 Prices in DigiMandi are entered by verified mandi agents themselves.
-data.gov.in is only an optional cross-check, never the primary
-source. The demo seed follows registered market and commodity naming
+Official data.gov.in integration is a roadmap item, never a silent
+substitute for agent-entered prices. The demo seed follows registered market and commodity naming
 (min/modal/max per quintal) across 17 Chhattisgarh mandis; Gandai demo
 values use publicly reported example modal prices from public reports
 dated 5 Dec 2026, still labelled DEMO, never live official data.
@@ -65,10 +93,8 @@ right. So every number in this app carries its evidence:
   quintal, with min ≤ modal ≤ max, and the date cannot be in the future.
   Stored data is sanitized on load, so malformed localStorage can never
   break a screen or inject a fake quote.
-- **Source is labelled.** Demo, agent-submitted and government prices are
-  labelled separately and never mixed silently. Government prices appear
-  only after a successful data.gov.in response, with government source and
-  arrival date.
+- **Source is labelled.** Demo and agent-submitted prices are labelled
+  separately and never mixed silently.
 
 ## Features
 
@@ -128,7 +154,7 @@ right. So every number in this app carries its evidence:
 - **Accessibility tools.** Text size controls (A- / A / A+), dark mode, skip-to-main-content link, ARIA labels and live regions, visible
   focus states, labelled form inputs, semantic landmarks and 48px touch
   targets, inspired by india.gov.in. Muted text meets WCAG AA contrast.
-- **Price board and ticker.** Ten vegetables across three mandis, modal
+- **Price board and ticker.** Vegetables across 17 seeded mandis, modal
   price and range per quintal, 7-day sparklines, search and mandi
   filters, and a scrolling bhav ticker that pauses on hover.
 - **Agent posting and verification.** Verified agents publish today's
@@ -173,12 +199,6 @@ right. So every number in this app carries its evidence:
   can be cleared.
 - **Agent submissions.** Agents see their posted prices with fresh, stale or
   expired status, a warning after six hours, and correct/repost prefill.
-- **Government data, honestly.** A user can paste their own free
-  data.gov.in API key to fetch Chhattisgarh mandi prices from the government mandi price dataset
-  resource. The key stays in localStorage on that device and is sent only to
-  api.data.gov.in. No key, an invalid key, a network failure or empty records
-  each show a clear state; official prices are never fabricated. See
-  [API.md](API.md) for registration, licensing and source notes.
 - **Transport distance, honestly.** Agent Desk freight uses real road
   distance from the farmer's saved village: Google Maps Distance Matrix
   when the user pastes their own key (billing required, key stays on the
@@ -192,7 +212,7 @@ right. So every number in this app carries its evidence:
 - [FEATURES.md](FEATURES.md): P0, P1 and P2 inventory.
 - [ARCHITECTURE.md](ARCHITECTURE.md): current and production architecture.
 - [DATABASE.md](DATABASE.md): production schema plan.
-- [API.md](API.md): data.gov.in integration.
+- [API.md](API.md): planned official-data integration notes.
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): visual and interaction rules.
 - [SECURITY.md](SECURITY.md): privacy, verification and DPDP notes.
 - [TESTING.md](TESTING.md): commands and coverage.

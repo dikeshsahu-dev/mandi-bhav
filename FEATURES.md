@@ -4,7 +4,7 @@
 
 ## P0: available now
 - Role entry with strict farmer, visitor and agent division.
-- Price board for 17 seeded Chhattisgarh mandis across all regions, with search, district-wise mandi filter, trend, source and freshness. Prices are entered by verified mandi agents; government data is an optional cross-check.
+- Price board for 17 seeded Chhattisgarh mandis across all regions, with search, district-wise mandi filter, trend, source and freshness. Prices are entered by verified mandi agents; official-data integration is a roadmap item.
 - Favourites, WhatsApp price sharing, CSV download and suspicious-price reporting.
 - Farmer price alerts and preferred village, stored on the device.
 - Seller-side mandi comparison.
@@ -13,7 +13,6 @@
 - Direct mandi/vegetable search, analysis charts and 14 languages.
 - Agent price posting, unit conversion, abnormal-price guard, demo ID verification and My Submissions.
 - Help centre with plain-language explanations and official government links.
-- Optional government prices from data.gov.in using the user's own free API key.
 
 ## P1: next
 - Server accounts, role authorization and real-time agent notifications.

@@ -15,6 +15,7 @@ import {
 } from './Icons'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
+import DecisionHistory from './DecisionHistory'
 import {
   addDecisionHistory,
   buildDecisionShareText,
@@ -22,7 +23,6 @@ import {
   saveDecisionHistory,
   whatsappShareUrl,
 } from '../utils/productTools'
-import { formatUpdatedAt } from '../utils/priceTrust'
 import {
   buildGoogleDirectionsUrl,
   clearGoogleMapsKey,
@@ -33,6 +33,7 @@ import {
 } from '../services/transport'
 import { ShareIcon } from './Icons'
 import { mandiName, originName, vegName } from '../utils/localizedNames'
+import { validateLotQuantity } from '../utils/lotQuantity'
 
 const LOT_PRESETS = [10, 25, 50, 100]
 
@@ -61,6 +62,8 @@ export default function AgentTerminal({
   const [googleKey, setGoogleKey] = useState(() => loadGoogleMapsKey())
   const [googleKeyInput, setGoogleKeyInput] = useState('')
   const [googleKeySaved, setGoogleKeySaved] = useState(false)
+  const [quantityInput, setQuantityInput] = useState(String(lotQuintals))
+  const [quantityError, setQuantityError] = useState(false)
 
   const timersRef = useRef([])
   const lotQuintalsRef = useRef(lotQuintals)
@@ -296,6 +299,8 @@ export default function AgentTerminal({
                     key={preset}
                     type="button"
                     onClick={() => {
+                      setQuantityInput(String(preset))
+                      setQuantityError(false)
                       onLotQuintalsChange(preset)
                       runAgent(selectedVegId, preset, originId)
                     }}
@@ -313,12 +318,25 @@ export default function AgentTerminal({
             <input
               id="terminal-lot-input"
               type="number"
+              inputMode="decimal"
               min="1"
               max="500"
-              value={lotQuintals}
-              onChange={(e) => onLotQuintalsChange(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
+              value={quantityInput}
+              aria-invalid={quantityError}
+              aria-describedby={quantityError ? 'terminal-lot-error' : undefined}
+              onChange={(e) => {
+                setQuantityInput(e.target.value)
+                const result = validateLotQuantity(e.target.value)
+                setQuantityError(!result.valid)
+                if (result.valid) onLotQuintalsChange(result.quantity)
+              }}
               className="w-full min-h-[52px] px-3 rounded-full bg-[#EAF6FD] border border-[#DDDDDD] font-mono text-base sm:text-sm font-semibold text-[#1A1A1A] tabular-nums focus:outline-none focus:border-[#147CBD] focus:bg-[#FFFFFF]"
             />
+            {quantityError ? (
+              <p id="terminal-lot-error" role="alert" className="mt-1 text-xs font-medium text-[#B3261E]">
+                {t('terminal.quantityError')}
+              </p>
+            ) : null}
           </div>
 
           <div className="md:col-span-3">
@@ -987,48 +1005,7 @@ export default function AgentTerminal({
         </div>
       </div>
 
-      <div className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="section-label">{t('terminal.history')}</span>
-          {decisionHistory.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => {
-                setDecisionHistory([])
-                saveDecisionHistory([])
-              }}
-              className="min-h-[48px] px-3 rounded-full border border-[#DDDDDD] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
-            >
-              {t('terminal.historyClear')}
-            </button>
-          ) : null}
-        </div>
-        {decisionHistory.length === 0 ? (
-          <p className="text-sm text-[#595959] mt-2">{t('terminal.historyEmpty')}</p>
-        ) : (
-          <ul className="mt-3 divide-y divide-[#DDDDDD] border border-[#DDDDDD] rounded-lg overflow-hidden">
-            {decisionHistory.map((item) => (
-              <li key={item.id} className="px-3 py-3 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
-                <span className="text-sm text-[#1A1A1A]">
-                  <strong>{vegName(vegetables.find((veg) => veg.id === item.vegetableId) || item.vegetableLabel || item.vegetableId, language)}</strong> · <Ltr>{item.quantity}</Ltr> · {(() => {
-                    const origin = DISPATCH_ORIGINS.find((entry) => entry.id === item.originId)
-                    if (origin) return [item.originLabel, originName(origin, language, t)].filter(Boolean).join(' · ')
-                    const legacy = DISPATCH_ORIGINS.find((entry) => item.originLabel === entry.label || item.originLabel?.endsWith(` · ${entry.label}`))
-                    if (legacy) return [item.originLabel.replace(` · ${legacy.label}`, '').replace(legacy.label, ''), originName(legacy, language, t)].filter(Boolean).join(' · ')
-                    return item.originLabel
-                  })()}
-                  <span className="block text-xs text-[#595959]">
-                    {mandiName(item.winnerMandi, language, t)} · <Ltr>{formatINR(item.netRealization)}</Ltr> (<Ltr>{formatINR(item.netPerQuintal)}</Ltr> {t('common.perQuintal')})
-                  </span>
-                </span>
-                <time className="font-mono text-[11px] text-[#595959] tabular-nums" dateTime={new Date(item.createdAt).toISOString()}>
-                  <Ltr>{formatUpdatedAt(item.createdAt)}</Ltr>
-                </time>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <DecisionHistory decisionHistory={decisionHistory} vegetables={vegetables} onClear={() => { setDecisionHistory([]); saveDecisionHistory([]) }} />
     </section>
   )
 }

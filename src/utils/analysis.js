@@ -1,3 +1,9 @@
+/**
+ * Farmer analysis data shaping: trends, mandi comparison bars,
+ * seasonal series and the deterministic which-vegetable-to-grow score.
+ * All figures derive from posted quotes and labelled sample seasonality;
+ * profit is never guaranteed.
+ */
 import { getSeasonality, seasonalIndexForMonth } from '../data/seasonality'
 import { getChangePercent } from './format'
 import { getQuoteModal } from './priceTrust'

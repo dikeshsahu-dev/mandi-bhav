@@ -1,3 +1,11 @@
+/**
+ * Direct mandi / vegetable search parsing.
+ *
+ * A farmer may type a mandi, a vegetable, or both together, in any
+ * supported language or script. Parsing resolves that free text to a
+ * known mandi option and vegetable; display names are always rendered
+ * afterwards in the selected app language.
+ */
 import {
   mandiSearchTerms,
   normalizeName,

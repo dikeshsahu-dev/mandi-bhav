@@ -4,7 +4,6 @@
 
 ## Prototype
 - No backend, no account password and no committed API key.
-- The user's data.gov.in key stays in localStorage and goes only to api.data.gov.in.
 - Demo ID verification stores only a masked ID label, never a raw government ID.
 - Visitor role cannot see agent phone numbers, analysis or Agent Desk.
 - Unverified agents cannot publish prices or expose contact numbers.
@@ -22,6 +21,6 @@
   restricted permissions policy and CSP report-only.
 - No unsafe HTML injection APIs; React text rendering escapes user input.
 - Price, mobile, request and stored-state inputs are validated/sanitized.
-- Optional data.gov.in and Google Maps keys are entered by the user, kept
+- Optional Google Maps keys are entered by the user, kept
   only in browser local storage and sent only to their respective services.
 - Automated release-guard tests verify headers, metadata and unsafe-API absence.

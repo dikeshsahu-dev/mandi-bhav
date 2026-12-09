@@ -1,3 +1,10 @@
+/**
+ * Price trust rules: validation, staleness and abnormal-price guard.
+ *
+ * A verified agent is not a verified price, so every quote carries its
+ * source and update time, stale quotes are flagged, and a modal price
+ * far from the current rate is blocked before publishing.
+ */
 import { getMidPrice } from './format'
 
 export const MAX_PRICE_PER_QUINTAL = 50000

@@ -104,6 +104,25 @@ export default function MandiSearchBar({
     inputRef.current?.focus()
   }
 
+  const exampleChips = [
+    { mandiName: 'Raipur', vegetableId: 'tamatar' },
+    { mandiName: 'Bhilai', vegetableId: 'aaloo' },
+    { mandiName: 'Durg', vegetableId: 'pyaaz' },
+  ]
+    .map(({ mandiName: name, vegetableId }) => ({
+      option: mandiOptions.find((item) => item.name === name),
+      vegetable: vegetables.find((item) => item.id === vegetableId),
+    }))
+    .filter((chip) => chip.option && chip.vegetable)
+
+  const chooseExample = ({ option, vegetable }) => {
+    const label = `${mandiName(option.name, language, t)} ${vegName(vegetable, language)}`
+    remember(label)
+    setQuery(label)
+    setOpen(false)
+    onDirectSearch(option, vegetable)
+  }
+
   let flatIndex = -1
   const optionId = (index) => `mandi-search-option-${index}`
 
@@ -156,6 +175,22 @@ export default function MandiSearchBar({
           {t('search.viewPrices')}
         </button>
       </div>
+
+      {!query ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium text-[#595959]">{t('search.tryExample')}</span>
+          {exampleChips.map((chip) => (
+            <button
+              key={`${chip.option.name}-${chip.vegetable.id}`}
+              type="button"
+              onClick={() => chooseExample(chip)}
+              className="min-h-[48px] px-3 rounded-full border border-[#5B9CC4] bg-[#EAF6FD] text-sm font-medium text-[#0B5F94] cursor-pointer hover:bg-[#D6EEFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
+            >
+              {mandiName(chip.option.name, language, t)} · {vegName(chip.vegetable, language)}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {showDropdown ? (
         <div

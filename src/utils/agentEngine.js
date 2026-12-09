@@ -1,3 +1,12 @@
+/**
+ * Agent Desk decision engine.
+ *
+ * Deterministic arithmetic only: for every mandi, gross value minus
+ * freight, hamali, mandi shulk, commission and spoilage risk gives the
+ * estimated net realization. The highest net realization wins, which is
+ * deliberately not the same as the highest reported price. No price is
+ * invented here; every input comes from a posted quote.
+ */
 import { DISPATCH_ORIGINS, MANDI_DETAILS, VEGETABLES } from '../data/seedData'
 import { formatChangePct, formatINR, getChangePercent } from './format'
 import { getQuoteAgeHours, getQuoteModal, getStaleLevel } from './priceTrust'
@@ -46,7 +55,7 @@ function formatTimeStamp(dateObj) {
   return `${hh}:${mm}:${ss}.${ms}`
 }
 
-export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, routeOverrides = {}, now = Date.now(), vegetables = VEGETABLES, language = 'hi', t }) {
+export function analyzeMandiLot({ quotes = [], vegetableId, lotQuintals, originId, priceAdjustments = {}, routeOverrides = {}, now = Date.now(), vegetables = VEGETABLES, language = 'hi', t }) {
   const veg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const origin = DISPATCH_ORIGINS.find((o) => o.id === originId) || DISPATCH_ORIGINS[0]
   const qty = Math.max(1, Math.min(500, Number(lotQuintals) || 25))

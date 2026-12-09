@@ -171,9 +171,3 @@ export function findAgentForMandi(mandi) {
   return inMandi.find((a) => a.verified) || null
 }
 
-export function findAgentByPlace(place) {
-  if (!place) return null
-  const needle = String(place).trim().toLowerCase()
-  const matches = AGENTS.filter((a) => a.place.toLowerCase() === needle)
-  return matches.find((a) => a.verified) || null
-}

@@ -1,3 +1,10 @@
+/**
+ * Sabji Index computation.
+ *
+ * Index points are anchored so an average modal price of Rs 3,000 per
+ * quintal equals 1,000 points, letting a farmer read overall mandi
+ * movement, gainers and losers at a glance for the selected mandi.
+ */
 import { VEGETABLES } from '../data/seedData'
 import { getChangePercent } from './format'
 import { getQuoteModal } from './priceTrust'
