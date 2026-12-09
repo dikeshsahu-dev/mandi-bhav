@@ -1,0 +1,66 @@
+export function getMidPrice(minPrice, maxPrice) {
+  return (Number(minPrice) + Number(maxPrice)) / 2
+}
+
+export function getChangePercent(entry) {
+  if (!entry || !Array.isArray(entry.history7d) || entry.history7d.length < 2) {
+    return 0
+  }
+  const yesterday = Number(entry.history7d[entry.history7d.length - 2])
+  const today = getMidPrice(entry.minPrice, entry.maxPrice)
+  if (!yesterday || Number.isNaN(yesterday)) return 0
+  return Number((((today - yesterday) / yesterday) * 100).toFixed(1))
+}
+
+export function formatINR(amount) {
+  const num = Number(amount)
+  if (Number.isNaN(num)) return '₹0'
+  const abs = Math.abs(num)
+  const formatted = Number.isInteger(abs)
+    ? abs.toLocaleString('en-IN')
+    : abs.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 1 })
+  return `${num < 0 ? '-' : ''}₹${formatted}`
+}
+
+export function formatSignedINR(amount) {
+  const num = Number(amount)
+  if (Number.isNaN(num) || num === 0) return '₹0'
+  const prefix = num > 0 ? '+' : '-'
+  const formatted = Math.round(Math.abs(num)).toLocaleString('en-IN')
+  return `${prefix}₹${formatted}`
+}
+
+export function formatChangePct(pct) {
+  const num = Number(pct)
+  if (Number.isNaN(num) || Math.abs(num) < 0.05) return '0.0%'
+  return `${num > 0 ? '+' : ''}${num.toFixed(1)}%`
+}
+
+export function formatDisplayDate(isoDate) {
+  if (!isoDate) return ''
+  const parts = isoDate.split('-')
+  if (parts.length !== 3) return isoDate
+  const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]))
+  if (Number.isNaN(dateObj.getTime())) return isoDate
+  return dateObj.toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
+export function maskGovId(idType, rawValue) {
+  const cleaned = String(rawValue || '').trim()
+  if (idType === 'aadhaar') {
+    const digits = cleaned.replace(/\D/g, '')
+    const last4 = digits.slice(-4).padStart(4, 'X')
+    return `Aadhaar XXXX-XXXX-${last4}`
+  }
+  const compact = cleaned.replace(/\s+/g, '-').toUpperCase()
+  const last4 = compact.slice(-4)
+  const prefixMatch = compact.match(/^[A-Z]{2}-[A-Z]{2}/)
+  if (prefixMatch) {
+    return `Mandi License ${prefixMatch[0]}-XXXX-${last4}`
+  }
+  return `Mandi License XXXX-${last4}`
+}

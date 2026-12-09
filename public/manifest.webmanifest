@@ -1,0 +1,17 @@
+{
+  "name": "Sabji ka Sensex - Mandi Agent",
+  "short_name": "Sabji Sensex",
+  "description": "Mandi price trading terminal for Bhilai, Raipur, and Durg mandis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#14532D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
