@@ -481,6 +481,7 @@ export default function App() {
             onSearchChange={setDirectorySearchQuery}
             selectedMandi={directoryMandi}
             onSelectMandi={setDirectoryMandi}
+            preferredPlace={preferredPlace}
           />
           </Suspense>
         ) : null}

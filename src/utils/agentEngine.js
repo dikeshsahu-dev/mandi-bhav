@@ -45,7 +45,7 @@ function formatTimeStamp(dateObj) {
   return `${hh}:${mm}:${ss}.${ms}`
 }
 
-export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, now = Date.now(), vegetables = VEGETABLES }) {
+export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, routeOverrides = {}, now = Date.now(), vegetables = VEGETABLES }) {
   const veg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const origin = DISPATCH_ORIGINS.find((o) => o.id === originId) || DISPATCH_ORIGINS[0]
   const qty = Math.max(1, Math.min(500, Number(lotQuintals) || 25))
@@ -61,7 +61,28 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
       )
       const modalPrice = Math.max(1, baseModalPrice + priceAdjustment)
       const changePct = getChangePercent(entry)
-      const route = origin.routes[entry.mandi] || { distanceKm: 30, freightPerQuintal: 90 }
+      const estimateRoute = origin.routes[entry.mandi] || { distanceKm: 30, freightPerQuintal: 90 }
+      const override = routeOverrides[entry.mandi]
+      const overrideKm = Number(override?.distanceKm)
+      const hasRealRoute = Number.isFinite(overrideKm) && overrideKm > 0
+      const route = hasRealRoute
+        ? {
+            distanceKm: Math.round(overrideKm * 10) / 10,
+            freightPerQuintal:
+              Number(override.freightPerQuintal) > 0
+                ? Math.round(Number(override.freightPerQuintal))
+                : estimateRoute.freightPerQuintal,
+          }
+        : estimateRoute
+      const distanceSource = hasRealRoute
+        ? override.source === 'google'
+          ? 'google'
+          : 'osm'
+        : 'estimate'
+      const durationMin =
+        hasRealRoute && Number(override.durationMin) > 0
+          ? Math.round(Number(override.durationMin))
+          : null
       const grossValue = modalPrice * qty
       const freightTotal = route.freightPerQuintal * qty
       const hamaliTotal = HAMALI_PER_QUINTAL * qty
@@ -82,6 +103,8 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
         modalPrice,
         changePct,
         distanceKm: route.distanceKm,
+        distanceSource,
+        durationMin,
         freightPerQuintal: route.freightPerQuintal,
         grossValue,
         freightTotal,

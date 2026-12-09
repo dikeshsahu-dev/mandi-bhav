@@ -169,6 +169,12 @@ right. So every number in this app carries its evidence:
   api.data.gov.in. No key, an invalid key, a network failure or empty records
   each show a clear state; official prices are never fabricated. See
   [API.md](API.md) for registration, licensing and source notes.
+- **Transport distance, honestly.** Agent Desk freight uses real road
+  distance from the farmer's saved village: Google Maps Distance Matrix
+  when the user pastes their own key (billing required, key stays on the
+  device), otherwise free OpenStreetMap geocoding plus OSRM routing,
+  otherwise the labelled estimate. Every distance carries its source, and
+  each mandi links to key-free Google Maps directions.
 
 ## Product documents
 

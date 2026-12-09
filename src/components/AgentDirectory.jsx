@@ -10,6 +10,7 @@ import {
   ShieldCheckIcon,
 } from './Icons'
 import Ltr from './Ltr'
+import { buildGoogleDirectionsUrl } from '../services/transport'
 
 const PLACE_TYPE_KEYS = {
   Gaon: 'directory.gaon',
@@ -23,6 +24,7 @@ export default function AgentDirectory({
   onSearchChange,
   selectedMandi,
   onSelectMandi,
+  preferredPlace,
 }) {
   const { t } = useLanguage()
 
@@ -192,6 +194,21 @@ export default function AgentDirectory({
                   </a>
                 </div>
                 ) : null}
+                <a
+                  href={buildGoogleDirectionsUrl({
+                    origin: preferredPlace || '',
+                    mandi: agent.mandi,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t('transport.directions')}: ${agent.mandi}`}
+                  className="mt-3 min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                >
+                  <MapPinIcon className="w-4 h-4" />
+                  <span>{t('transport.directions')}</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{agent.mandi}</span>
+                </a>
               </article>
             )
           })}

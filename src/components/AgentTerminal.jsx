@@ -23,6 +23,13 @@ import {
   whatsappShareUrl,
 } from '../utils/productTools'
 import { formatUpdatedAt } from '../utils/priceTrust'
+import {
+  buildGoogleDirectionsUrl,
+  clearGoogleMapsKey,
+  loadGoogleMapsKey,
+  resolveDistances,
+  saveGoogleMapsKey,
+} from '../services/transport'
 import { ShareIcon } from './Icons'
 
 const LOT_PRESETS = [10, 25, 50, 100]
@@ -48,13 +55,20 @@ export default function AgentTerminal({
   const [whatIfMandi, setWhatIfMandi] = useState(mandis[0])
   const [whatIfDelta, setWhatIfDelta] = useState(0)
   const [decisionHistory, setDecisionHistory] = useState(() => loadDecisionHistory())
+  const [transport, setTransport] = useState({ source: 'estimate', status: 'no-place', distances: {} })
+  const [googleKey, setGoogleKey] = useState(() => loadGoogleMapsKey())
+  const [googleKeyInput, setGoogleKeyInput] = useState('')
+  const [googleKeySaved, setGoogleKeySaved] = useState(false)
 
   const timersRef = useRef([])
   const lotQuintalsRef = useRef(lotQuintals)
   const originIdRef = useRef(originId)
+  const selectedVegIdRef = useRef(selectedVegId)
+  const routeOverridesRef = useRef({})
 
   lotQuintalsRef.current = lotQuintals
   originIdRef.current = originId
+  selectedVegIdRef.current = selectedVegId
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id))
@@ -70,6 +84,7 @@ export default function AgentTerminal({
         vegetableId: vegIdToRun,
         lotQuintals: qtyToRun,
         originId: originToRun,
+        routeOverrides: routeOverridesRef.current,
       })
 
       if (!result) {
@@ -101,6 +116,32 @@ export default function AgentTerminal({
     runAgent(selectedVegId, lotQuintalsRef.current, originIdRef.current)
     return () => clearTimers()
   }, [selectedVegId, quotes, runAgent, clearTimers])
+
+  useEffect(() => {
+    let cancelled = false
+    if (!preferredPlace) {
+      routeOverridesRef.current = {}
+      setTransport({ source: 'estimate', status: 'no-place', distances: {} })
+      return undefined
+    }
+    setTransport((current) => ({ ...current, status: 'loading' }))
+    resolveDistances({ place: preferredPlace, mandis, googleKey })
+      .then((result) => {
+        if (cancelled) return
+        routeOverridesRef.current = result.distances
+        setTransport(result)
+        runAgent(selectedVegIdRef.current, lotQuintalsRef.current, originIdRef.current)
+      })
+      .catch(() => {
+        if (cancelled) return
+        routeOverridesRef.current = {}
+        setTransport({ source: 'estimate', status: 'network-error', distances: {} })
+      })
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preferredPlace, googleKey])
 
   const firstRunSignalRef = useRef(runSignal)
   useEffect(() => {
@@ -160,8 +201,9 @@ export default function AgentTerminal({
       lotQuintals: analysisSnapshot.lotQuintals,
       originId: analysisSnapshot.origin.id,
       priceAdjustments: { [whatIfMandi]: whatIfDelta },
+      routeOverrides: transport.distances,
     })
-  }, [analysisSnapshot, quotes, vegetables, whatIfMandi, whatIfDelta])
+  }, [analysisSnapshot, quotes, vegetables, whatIfMandi, whatIfDelta, transport.distances])
 
   const runnerUp = analysisSnapshot?.rows?.[1] || null
   const confidence = analysisSnapshot?.confidence || null
@@ -313,6 +355,90 @@ export default function AgentTerminal({
               <RotateCcwIcon className="w-3.5 h-3.5" />
             </button>
           </div>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-[#E4E7EC] space-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="section-label">{t('transport.title')}</span>
+            <span
+              role="status"
+              aria-live="polite"
+              className="text-xs font-medium text-[#0B3D2E]"
+            >
+              {transport.status === 'loading'
+                ? t('transport.loading')
+                : transport.source === 'google'
+                  ? t('transport.sourceGoogle')
+                  : transport.source === 'osm'
+                    ? t('transport.sourceOsm')
+                    : t('transport.sourceEstimate')}
+              {preferredPlace ? ` · ${t('transport.fromPlace', { place: preferredPlace })}` : ''}
+            </span>
+          </div>
+          <p className="text-xs text-[#475467]">{t('transport.sub')}</p>
+          {!preferredPlace ? (
+            <p className="text-xs text-[#475467]">{t('transport.noPlace')}</p>
+          ) : transport.status === 'place-not-found' ? (
+            <p className="text-xs text-[#B91C1C]">{t('transport.placeNotFound')}</p>
+          ) : transport.status === 'network-error' ? (
+            <p className="text-xs text-[#B91C1C]">{t('transport.networkError')}</p>
+          ) : null}
+          {transport.googleStatus === 'invalid-key' ? (
+            <p className="text-xs text-[#B91C1C]">{t('transport.googleInvalid')}</p>
+          ) : null}
+          {googleKeySaved ? (
+            <p role="status" className="text-xs font-medium text-[#15803D]">{t('transport.keySaved')}</p>
+          ) : null}
+          <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F7F8F7]">
+            <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
+              {t('transport.googleTitle')}
+            </summary>
+            <div className="px-3 pb-3 space-y-3">
+              <p className="text-sm leading-relaxed text-[#475467]">{t('transport.googleSteps')}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
+                <div>
+                  <label htmlFor="google-maps-key" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                    {t('transport.googleKeyLabel')}
+                  </label>
+                  <input
+                    id="google-maps-key"
+                    type="password"
+                    autoComplete="off"
+                    value={googleKeyInput}
+                    onChange={(event) => setGoogleKeyInput(event.target.value)}
+                    placeholder={googleKey ? t('gov.keySavedPlaceholder') : t('gov.keyPlaceholder')}
+                    className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={!googleKeyInput.trim()}
+                  onClick={() => {
+                    const saved = saveGoogleMapsKey(googleKeyInput)
+                    setGoogleKey(saved)
+                    setGoogleKeyInput('')
+                    setGoogleKeySaved(Boolean(saved))
+                  }}
+                  className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                >
+                  {t('gov.saveKey')}
+                </button>
+                {googleKey ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearGoogleMapsKey()
+                      setGoogleKey('')
+                      setGoogleKeySaved(false)
+                    }}
+                    className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                  >
+                    {t('gov.removeKey')}
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </details>
         </div>
       </form>
 
@@ -539,6 +665,31 @@ export default function AgentTerminal({
                   </div>
                 ) : null}
 
+                <div className="pt-3 border-t border-[#E4E7EC]">
+                  <span className="section-label block">{t('transport.directions')}</span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {analysisSnapshot.rows.map((row) => (
+                      <a
+                        key={`directions-${row.id}`}
+                        href={buildGoogleDirectionsUrl({
+                          origin: preferredPlace || analysisSnapshot.origin.label,
+                          mandi: row.mandi,
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${t('transport.directions')}: ${row.mandi}`}
+                        className="min-h-[48px] px-3 rounded-[3px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                      >
+                        <MapPinIcon className="w-4 h-4" />
+                        <span>{row.mandi}</span>
+                        <span className="font-mono text-[11px] tabular-nums">
+                          <Ltr>{row.distanceKm} km</Ltr>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
                 {(() => {
                   const mandiAgent = findAgentForMandi(analysisSnapshot.best.mandi)
                   if (!mandiAgent) return null
@@ -654,7 +805,19 @@ export default function AgentTerminal({
                               ) : null}
                             </div>
                             <span className="block text-[11px] text-[#475467]">
-                              <Ltr>{row.distanceKm} km</Ltr> &middot; {t(row.source === 'govt' ? 'board.sourceGovt' : row.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
+                              <Ltr>{row.distanceKm} km</Ltr>
+                              {row.durationMin ? (
+                                <> &middot; {t('transport.duration', { min: row.durationMin })}</>
+                              ) : null}
+                              {' '}&middot;{' '}
+                              {t(
+                                row.distanceSource === 'google'
+                                  ? 'transport.sourceGoogle'
+                                  : row.distanceSource === 'osm'
+                                    ? 'transport.sourceOsm'
+                                    : 'transport.sourceEstimate',
+                              )}
+                              {' '}&middot; {t(row.source === 'govt' ? 'board.sourceGovt' : row.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
                             </span>
                           </td>
                           <td className="py-3 px-3 text-right text-[#101828] whitespace-nowrap">

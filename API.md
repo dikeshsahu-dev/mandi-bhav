@@ -13,6 +13,16 @@ The user registers on data.gov.in, copies the free API key from My Account and p
 ## Honest states
 No key, invalid key, network/CORS failure and empty records each show a clear message. The app never fabricates government prices and never labels demo or agent data as official.
 
+## Transportation distance
+Agent Desk freight uses road distance from the farmer's saved village to
+each mandi, in honest layers: Google Maps Distance Matrix only with the
+user's own API key (Google Cloud billing required; Maps JavaScript API and
+Distance Matrix API must be enabled; key stored only in localStorage and
+never committed), otherwise OpenStreetMap Nominatim geocoding (India
+bounded) plus OSRM public routing with no key, otherwise the existing
+dispatch estimate labelled as an estimate. Results are cached per place on
+the device. Google Maps directions links need no key.
+
 ## Future sources to investigate
 - AGMARKNET for official mandi price publication.
 - data.gov.in for registered API access, update frequency and licence terms.
