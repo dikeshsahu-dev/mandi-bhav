@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatDateDMY } from '../utils/format'
 import Ltr from './Ltr'
-import LogoMark from './LogoMark'
+import BrandLockup from './BrandLockup'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
   BarChartIcon,
@@ -98,15 +98,12 @@ export default function Header({
 
       {/* Masthead nameplate */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
-        <div className="flex items-center gap-3 min-w-0">
-          <LogoMark className="w-10 h-10 sm:w-14 sm:h-14 shrink-0" />
-          <div className="min-w-0">
-            <h1 className="font-serif text-[26px] min-[400px]:text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-none text-[#0B3D2E] whitespace-nowrap">
-              Sabji ka Sensex
-            </h1>
-            <p className="text-[11px] sm:text-xs text-[#475467] mt-1.5 font-medium">
-              Bhilai &middot; Durg &middot; Raipur
-            </p>
+        <div className="min-w-0">
+          <h1 className="sr-only">
+            {t('brand.name')} — {t('brand.tagline')}
+          </h1>
+          <div aria-hidden="true">
+            <BrandLockup variant="horizontal" size="md" hoverReplay edition="Bhilai · Durg · Raipur" />
           </div>
         </div>
 

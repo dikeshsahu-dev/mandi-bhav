@@ -308,6 +308,33 @@ a:active {
   transform: translateY(1px);
 }
 
+
+/* ---- DigiMandi logo: bars rise once on entry, gentle hover replay ---- */
+.logo-mark .logo-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.logo-mark .logo-sprout {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+}
+@keyframes logo-bar-rise {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+@keyframes logo-sprout-grow {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+.logo-animate .logo-bar-1 { animation: logo-bar-rise 520ms ease-out both; }
+.logo-animate .logo-bar-2 { animation: logo-bar-rise 520ms ease-out 110ms both; }
+.logo-animate .logo-bar-3 { animation: logo-bar-rise 520ms ease-out 220ms both; }
+.logo-animate .logo-sprout { animation: logo-sprout-grow 420ms ease-out 480ms both; }
+.logo-hover:hover .logo-bar-1 { animation: logo-bar-rise 520ms ease-out both; }
+.logo-hover:hover .logo-bar-2 { animation: logo-bar-rise 520ms ease-out 110ms both; }
+.logo-hover:hover .logo-bar-3 { animation: logo-bar-rise 520ms ease-out 220ms both; }
+.logo-hover:hover .logo-sprout { animation: logo-sprout-grow 420ms ease-out 480ms both; }
+
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
   .animate-log-line,
@@ -318,7 +345,11 @@ a:active {
   .entry-card,
   .screen-enter,
   .report-row,
-  .success-banner {
+  .success-banner,
+  .logo-animate .logo-bar,
+  .logo-animate .logo-sprout,
+  .logo-hover:hover .logo-bar,
+  .logo-hover:hover .logo-sprout {
     animation: none;
   }
 

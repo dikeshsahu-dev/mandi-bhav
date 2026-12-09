@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { CloseIcon, HelpIcon } from './Icons'
+import { CloseIcon } from './Icons'
+import LogoMark from './LogoMark'
 
 const OFFICIAL_LINKS = [
   ['https://agmarknet.gov.in', 'help.linkAgmarknet'],
@@ -47,10 +48,11 @@ export default function HelpCentre({ onClose }) {
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#E4E7EC] bg-[#0B3D2E] text-white">
           <div className="flex items-start gap-3 min-w-0">
-            <HelpIcon className="w-6 h-6 text-white shrink-0" />
+            <span className="shrink-0 rounded-[12px] ring-1 ring-white/30"><LogoMark className="w-10 h-10 block" /></span>
             <div>
               <h2 className="font-serif text-2xl font-bold leading-tight">{t('help.title')}</h2>
               <p className="text-sm text-white/80 mt-1">{t('help.sub')}</p>
+              <p className="text-xs text-white/70 mt-1 font-medium">{t('brand.name')} — {t('brand.tagline')}</p>
             </div>
           </div>
           <button

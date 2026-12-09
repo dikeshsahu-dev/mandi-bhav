@@ -1,4 +1,4 @@
-// Hand-drawn vegetable icon set for Sabji ka Sensex.
+// Hand-drawn vegetable icon set for DigiMandi (Sabji ka Sensex).
 // One consistent style: 24x24 viewBox, 1.4 stroke, round caps/joins,
 // muted natural fills. No emoji, no external images, no icon library.
 // Icons are decorative (aria-hidden); the vegetable name text always remains.

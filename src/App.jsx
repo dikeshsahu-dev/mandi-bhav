@@ -6,6 +6,8 @@ import PriceTicker from './components/PriceTicker'
 import NotificationsPanel from './components/NotificationsPanel'
 import MandiCompare from './components/MandiCompare'
 import PriceNotice from './components/PriceNotice'
+import BrandLockup from './components/BrandLockup'
+import LogoMark from './components/LogoMark'
 import RoleEntry from './components/RoleEntry'
 import {
   loadDismissedStamp,
@@ -65,9 +67,10 @@ function ScreenFallback({ label }) {
     <div
       role="status"
       aria-live="polite"
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-8 text-center text-sm font-medium text-[#475467]"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-8 text-center text-sm font-medium text-[#475467] flex flex-col items-center gap-3"
     >
-      {label}
+      <LogoMark className="w-12 h-12" animate />
+      <span>{label}</span>
     </div>
   )
 }
@@ -422,6 +425,12 @@ export default function App() {
         key={effectiveTab}
         className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
+        {/* Print rate-sheet header (screen-hidden) */}
+        <div className="hidden print:flex items-center justify-between border-b-2 border-[#0B3D2E] pb-2 mb-2">
+          <BrandLockup variant="horizontal" size="sm" />
+          <span className="font-mono text-[11px] text-[#475467]">Bhilai &middot; Durg &middot; Raipur</span>
+        </div>
+
         {role !== 'agent' &&
         effectiveTab === 'board' &&
         shouldShowNotice(noticeDismissedStamp) ? (
@@ -556,7 +565,7 @@ export default function App() {
       <footer className="border-t-[3px] border-t-[#0B3D2E] bg-[#FFFFFF] px-3 sm:px-6 print:hidden">
         <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-xs text-[#475467] pb-[calc(24px+env(safe-area-inset-bottom,0px))]">
           <div>
-            <p className="font-serif text-lg font-bold text-[#0B3D2E] leading-none">Sabji ka Sensex</p>
+            <BrandLockup variant="horizontal" size="sm" />
             <p className="mt-2 leading-relaxed">{t('footer.demo')}</p>
             <p className="mt-1 leading-relaxed">{t('notice.short')}</p>
             <p className="font-mono text-[11px] mt-2">{t('footer.rates')}</p>

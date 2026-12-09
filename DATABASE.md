@@ -1,5 +1,7 @@
 # Database Plan
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 The prototype uses localStorage. Production should use PostgreSQL with these tables:
 
 | Table | Purpose |

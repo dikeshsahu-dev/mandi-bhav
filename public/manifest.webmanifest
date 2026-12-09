@@ -1,7 +1,7 @@
 {
-  "name": "Sabji ka Sensex - Mandi Bhav",
-  "short_name": "Sabji Sensex",
-  "description": "Kisaan ke liye mandi bhav, bechne ka sahi faisla aur awaaz agent. Mandi prices and selling decisions for farmers. Demo data.",
+  "name": "DigiMandi - Sabji ka Sensex",
+  "short_name": "DigiMandi",
+  "description": "DigiMandi (Sabji ka Sensex): kisaan ke liye mandi bhav, bechne ka sahi faisla aur awaaz agent. Mandi prices and selling decisions for farmers. Demo data.",
   "lang": "hi",
   "start_url": "/",
   "scope": "/",
@@ -9,6 +9,12 @@
   "background_color": "#F7F8F7",
   "theme_color": "#0B3D2E",
   "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",

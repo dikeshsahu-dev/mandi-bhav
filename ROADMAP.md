@@ -1,5 +1,7 @@
 # Roadmap
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 ## Phase 1: pilot prototype
 Bhilai, Durg and Raipur price board, comparison, Agent Desk, directory, voice help, 14 languages, help centre and optional government data with a user API key.
 

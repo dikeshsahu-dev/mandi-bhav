@@ -1,5 +1,7 @@
 # AI Rules
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 1. Deterministic code calculates money. AI must not do free-form financial calculation.
 2. AI may explain a calculated result, ask clarifying questions and guide navigation.
 3. AI must never fabricate a price, agent, phone number, source or update time.

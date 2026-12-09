@@ -1,4 +1,6 @@
-# Sabji ka Sensex — Mandi Bhav and Mandi Agent
+# DigiMandi
+
+**Sabji ka Sensex** — Mandi Bhav and Mandi Agent
 
 A two-sided mandi price terminal for farmers and vegetable mandi agents in
 Bhilai, Raipur and Durg, Chhattisgarh. Built for **PromptWars x Rungta
@@ -26,7 +28,7 @@ are hard to reach, and most price apps assume the user can read English.
 Meanwhile the agents who know the rates have no simple, trusted way to
 publish them.
 
-Sabji ka Sensex treats vegetable prices like a stock index: a Sabji Index
+DigiMandi treats vegetable prices like a stock index: a Sabji Index
 with gainers and losers, a price ticker, a price board with 7-day trends,
 a decision agent that ranks mandis by net realization per quintal, and a
 voice agent a farmer can simply talk to.

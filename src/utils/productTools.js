@@ -254,7 +254,7 @@ export const saveAgentSubmissions = (value) =>
 export function buildPriceShareText({ vegetable, entry }) {
   const modal = getQuoteModal(entry)
   return [
-    'Sabji ka Sensex — Mandi Bhav',
+    'DigiMandi (Sabji ka Sensex) — Mandi Bhav',
     `${vegetable.hindi} (${vegetable.english}) · ${entry.mandi} mandi`,
     `Modal bhav: ${formatINR(modal)} per quintal`,
     `Range: ${formatINR(entry.minPrice)}–${formatINR(entry.maxPrice)} per quintal`,
@@ -270,7 +270,7 @@ export function buildPriceShareText({ vegetable, entry }) {
 
 export function buildDecisionShareText({ vegetable, quantity, originLabel, best }) {
   return [
-    'Sabji ka Sensex — Mandi Agent salah',
+    'DigiMandi (Sabji ka Sensex) — Mandi Agent salah',
     `${vegetable.hindi} (${vegetable.english}) · ${quantity} quintal · ${originLabel} se`,
     `Salah: ${best.mandi} mandi me bechein`,
     `Shudh rakam: ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal)`,
@@ -291,6 +291,7 @@ function csvCell(value) {
 export function buildPricesCsv({ quotes, vegetables }) {
   const vegById = new Map(vegetables.map((veg) => [veg.id, veg]))
   const rows = [
+    ['DigiMandi (Sabji ka Sensex) — Mandi Bhav report'],
     ['Vegetable', 'Vegetable English', 'Mandi', 'Min INR/quintal', 'Modal INR/quintal', 'Max INR/quintal', 'Source', 'Source type', 'Updated at', 'Date'],
     ...quotes.map((entry) => {
       const veg = vegById.get(entry.vegetableId)

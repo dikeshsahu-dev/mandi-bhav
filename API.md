@@ -1,5 +1,7 @@
 # API and Government Data
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 ## Current government integration
 The browser calls the data.gov.in resource for current daily mandi prices sourced from AGMARKNET:
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DigiMandi">
+  <rect x="0" y="0" width="64" height="64" rx="12" fill="#0B3D2E"/>
+  <rect x="10" y="12" width="34" height="5" rx="2.5" fill="#F7F8F7"/>
+  <rect x="14" y="38" width="9" height="16" rx="2" fill="#F7F8F7"/>
+  <rect x="27.5" y="30" width="9" height="24" rx="2" fill="#F7F8F7"/>
+  <rect x="41" y="22" width="9" height="32" rx="2" fill="#E8590C"/>
+  <path d="M45.5 22 C45.5 15 49.5 11 55.5 10 C55.5 17 51.5 21 45.5 22 Z" fill="#E8590C"/>
+  <path d="M45.5 22 C44.5 16 40.5 13 36.5 13 C36.5 19 40.5 22 45.5 22 Z" fill="#F7F8F7"/>
+</svg>

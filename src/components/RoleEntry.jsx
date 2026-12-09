@@ -2,7 +2,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { formatDateDMY } from '../utils/format'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import { ArrowRightIcon, SproutIcon, TagIcon } from './Icons'
-import LogoMark from './LogoMark'
+import BrandLockup from './BrandLockup'
 import Ltr from './Ltr'
 import PriceNotice from './PriceNotice'
 
@@ -33,16 +33,8 @@ export default function RoleEntry({
             </span>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-4 flex items-center gap-3">
-          <LogoMark className="w-10 h-10 sm:w-16 sm:h-16 shrink-0" />
-          <div className="min-w-0">
-            <span className="block font-serif text-[28px] min-[400px]:text-4xl sm:text-6xl font-bold tracking-[-0.02em] leading-none text-[#0B3D2E] whitespace-nowrap">
-              Sabji ka Sensex
-            </span>
-            <span className="block text-[11px] sm:text-xs text-[#475467] mt-2 font-medium">
-              Bhilai &middot; Durg &middot; Raipur
-            </span>
-          </div>
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-4">
+          <BrandLockup variant="stacked" size="lg" animate edition="Bhilai · Durg · Raipur" />
         </div>
         <div className="bg-[#F7F8F7] border-y border-[#E4E7EC]">
           <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">

@@ -1,5 +1,7 @@
 # Architecture
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 ## Today
 React 19, Vite, Tailwind CSS and JavaScript/JSX. No backend. State is stored in localStorage. Heavy screens and non-default languages are lazy-loaded. A service worker and web app manifest provide basic PWA behaviour.
 

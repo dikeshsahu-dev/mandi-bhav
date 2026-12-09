@@ -529,7 +529,7 @@ export default function AgentTerminal({
           </div>
 
           <div className="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#98A2B3]">
-            <span>sabji-sensex@mandi-agent:~$</span>
+            <span>digimandi@mandi-agent:~$</span>
             <span className="tabular-nums">
               {analysisSnapshot
                 ? `₹/quintal · ${analysisSnapshot.lotQuintals}`

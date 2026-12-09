@@ -1,5 +1,7 @@
 # Feature Inventory
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 ## P0: available now
 - Role entry with strict farmer, visitor and agent division.
 - Price board for Bhilai, Raipur and Durg with search, mandi filter, trend, source and freshness.

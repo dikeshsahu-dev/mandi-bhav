@@ -1,7 +1,9 @@
 # Product Requirements Document
 
 ## Product
-Sabji ka Sensex helps a vegetable farmer decide where to sell. It shows mandi prices, compares net realization after costs, connects the farmer with local agents, and labels every price by source.
+**DigiMandi** — *Sabji ka Sensex*.
+
+DigiMandi helps a vegetable farmer decide where to sell. It shows mandi prices, compares net realization after costs, connects the farmer with local agents, and labels every price by source.
 
 ## Users
 - Farmer: sees prices, compares mandis, uses Agent Desk, voice help, favourites, alerts and agent directory.

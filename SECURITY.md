@@ -1,5 +1,7 @@
 # Security and Privacy
 
+**DigiMandi** — *Sabji ka Sensex*.
+
 ## Prototype
 - No backend, no account password and no committed API key.
 - The user's data.gov.in key stays in localStorage and goes only to api.data.gov.in.
