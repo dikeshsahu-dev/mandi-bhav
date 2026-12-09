@@ -100,61 +100,51 @@ html:not([lang='en']) :where(*):not([data-latin]) {
   left: 0;
 }
 
-/* High contrast mode (india.gov.in style accessibility tools) */
+/* High contrast mode: subtle strengthening only. Same layout, same
+   iGOD blue/white theme and components; only text, borders, links and
+   focus rings get stronger. No background or colour swaps. */
+html.high-contrast {
+  --text-primary: #000000;
+  --text-secondary: #262626;
+  --border-hairline: #9CA3AF;
+  --igod-border-blue: #0B5F94;
+}
+
 html.high-contrast body {
-  background-color: #FFFFFF;
   color: #000000;
 }
 
-html.high-contrast main,
-html.high-contrast footer {
-  background-color: #FFFFFF;
-  color: #000000;
+/* Muted grey text darkens; coloured text (blue, green, red, footer
+   light text on slate) is untouched. */
+html.high-contrast :where(.text-slate-400, .text-slate-500, .text-gray-400, .text-gray-500) {
+  color: #334155;
 }
 
-html.high-contrast main *,
-html.high-contrast footer * {
-  border-color: #000000 !important;
+html.high-contrast :where(.text-slate-600, .text-gray-600) {
+  color: #1E293B;
 }
 
-html.high-contrast main :where(p, span, div, li, dt, dd, td, th, label, h1, h2, h3, strong),
-html.high-contrast footer :where(p, span, div) {
-  color: #000000 !important;
+/* Hairline borders darken slightly; backgrounds stay as designed. */
+html.high-contrast :where(.border-slate-100, .border-slate-200, .border-gray-100, .border-gray-200) {
+  border-color: #94A3B8;
 }
 
-html.high-contrast main :where(section, article, form, table, div),
-html.high-contrast footer {
-  background-color: #FFFFFF !important;
+html.high-contrast :where(input, select, textarea) {
+  border-color: #64748B;
 }
 
-html.high-contrast main :where(button, a, input, select),
-html.high-contrast footer :where(button, a) {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-  border: 2px solid #000000 !important;
+html.high-contrast :where(main a, footer a) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-html.high-contrast main :where(button[aria-pressed='true'], a[href^='tel:']) {
-  background-color: #000000 !important;
-  color: #FFFFFF !important;
-}
-
-html.high-contrast header,
-html.high-contrast header * {
-  background-color: #FFFFFF !important;
-  color: #000000 !important;
-  border-color: #000000 !important;
-}
-
 html.high-contrast .section-label {
-  color: #000000;
+  color: #0B5F94;
   font-weight: 800;
 }
 
 html.high-contrast :focus-visible {
-  outline: 4px solid #000000;
+  outline: 3px solid #0B5F94;
   outline-offset: 2px;
 }
 
