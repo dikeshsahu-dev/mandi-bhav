@@ -51,7 +51,7 @@ describe('transport URL building', () => {
   it('omits origin when no place is saved', () => {
     const url = buildGoogleDirectionsUrl({ origin: '', mandi: 'Durg' })
     expect(url).not.toContain('origin=')
-    expect(decodeURIComponent(url.replaceAll('+', ' '))).toContain('Krishi Upaj Mandi, Durg')
+    expect(decodeURIComponent(url.replaceAll('+', ' '))).toContain('Krishi Upaj Mandi Samiti Durg, Durg, Chhattisgarh')
   })
 
   it('builds India-bounded Nominatim and OSRM URLs', () => {
@@ -225,7 +225,7 @@ describe('engine route overrides', () => {
     })
     const bhilaiBase = base.rows.find((row) => row.mandi === 'Bhilai')
     expect(bhilaiBase.distanceSource).toBe('estimate')
-    expect(bhilaiBase.distanceKm).toBe(24)
+    expect(bhilaiBase.distanceKm).toBe(5)
 
     const real = analyzeMandiLot({
       quotes,

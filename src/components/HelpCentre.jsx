@@ -95,6 +95,18 @@ export default function HelpCentre({ onClose }) {
               ))}
             </ul>
           </div>
+
+          <div>
+            <h3 className="font-serif text-lg font-bold text-[#0B2A4A]">{t('footer.contactUs')}</h3>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Support&body=Namaste%20DigiMandi%20Team%2C%0A%0A"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 min-h-[48px] flex items-center px-3 rounded-[4px] border border-[#E4E7EC] bg-[#F0F9FF] text-sm font-medium text-[#0B2A4A] hover:border-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            >
+              support@digimandi.in
+            </a>
+          </div>
         </div>
       </section>
     </div>

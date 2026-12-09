@@ -6,6 +6,7 @@ import PriceTicker from './components/PriceTicker'
 import NotificationsPanel from './components/NotificationsPanel'
 import MandiCompare from './components/MandiCompare'
 import PriceNotice from './components/PriceNotice'
+import MissingMandiRequest from './components/MissingMandiRequest'
 import BrandLockup from './components/BrandLockup'
 import LogoMark from './components/LogoMark'
 import RoleEntry from './components/RoleEntry'
@@ -16,7 +17,7 @@ import {
 } from './utils/priceNotice'
 import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
-import { getChangePercent } from './utils/format'
+import { formatDateDMY, getChangePercent } from './utils/format'
 import {
   addAgentSubmission,
   loadAgentSubmissions,
@@ -138,6 +139,7 @@ export default function App() {
   const [prefillSubmission, setPrefillSubmission] = useState(null)
   const [preferredPlace, setPreferredPlace] = useState(() => loadPreferredPlace())
   const [helpOpen, setHelpOpen] = useState(false)
+  const [footerRequestOpen, setFooterRequestOpen] = useState(false)
   const [noticeDismissedStamp, setNoticeDismissedStamp] = useState(() =>
     loadDismissedStamp(),
   )
@@ -428,7 +430,7 @@ export default function App() {
         {/* Print rate-sheet header (screen-hidden) */}
         <div className="hidden print:flex items-center justify-between border-b-2 border-[#0B2A4A] pb-2 mb-2">
           <BrandLockup variant="horizontal" size="sm" />
-          <span className="font-mono text-[11px] text-[#475467]">Bhilai &middot; Durg &middot; Raipur</span>
+          <span className="font-mono text-[11px] text-[#475467]">{t('brand.edition')}</span>
         </div>
 
         {role !== 'agent' &&
@@ -569,43 +571,155 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="border-t-[3px] border-t-[#0B2A4A] bg-[#FFFFFF] px-3 sm:px-6 print:hidden">
-        <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-xs text-[#475467] pb-[calc(24px+env(safe-area-inset-bottom,0px))]">
+      <footer className="bg-[#0B2A4A] text-white print:hidden">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 text-sm">
           <div>
-            <BrandLockup variant="horizontal" size="sm" />
-            <p className="mt-2 leading-relaxed">{t('footer.demo')}</p>
-            <p className="mt-1 leading-relaxed">{t('notice.short')}</p>
-            <p className="font-mono text-[11px] mt-2">{t('footer.rates')}</p>
+            <div className="bg-white rounded-[3px] px-3 py-2 inline-block">
+              <BrandLockup variant="horizontal" size="sm" />
+            </div>
+            <p className="mt-3 leading-relaxed text-[#E0F2FE]">{t('footer.purpose')}</p>
+            <p className="mt-2 leading-relaxed text-[#BAE6FD]">{t('footer.coverage')}</p>
+            <p className="font-mono text-[11px] mt-3 text-[#BAE6FD]">{t('footer.rates')}</p>
           </div>
-          <nav aria-label="AGMARKNET, e-NAM, data.gov.in, IMD" className="flex flex-col gap-1">
-            {[
-              ['AGMARKNET', 'https://agmarknet.gov.in'],
-              ['e-NAM', 'https://enam.gov.in'],
-              ['data.gov.in', 'https://data.gov.in'],
-              ['IMD', 'https://mausam.imd.gov.in'],
-            ].map(([name, url]) => (
+
+          <nav aria-label={t('footer.quickLinks')}>
+            <h3 className="font-serif text-base font-bold">{t('footer.quickLinks')}</h3>
+            <ul className="mt-2 flex flex-col">
+              {[
+                ...(role !== 'agent'
+                  ? [
+                      ['board', 'tab.board'],
+                      ['compare', 'tab.compare'],
+                    ]
+                  : []),
+                ...(role === 'farmer'
+                  ? [
+                      ['analysis', 'tab.analysis'],
+                      ['directory', 'tab.directory'],
+                    ]
+                  : []),
+                ...(role === 'agent'
+                  ? [
+                      ['post', 'tab.post'],
+                      ['verify', 'tab.verify'],
+                    ]
+                  : []),
+              ].map(([tabId, labelKey]) => (
+                <li key={tabId}>
+                  <button
+                    type="button"
+                    onClick={() => navigateTab(tabId)}
+                    className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  >
+                    {t(labelKey)}
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setHelpOpen(true)}
+                  className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                >
+                  {t('common.help')}
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label={t('footer.govLinks')}>
+            <h3 className="font-serif text-base font-bold">{t('footer.govLinks')}</h3>
+            <ul className="mt-2 flex flex-col">
+              {[
+                ['AGMARKNET', 'https://agmarknet.gov.in', 'help.linkAgmarknet'],
+                ['e-NAM', 'https://enam.gov.in', 'help.linkEnam'],
+                ['data.gov.in', 'https://data.gov.in', 'help.linkDataGov'],
+                ['IMD', 'https://mausam.imd.gov.in', 'help.linkImd'],
+              ].map(([name, url, labelKey]) => (
+                <li key={name}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  >
+                    {t(labelKey)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h3 className="font-serif text-base font-bold">{t('footer.helpTitle')}</h3>
+            <ul className="mt-2 flex flex-col">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setFooterRequestOpen((value) => !value)}
+                  aria-expanded={footerRequestOpen}
+                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                >
+                  {t('footer.missingMandi')}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (role !== 'agent') navigateTab('board')
+                    else setHelpOpen(true)
+                  }}
+                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                >
+                  {t('footer.reportPrice')}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setHelpOpen(true)}
+                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                >
+                  {t('common.help')}
+                </button>
+              </li>
+            </ul>
+            <p className="mt-3 text-[#BAE6FD]">
+              {t('footer.contactUs')}:{' '}
               <a
-                key={name}
-                href={url}
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Support&body=Namaste%20DigiMandi%20Team%2C%0A%0A"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[48px] font-medium text-[#0B2A4A] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[3px]"
+                className="text-white underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
               >
-                {name}
+                support@digimandi.in
               </a>
-            ))}
-          </nav>
-          <div className="flex flex-col items-start gap-2">
-            <button
-              type="button"
-              onClick={() => setHelpOpen(true)}
-              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B2A4A] hover:border-[#0B2A4A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
-            >
-              {t('common.help')}
-            </button>
-            <span className="font-mono text-[11px] tabular-nums">
-              Bhilai &middot; Durg &middot; Raipur
+            </p>
+            <p className="mt-3 text-[#BAE6FD]">{t('footer.credit')}</p>
+            <p className="text-[#BAE6FD]">{t('footer.event')}</p>
+          </div>
+        </div>
+
+        {footerRequestOpen ? (
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 pb-6">
+            <MissingMandiRequest
+              defaultRole={role === 'agent' ? 'agent' : role === 'visitor' ? 'visitor' : 'farmer'}
+              idPrefix="footer-mandi-request"
+            />
+          </div>
+        ) : null}
+
+        <div className="border-t border-white/25">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap gap-x-5 gap-y-1 text-xs text-[#BAE6FD]">
+            <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
+            <span>{t('footer.demo')}</span>
+            <span>{t('notice.short')}</span>
+            <span>
+              {t('footer.lastUpdated')}: <Ltr>{formatDateDMY()}</Ltr>
             </span>
+            <span>{t('footer.languageNote')}</span>
+            <span className="font-mono text-[11px]">{t('brand.edition')}</span>
           </div>
         </div>
       </footer>

@@ -1,7 +1,11 @@
 export const GOV_API_KEY_STORAGE_KEY = 'mandi_bhav_data_gov_in_key_v1'
 export const GOV_RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070'
 export const GOV_API_BASE = `https://api.data.gov.in/resource/${GOV_RESOURCE_ID}`
-export const TARGET_MARKETS = ['Bhilai', 'Durg', 'Raipur']
+import { MANDIS } from '../data/seedData'
+
+// Government data is an optional cross-check; agent-entered prices are
+// the primary source. Cross-check covers the seeded Chhattisgarh mandis.
+export const TARGET_MARKETS = MANDIS
 
 const cleanText = (value, max = 100) =>
   typeof value === 'string' ? value.trim().slice(0, max) : String(value ?? '').trim().slice(0, max)

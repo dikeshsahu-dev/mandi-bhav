@@ -70,7 +70,7 @@ export default function AgentDirectory({
             <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
               {t('board.mandiFilter')}
             </span>
-            {['All', ...mandis].map((mandi) => {
+            {['All', ...(selectedMandi === 'All' ? [] : [selectedMandi])].map((mandi) => {
               const active = selectedMandi === mandi
               return (
                 <button

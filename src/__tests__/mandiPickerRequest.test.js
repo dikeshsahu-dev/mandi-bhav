@@ -27,9 +27,9 @@ describe('registered mandi dropdown options', () => {
     expect(names.filter((n) => n === 'durg')).toHaveLength(1)
     // CG registered mandis carry their district
     const kawardha = findMandiOption(options, 'Kawardha')
-    expect(kawardha).toMatchObject({ district: 'Kabirdham', source: 'registered' })
-    // 3 built-in + 92 CG - 2 overlaps (Raipur, Durg)
-    expect(options).toHaveLength(93)
+    expect(kawardha).toMatchObject({ district: 'Kabirdham', source: 'builtin' })
+    // 17 built-in + 92 CG - 15 overlaps (seeded mandis in the CG list)
+    expect(options).toHaveLength(94)
   })
 
   it('appends user-added mandis and skips duplicates', () => {
@@ -40,7 +40,7 @@ describe('registered mandi dropdown options', () => {
         { name: 'Kawardha', place: 'Duplicate' },
       ],
     })
-    expect(options).toHaveLength(94)
+    expect(options).toHaveLength(95)
     expect(findMandiOption(options, 'Meri Mandi')).toMatchObject({
       district: 'Mera Gaon',
       source: 'user',
@@ -115,7 +115,7 @@ describe('missing-mandi request', () => {
     expect(sanitizeMandiRequests('nope')).toEqual([])
   })
 
-  it('builds WhatsApp share (no fixed number) and placeholder email compose', () => {
+  it('builds WhatsApp share (no fixed number) and support email compose', () => {
     const { request } = addMandiRequest([], { ...valid, mobile: '9876543210' })
     const text = buildMandiRequestShareText(request)
     expect(text).toContain('Gandai Sabji Mandi')
@@ -123,8 +123,9 @@ describe('missing-mandi request', () => {
     const wa = mandiRequestWhatsappUrl(request)
     expect(wa.startsWith('https://wa.me/?text=')).toBe(true)
     const mailto = mandiRequestMailtoUrl(request)
-    expect(mailto.startsWith(`mailto:${DEVELOPER_EMAIL_PLACEHOLDER}?`)).toBe(true)
-    expect(DEVELOPER_EMAIL_PLACEHOLDER.endsWith('.example')).toBe(true)
-    expect(decodeURIComponent(mailto)).toContain('Gandai Sabji Mandi')
+    expect(mailto.startsWith('https://mail.google.com/mail/?')).toBe(true)
+    expect(decodeURIComponent(mailto.replaceAll('+', ' '))).toContain(`to=${DEVELOPER_EMAIL_PLACEHOLDER}`)
+    expect(DEVELOPER_EMAIL_PLACEHOLDER).toBe('support@digimandi.in')
+    expect(decodeURIComponent(mailto.replaceAll('+', ' '))).toContain('Gandai Sabji Mandi')
   })
 })

@@ -241,7 +241,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
     [quotes, vegetable, mandi, period, currentMonth],
   )
   const bars = useMemo(
-    () => (vegetable ? buildMandiBars(quotes, vegetable.id) : []),
+    () => (vegetable ? buildMandiBars(quotes, vegetable.id).slice(0, 10) : []),
     [quotes, vegetable],
   )
   const seasonal = useMemo(

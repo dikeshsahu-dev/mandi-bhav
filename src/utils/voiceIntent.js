@@ -83,6 +83,21 @@ const MANDI_ALIASES = {
     'durg', 'दुर्ग', 'দুর্গ', 'દુર્ગ', 'ਦੁਰਗ', 'ଦୁର୍ଗ',
     'దుర్గ్', 'துர்க்', 'ದುರ್ಗ', 'ദുർഗ്', 'درگ',
   ],
+
+  Rajnandgaon: ['rajnandgaon', 'राजनांदगांव', 'राजनाँदगाँव'],
+  Bilaspur: ['bilaspur', 'बिलासपुर'],
+  Korba: ['korba', 'कोरबा'],
+  Raigarh: ['raigarh', 'रायगढ़'],
+  Ambikapur: ['ambikapur', 'अंबिकापुर', 'अम्बिकापुर'],
+  Jagdalpur: ['jagdalpur', 'जगदलपुर'],
+  Dhamtari: ['dhamtari', 'धमतरी'],
+  Mahasamund: ['mahasamund', 'महासमुंद'],
+  Kawardha: ['kawardha', 'kavardha', 'कवर्धा'],
+  Balod: ['balod', 'बालोद'],
+  Kanker: ['kanker', 'कांकेर'],
+  Champa: ['champa', 'चांपा'],
+  Balodabazar: ['balodabazar', 'बलौदाबाजार'],
+  Gandai: ['gandai', 'गंडई'],
 }
 
 const PLACE_ALIASES = {
@@ -90,8 +105,6 @@ const PLACE_ALIASES = {
   Kumhari: ['kumhari', 'कुम्हारी'],
   Patan: ['patan', 'पाटन'],
   Arang: ['arang', 'आरंग'],
-  Rajnandgaon: ['rajnandgaon', 'राजनांदगांव', 'राजनाँदगाँव'],
-  Kawardha: ['kawardha', 'kavardha', 'कवर्धा'],
   Bemetara: ['bemetara', 'बेमेतरा'],
   Utai: ['utai', 'उतई'],
   Abhanpur: ['abhanpur', 'अभनपुर'],

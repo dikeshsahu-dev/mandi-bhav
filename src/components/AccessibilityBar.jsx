@@ -59,18 +59,32 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
       </div>
       <button
         type="button"
+        role="switch"
+        aria-checked={highContrast}
         onClick={onToggleContrast}
-        aria-pressed={highContrast}
         aria-label={t('a11y.contrast')}
         title={t('a11y.contrast')}
-        className={`inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
-          highContrast
-            ? 'bg-[#101828] text-white border-[#101828]'
-            : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
-        }`}
+        className="inline-flex items-center gap-2 min-h-[48px] px-2 rounded-[4px] text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
       >
-        <ContrastIcon className="w-4 h-4" />
-        <span className="hidden sm:inline">{t('a11y.contrast')}</span>
+        <ContrastIcon className="w-4 h-4 shrink-0" />
+        <span>{t('a11y.contrast')}</span>
+        <span
+          aria-hidden="true"
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors ${
+            highContrast
+              ? 'bg-[#0B2A4A] border-[#0B2A4A]'
+              : 'bg-[#EAECF0] border-[#D0D5DD]'
+          }`}
+        >
+          <span
+            className={`absolute start-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
+              highContrast ? 'translate-x-5 rtl:-translate-x-5' : 'translate-x-0'
+            }`}
+          />
+        </span>
+        <span aria-hidden="true" className="font-mono text-[11px] font-semibold uppercase">
+          {highContrast ? 'On' : 'Off'}
+        </span>
       </button>
     </div>
   )

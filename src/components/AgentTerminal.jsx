@@ -637,7 +637,7 @@ export default function AgentTerminal({
                   <div className="rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3">
                     <span className="section-label block">{t('terminal.whyNotTitle')}</span>
                     <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[#101828]">
-                      {analysisSnapshot.rows.slice(1).map((row) => (
+                      {analysisSnapshot.rows.slice(1, 6).map((row) => (
                         <li key={`why-not-${row.id}`}>
                           {t(row.modalPrice > analysisSnapshot.best.modalPrice ? 'terminal.whyNotHigher' : 'terminal.whyNotLower', {
                             mandi: row.mandi,
@@ -668,7 +668,7 @@ export default function AgentTerminal({
                 <div className="pt-3 border-t border-[#E4E7EC]">
                   <span className="section-label block">{t('transport.directions')}</span>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {analysisSnapshot.rows.map((row) => (
+                    {analysisSnapshot.rows.slice(0, 6).map((row) => (
                       <a
                         key={`directions-${row.id}`}
                         href={buildGoogleDirectionsUrl({

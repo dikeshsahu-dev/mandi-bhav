@@ -74,7 +74,7 @@ export const AGENTS = [
     name: 'Rajesh Kumar',
     place: 'Rajnandgaon',
     placeType: 'Shahar',
-    mandi: 'Durg',
+    mandi: 'Rajnandgaon',
     phone: '90000 00007',
     verified: true,
     languages: ['Hindi', 'Chhattisgarhi'],
@@ -85,7 +85,7 @@ export const AGENTS = [
     name: 'Deepak Sahu',
     place: 'Kawardha',
     placeType: 'Kasba',
-    mandi: 'Durg',
+    mandi: 'Kawardha',
     phone: '90000 00008',
     verified: true,
     languages: ['Hindi', 'Chhattisgarhi'],
@@ -134,6 +134,31 @@ export const AGENTS = [
     verified: true,
     languages: ['Hindi', 'Chhattisgarhi'],
     specialization: 'Aaloo, Pyaaz',
+  },
+  {
+    id: 'agent-13', name: 'Sunita Patel', place: 'Bilaspur', placeType: 'Shahar',
+    mandi: 'Bilaspur', phone: '90000 00013', verified: true,
+    languages: ['Hindi', 'Chhattisgarhi'], specialization: 'Tamatar, Palak',
+  },
+  {
+    id: 'agent-14', name: 'Harish Chandra', place: 'Ambikapur', placeType: 'Shahar',
+    mandi: 'Ambikapur', phone: '90000 00014', verified: true,
+    languages: ['Hindi'], specialization: 'Pyaaz, Aaloo',
+  },
+  {
+    id: 'agent-15', name: 'Priya Verma', place: 'Jagdalpur', placeType: 'Shahar',
+    mandi: 'Jagdalpur', phone: '90000 00015', verified: true,
+    languages: ['Hindi', 'Halbi'], specialization: 'Baingan, Bhindi',
+  },
+  {
+    id: 'agent-16', name: 'Kavita Sharma', place: 'Raigarh', placeType: 'Shahar',
+    mandi: 'Raigarh', phone: '90000 00016', verified: true,
+    languages: ['Hindi', 'Odia'], specialization: 'Aaloo, Gajar',
+  },
+  {
+    id: 'agent-17', name: 'Bhuvan Lal', place: 'Gandai', placeType: 'Kasba',
+    mandi: 'Gandai', phone: '90000 00017', verified: true,
+    languages: ['Chhattisgarhi', 'Hindi'], specialization: 'Bhindi, Gobhi, Lauki',
   },
 ]
 

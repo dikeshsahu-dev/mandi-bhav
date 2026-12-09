@@ -24,7 +24,13 @@ function historyOf(quote) {
 // period: 'season' estimates 12 monthly modal prices from the current modal
 // and the sample seasonal index. Estimates are labelled as sample in the UI.
 export function buildTrendSeries(quotes = [], vegetableId, mandi = 'All', period = '7d', currentMonth = new Date().getMonth()) {
-  const selected = quotesForVegetable(quotes, vegetableId, mandi)
+  const all = quotesForVegetable(quotes, vegetableId, mandi)
+  // Chhattisgarh-wide board: an All-mandis chart shows the top 6 mandis by
+  // modal price so lines stay readable; pick a mandi for its full series.
+  const selected =
+    mandi === 'All'
+      ? [...all].sort((a, b) => getQuoteModal(b) - getQuoteModal(a)).slice(0, 6)
+      : all
   return selected.map((quote) => {
     const modal = getQuoteModal(quote)
     const minRatio = modal > 0 && quote.minPrice > 0 ? quote.minPrice / modal : 0.9

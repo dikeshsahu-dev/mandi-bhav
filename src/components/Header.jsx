@@ -80,7 +80,7 @@ export default function Header({
             <Ltr>{todayLabel}</Ltr>
             <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
           </span>
-          <span className="font-medium hidden min-[480px]:inline">Bhilai &middot; Durg &middot; Raipur</span>
+          <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
           <span className="inline-flex items-center gap-2">
             <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-[#101828] text-[#101828] font-mono text-[10px] font-semibold leading-none">
               {t(hasDemoEntries ? 'board.sourceDemo' : 'board.sourceAgent')}
@@ -103,7 +103,7 @@ export default function Header({
             {t('brand.name')} — {t('brand.tagline')}
           </h1>
           <div aria-hidden="true">
-            <BrandLockup variant="horizontal" size="md" hoverReplay edition="Bhilai · Durg · Raipur" />
+            <BrandLockup variant="horizontal" size="md" hoverReplay edition={t('brand.edition')} />
           </div>
         </div>
 

@@ -21,6 +21,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
   const [selectedVegId, setSelectedVegId] = useState(vegetables[0].id)
   const [showMandiRequest, setShowMandiRequest] = useState(false)
   const [pickedMandi, setPickedMandi] = useState('')
+  const [showAllMandis, setShowAllMandis] = useState(false)
 
   const selectedVeg = vegetables.find((v) => v.id === selectedVegId) || vegetables[0]
 
@@ -183,7 +184,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E4E7EC] font-mono text-xs tabular-nums">
-                {comparedMandis.map((entry, index) => {
+                {(showAllMandis ? comparedMandis : comparedMandis.slice(0, 10)).map((entry, index) => {
                   const isHighest = index === 0
                   const isLowest =
                     index === comparedMandis.length - 1 && comparedMandis.length > 1
@@ -230,7 +231,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
                           ) : null}
                         </div>
                         <span className="block text-[11px] text-[#475467] mt-0.5">
-                          {meta ? `${meta.market} · ${meta.hindi}` : entry.mandi}
+                          {meta ? `${meta.market} · ${meta.district} · ${meta.hindi}` : entry.mandi}
                         </span>
                       </td>
                       <td className="py-3.5 px-3 sm:px-4 text-right text-[#101828] whitespace-nowrap">
@@ -276,6 +277,20 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, 
               </tbody>
             </table>
           </div>
+          {comparedMandis.length > 10 ? (
+            <div className="px-4 py-3 border-t border-[#E4E7EC]">
+              <button
+                type="button"
+                onClick={() => setShowAllMandis((value) => !value)}
+                aria-expanded={showAllMandis}
+                className="min-h-[48px] px-4 rounded-[3px] border border-[#0B2A4A] text-[#0B2A4A] text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              >
+                {showAllMandis
+                  ? t('compare.showTopMandis')
+                  : t('compare.showAllMandis', { count: comparedMandis.length })}
+              </button>
+            </div>
+          ) : null}
         </div>
       ) : null}
     </section>

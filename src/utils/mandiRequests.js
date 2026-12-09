@@ -5,7 +5,9 @@ export const MANDI_REQUESTS_KEY = 'mandi_bhav_mandi_requests_v1'
 // Placeholder only. There is no published DigiMandi developer inbox yet, so
 // the email compose opens with this clearly-labelled placeholder address and
 // the user can replace it. Never put a real personal email/number here.
-export const DEVELOPER_EMAIL_PLACEHOLDER = 'developer@digimandi.example'
+export const SUPPORT_EMAIL = 'support@digimandi.in'
+// Backwards-compatible alias for older imports.
+export const DEVELOPER_EMAIL_PLACEHOLDER = SUPPORT_EMAIL
 
 export const MANDI_REQUEST_ROLES = ['farmer', 'agent', 'visitor']
 export const MANDI_REQUEST_STATUS = 'sent'
@@ -111,8 +113,23 @@ export function mandiRequestWhatsappUrl(request) {
   return whatsappShareUrl(buildMandiRequestShareText(request))
 }
 
-export function mandiRequestMailtoUrl(request) {
-  const subject = `DigiMandi: nayi mandi jodein — ${request.mandiName}, ${request.district}`
-  const body = buildMandiRequestShareText(request)
-  return `mailto:${DEVELOPER_EMAIL_PLACEHOLDER}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+// Primary contact route: opens Gmail compose directly in a new tab with
+// the support address, subject and body prefilled.
+export function gmailComposeUrl(subject = 'DigiMandi Support', body = '') {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: SUPPORT_EMAIL,
+    su: subject,
+    body,
+  })
+  return `https://mail.google.com/mail/?${params.toString()}`
 }
+
+export function mandiRequestEmailUrl(request) {
+  const subject = `DigiMandi: Nayi Mandi Jodein — ${request.mandiName}, ${request.district}`
+  return gmailComposeUrl(subject, buildMandiRequestShareText(request))
+}
+
+// Backwards-compatible name; now returns the Gmail compose link.
+export const mandiRequestMailtoUrl = mandiRequestEmailUrl

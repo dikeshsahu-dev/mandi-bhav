@@ -165,7 +165,9 @@ describe('government data integration', () => {
       sourceLabel: 'AGMARKNET / data.gov.in',
       isDemo: false,
     })
-    expect(filterTargetMarkets([normalized, { market: 'Bilaspur' }])).toEqual([normalized])
+    expect(filterTargetMarkets([normalized, { market: 'Indore' }])).toEqual([normalized])
+    // Bilaspur is a seeded Chhattisgarh mandi, so it passes the cross-check filter.
+    expect(filterTargetMarkets([{ market: 'Bilaspur' }])).toHaveLength(1)
   })
 
   it('rejects malformed price records instead of fabricating data', () => {

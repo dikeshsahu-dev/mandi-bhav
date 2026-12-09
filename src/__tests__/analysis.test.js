@@ -51,9 +51,11 @@ describe('seasonality data', () => {
 })
 
 describe('chart data shaping', () => {
-  it('7-day trend has one series per mandi with 7 points ending at modal', () => {
+  it('7-day trend shows top 6 mandis with 7 points ending at modal', () => {
     const series = buildTrendSeries(quotes, 'tamatar', 'All', '7d', 11)
-    expect(series.map((s) => s.mandi).sort()).toEqual(['Bhilai', 'Durg', 'Raipur'])
+    expect(series).toHaveLength(6)
+    const modals = series.map((s) => s.quote.modalPrice)
+    expect([...modals].sort((a, b) => b - a)).toEqual(modals)
     for (const s of series) {
       expect(s.points).toHaveLength(7)
       expect(s.points[6].value).toBe(s.quote.modalPrice)
@@ -81,14 +83,20 @@ describe('chart data shaping', () => {
 
   it('mandi bars sort highest modal first, seller-side', () => {
     const bars = buildMandiBars(quotes, 'tamatar')
-    expect(bars.map((b) => b.mandi)).toEqual(['Raipur', 'Bhilai', 'Durg'])
-    expect(bars[0].modal).toBe(3000)
+    expect(bars).toHaveLength(17)
+    const modals = bars.map((b) => b.modal)
+    expect([...modals].sort((a, b) => b - a)).toEqual(modals)
+    expect(bars[0].modal).toBeGreaterThanOrEqual(3000)
   })
 
   it('summary stats report highest, average, change and volatility label', () => {
     const stats = summaryStats(quotes, 'tamatar')
-    expect(stats.highest.mandi).toBe('Raipur')
-    expect(stats.averageModal).toBe(Math.round((3000 + 2800 + 2500) / 3))
+    const tamatar = quotes.filter((q) => q.vegetableId === 'tamatar')
+    expect(tamatar).toHaveLength(17)
+    expect(stats.highest.modal).toBe(Math.max(...tamatar.map((q) => q.modalPrice)))
+    expect(stats.averageModal).toBe(
+      Math.round(tamatar.reduce((sum, q) => sum + q.modalPrice, 0) / tamatar.length),
+    )
     expect(typeof stats.change7).toBe('number')
     expect(stats.volatilityLabelKey).toMatch(/^analysis\.vol/)
     expect(summaryStats(quotes, 'no-such-veg')).toBeNull()

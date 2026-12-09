@@ -93,6 +93,8 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
             </a>
             <a
               href={mandiRequestMailtoUrl(lastSent)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center min-h-[52px] px-3 rounded-[3px] border border-[#0B2A4A] bg-[#FFFFFF] text-sm font-bold text-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('mandiRequest.sendEmail')}

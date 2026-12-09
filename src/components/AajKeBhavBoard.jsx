@@ -194,13 +194,14 @@ export default function AajKeBhavBoard({
               <SlidersIcon className="w-3.5 h-3.5" />
               <span>{t('board.mandiFilter')}</span>
             </span>
-            {['All', ...mandis].map((mandi) => {
+            {['All', ...(selectedMandi === 'All' ? [] : [selectedMandi])].map((mandi) => {
               const active = selectedMandi === mandi
               return (
                 <button
                   key={mandi}
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
+                  aria-pressed={active}
                   className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
                     active
                       ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'

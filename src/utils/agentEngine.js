@@ -163,7 +163,7 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, pr
       time: stepTime(180),
       type: 'tool_call',
       tag: 'STEP',
-      text: `Bhav dekhe: ${veg.hindi} · Bhilai, Raipur, Durg · ₹/quintal`,
+      text: `Bhav dekhe: ${veg.hindi} · Chhattisgarh ki ${rows.length} mandiyan · ₹/quintal`,
     },
     {
       id: 'res-quotes',

@@ -7,12 +7,20 @@
 export const GOOGLE_MAPS_KEY_STORAGE_KEY = 'mandi_bhav_google_maps_key_v1'
 export const TRANSPORT_CACHE_STORAGE_KEY = 'mandi_bhav_transport_cache_v1'
 
-// Approximate mandi locations (city/market area), used as routing destinations.
-export const MANDI_COORDS = {
-  Bhilai: { lat: 21.1938, lng: 81.3509, label: 'Power House Sabji Mandi, Bhilai, Chhattisgarh' },
-  Durg: { lat: 21.1904, lng: 81.2849, label: 'Krishi Upaj Mandi, Durg, Chhattisgarh' },
-  Raipur: { lat: 21.2042, lng: 81.6745, label: 'Dumartarai Thok Mandi, Raipur, Chhattisgarh' },
-}
+import { MANDI_DETAILS } from '../data/seedData'
+
+// Approximate mandi locations (city/market area), used as routing
+// destinations for every seeded Chhattisgarh mandi.
+export const MANDI_COORDS = Object.fromEntries(
+  Object.values(MANDI_DETAILS).map((mandi) => [
+    mandi.name,
+    {
+      lat: mandi.lat,
+      lng: mandi.lng,
+      label: `${mandi.market}, ${mandi.name}, Chhattisgarh`,
+    },
+  ]),
+)
 
 const cleanText = (value, max = 160) =>
   typeof value === 'string' ? value.trim().slice(0, max) : String(value ?? '').trim().slice(0, max)

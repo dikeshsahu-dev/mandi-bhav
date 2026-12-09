@@ -4,7 +4,7 @@
 
 ## P0: available now
 - Role entry with strict farmer, visitor and agent division.
-- Price board for Bhilai, Raipur and Durg with search, mandi filter, trend, source and freshness.
+- Price board for 17 seeded Chhattisgarh mandis across all regions, with search, district-wise mandi filter, trend, source and freshness. Prices are entered by verified mandi agents; AGMARKNET is an optional cross-check.
 - Favourites, WhatsApp price sharing, CSV download and suspicious-price reporting.
 - Farmer price alerts and preferred village, stored on the device.
 - Seller-side mandi comparison.
@@ -26,4 +26,4 @@
 - Historical forecasting with confidence intervals.
 - Crop planning and harvest-window guidance.
 - Buyer demand signals and logistics partnerships.
-- Multi-state expansion beyond the Bhilai, Durg and Raipur pilot.
+- Multi-state expansion beyond Chhattisgarh.

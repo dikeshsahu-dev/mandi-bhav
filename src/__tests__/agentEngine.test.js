@@ -14,11 +14,11 @@ describe('analyzeMandiLot net realization', () => {
 
     expect(result).not.toBeNull()
     // Seed tamatar modal: Bhilai 2800, Raipur 3000, Durg 2500 per quintal.
-    // From Durg Farm Gate, Raipur still wins after freight, hamali, shulk,
+    // From the Durg-Bhilai collection point, Raipur still wins after freight,
     // 2% commission and spoilage risk.
     expect(result.best.mandi).toBe('Raipur')
-    expect(result.best.netPerQuintal).toBe(2675)
-    expect(result.rows).toHaveLength(3)
+    expect(result.best.netPerQuintal).toBe(2708)
+    expect(result.rows).toHaveLength(17)
     expect(result.rows[0].isBest).toBe(true)
     expect(result.rows[0].netRealization).toBeGreaterThan(result.rows[1].netRealization)
     expect(result.rows[1].netRealization).toBeGreaterThan(result.rows[2].netRealization)

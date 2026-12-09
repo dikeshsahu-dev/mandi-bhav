@@ -24,7 +24,7 @@ export default function RoleEntry({
               <Ltr>{formatDateDMY()}</Ltr>
               <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
             </span>
-            <span className="font-medium hidden min-[480px]:inline">Bhilai &middot; Durg &middot; Raipur</span>
+            <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
             <span
               data-latin
               className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-[#101828] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none"
@@ -34,7 +34,7 @@ export default function RoleEntry({
           </div>
         </div>
         <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-4">
-          <BrandLockup variant="stacked" size="lg" animate edition="Bhilai · Durg · Raipur" />
+          <BrandLockup variant="stacked" size="lg" animate edition={t('brand.edition')} />
         </div>
         <div className="bg-[#F0F9FF] border-y border-[#E4E7EC]">
           <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">

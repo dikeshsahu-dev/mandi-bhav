@@ -1,19 +1,14 @@
-import { MANDIS } from '../data/seedData'
+import { MANDIS, MANDI_DETAILS } from '../data/seedData'
 import { flattenCgMandis } from '../data/chhattisgarhMandis'
 
-// Built-in demo mandis and the district each sits in.
-const BUILTIN_DISTRICTS = {
-  Bhilai: 'Durg',
-  Raipur: 'Raipur',
-  Durg: 'Durg',
-}
+// Built-in demo mandis carry their district in MANDI_DETAILS.
 
 /**
  * Every mandi a user can pick from the dropdown:
  * built-in mandis first, then the Chhattisgarh registered (AGMARKNET
  * reporting) mandis with their district, then user-added mandis.
  * De-duplicated by name (case-insensitive); the earliest source wins so
- * Raipur/Durg keep their built-in entry and gain district info.
+ * Built-in mandis keep their entry and gain district info.
  */
 export function buildRegisteredMandiOptions({ customMandis = [] } = {}) {
   const options = []
@@ -27,7 +22,7 @@ export function buildRegisteredMandiOptions({ customMandis = [] } = {}) {
   }
 
   for (const name of MANDIS) {
-    push({ name, district: BUILTIN_DISTRICTS[name] || '', source: 'builtin' })
+    push({ name, district: MANDI_DETAILS[name]?.district || '', source: 'builtin' })
   }
   for (const { market, district } of flattenCgMandis()) {
     push({ name: market, district, source: 'registered' })

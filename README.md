@@ -2,8 +2,9 @@
 
 **Sabji ka Sensex** — Mandi Bhav and Mandi Agent
 
-A two-sided mandi price terminal for farmers and vegetable mandi agents in
-Bhilai, Raipur and Durg, Chhattisgarh. Built for **PromptWars x Rungta
+A two-sided mandi price terminal for farmers and vegetable mandi agents
+across Chhattisgarh: 17 seeded mandis in every region, a directory of 92
+AGMARKNET-reporting mandis, and 187 APMC mandis statewide. Built for **PromptWars x Rungta
 University** (GDG On Campus Rungta, Google for Developers, Hack2skill).
 
 **Author:** Dikesh Sahu
@@ -32,6 +33,17 @@ DigiMandi treats vegetable prices like a stock index: a Sabji Index
 with gainers and losers, a price ticker, a price board with 7-day trends,
 a decision agent that ranks mandis by net realization per quintal, and a
 voice agent a farmer can simply talk to.
+
+## Data story: agent-first
+
+Prices in DigiMandi are entered by verified mandi agents themselves.
+AGMARKNET / data.gov.in is only an optional cross-check, never the primary
+source. The demo seed follows AGMARKNET market and commodity naming
+(min/modal/max per quintal) across 17 Chhattisgarh mandis; Gandai demo
+values use AGMARKNET-reported example modal prices from public reports
+dated 5 Dec 2026, still labelled DEMO, never live official data.
+
+**Contact:** support@digimandi.in (domain inbox to be activated).
 
 ## Trust model
 
@@ -105,7 +117,7 @@ right. So every number in this app carries its evidence:
   profit is never guaranteed. Charts are lightweight custom SVG with
   ARIA labels and a data-table alternative.
 - **Agent Directory.** Registered vegetable agents by village, town and
-  city (Gaon / Kasba / Shahar) around Bhilai, Raipur, Durg, Rajnandgaon,
+  city (Gaon / Kasba / Shahar) across Chhattisgarh,
   Kawardha and Bemetara, with verified badges, languages, specialization,
   and one-tap Call / WhatsApp. Phone numbers appear only in the
   directory, in voice answers, and for the recommended mandi in the
@@ -230,8 +242,8 @@ right. So every number in this app carries its evidence:
 4. **AI and regional access.** Voice-first access in more dialects,
    spoken daily summary, price alerts, and AI explanations of the
    deterministic decision in simple local language.
-5. **Pilot with real farmers.** Field pilot with farmers and agents in
-   Bhilai, Durg and Raipur; measure whether farmers actually earn more
+5. **Pilot with real farmers.** Field pilot with farmers and agents across
+   Chhattisgarh; measure whether farmers actually earn more
    per quintal, then expand mandi by mandi.
 
 ## Business model
