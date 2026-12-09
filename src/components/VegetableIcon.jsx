@@ -446,6 +446,7 @@ const ALIAS_INDEX = Object.entries(ALIASES)
 
 const EXACT = new Map(ALIAS_INDEX.map(({ key, alias }) => [alias, key]))
 
+// eslint-disable-next-line react-refresh/only-export-components -- pure resolver shared with tests
 export function resolveVegetableIconKey(input) {
   const canonical = canonicalVegetableKey(input)
   if (canonical && ART[canonical]) return canonical

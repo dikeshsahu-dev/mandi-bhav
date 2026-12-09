@@ -27,3 +27,11 @@
 - Crop planning and harvest-window guidance.
 - Buyer demand signals and logistics partnerships.
 - Multi-state expansion beyond Chhattisgarh.
+
+## Final PromptWars build additions
+- Prominent mandi/vegetable/direct-pair search.
+- Sabji Index points with selected-mandi growth and top movers.
+- Live IST clock and fluid full-space responsive layout.
+- iGOD-inspired theme and organised policy footer.
+- District-wise typed mandi combobox and missing-mandi request flow.
+- Vegetable and mandi names always display in the selected language.

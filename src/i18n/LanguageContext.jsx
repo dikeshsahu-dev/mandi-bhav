@@ -77,6 +77,7 @@ export function LanguageProvider({ children }) {
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- context hook belongs with provider
 export function useLanguage() {
   const ctx = useContext(LanguageContext)
   if (!ctx) {

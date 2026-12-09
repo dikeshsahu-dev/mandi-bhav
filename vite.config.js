@@ -91,4 +91,13 @@ self.addEventListener('fetch', (event) => {
 
 export default defineConfig({
   plugins: [react(), offlineServiceWorkerPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom'],
+        },
+      },
+    },
+  },
 })

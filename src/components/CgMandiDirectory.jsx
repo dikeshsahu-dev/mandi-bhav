@@ -133,13 +133,13 @@ export default function CgMandiDirectory({
             return (
               <li
                 key={`${entry.district}-${entry.market}`}
-                className="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg min-w-0"
+                className="flex flex-col gap-2.5 px-3 py-3 bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg min-w-0 overflow-hidden"
               >
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-[#1A1A1A]">{mandiName(entry.market, language, t)}</p>
+                <div className="w-full min-w-0">
+                  <p className="text-sm font-bold text-[#1A1A1A] break-words">{mandiName(entry.market, language, t)}</p>
                   <p className="text-xs text-[#595959]">{districtName(entry.district, language)}</p>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 w-full min-w-0">
                   <a
                     href={buildGoogleDirectionsUrl({
                       origin: preferredPlace,
@@ -147,14 +147,14 @@ export default function CgMandiDirectory({
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[48px] px-3 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-xs font-semibold text-[#1A1A1A] hover:border-[#147CBD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
+                    className="inline-flex flex-1 min-w-[132px] items-center justify-center text-center whitespace-normal min-h-[48px] px-3 py-2 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-xs font-semibold text-[#1A1A1A] hover:border-[#147CBD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                   >
                     {t('transport.directions')}
                   </a>
                   <button
                     type="button"
                     onClick={() => onShowGovPrices?.(entry)}
-                    className="inline-flex items-center min-h-[48px] px-3 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
+                    className="inline-flex flex-1 min-w-[132px] items-center justify-center text-center whitespace-normal min-h-[48px] px-3 py-2 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                   >
                     {t('cgDir.govPrices')}
                   </button>
@@ -163,7 +163,7 @@ export default function CgMandiDirectory({
                       type="button"
                       disabled={alreadyAdded}
                       onClick={() => handleAdd(entry)}
-                      className="inline-flex items-center min-h-[48px] px-3 rounded-full border border-[#DDDDDD] bg-[#EAF6FD] text-xs font-semibold text-[#1A1A1A] disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
+                      className="inline-flex flex-1 min-w-[132px] items-center justify-center text-center whitespace-normal min-h-[48px] px-3 py-2 rounded-full border border-[#DDDDDD] bg-[#EAF6FD] text-xs font-semibold text-[#1A1A1A] disabled:opacity-60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
                     >
                       {alreadyAdded ? t('cgDir.added') : `+ ${t('cgDir.addMandi')}`}
                     </button>

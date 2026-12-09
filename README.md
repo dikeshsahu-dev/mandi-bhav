@@ -287,3 +287,43 @@ numbers, shown only with their consent.
 ---
 
 PromptWars x Rungta University · Dikesh Sahu
+
+## PromptWars theme alignment: Human-AI Interaction
+
+DigiMandi is submitted under **Challenge 3: Human-AI Interaction**. It goes
+beyond buttons and forms in four concrete ways:
+
+1. **Conversational voice agent.** A farmer can ask by voice in any of the
+   supported languages or scripts, and the answer is always spoken and shown
+   in the selected app language.
+2. **Accessibility-first access.** Fourteen languages, text-size controls,
+   a high-contrast toggle, keyboard-operable comboboxes, visible focus,
+   skip link, ARIA labels, 48px touch targets and reduced-motion support.
+3. **Explainable decision support.** Agent Desk shows the full cost
+   breakdown, confidence, why this mandi wins and why another does not.
+   Deterministic code calculates; AI-style explanation never invents a price.
+4. **Direct search.** One prominent search bar accepts a mandi, a vegetable,
+   or both together, such as "Raipur Tamatar", and returns the direct price.
+
+Built with **Google Antigravity** as the main development tool and
+**Google AI Studio** for audit and refinement support during PromptWars.
+
+## Final build highlights
+
+- 17 seeded Chhattisgarh mandis, 92-mandi AGMARKNET-reporting directory,
+  district-wise typed combobox selection and missing-mandi requests.
+- Sabji Index with points, selected-mandi overall growth, top gainer,
+  top loser, gainers/losers breadth and live IST clock.
+- Prominent mandi/vegetable search with grouped suggestions and recent
+  searches.
+- iGOD-inspired government-portal theme: white, government blue, pale-blue
+  panels, pill controls and a dark slate organised footer.
+- Footer Privacy Policy, Terms of Use, Accessibility Statement, Disclaimer,
+  Sitemap, Feedback and Contact Us through Gmail compose.
+- Fluid full-space layout from phone to desktop, lazy-loaded language and
+  feature chunks, offline service worker and error boundary.
+- Security headers, CSP report-only policy, input validation, sanitized
+  local storage, no committed secrets and user-owned API keys only.
+- 150+ automated tests covering search, index calculation, Agent Desk,
+  voice intents, validation, i18n parity, saved-role rendering and release
+  guards. Run `npm test`, `npm run lint` and `npm run build` to verify.
