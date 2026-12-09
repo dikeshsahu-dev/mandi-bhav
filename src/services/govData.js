@@ -65,12 +65,12 @@ export function normalizeGovRecord(record) {
     date: arrivalDate,
     arrivalDate,
     updatedAt: arrivalDate ? new Date(`${arrivalDate}T00:00:00`).getTime() : Date.now(),
-    agentName: 'AGMARKNET',
+    agentName: 'data.gov.in',
     isVerified: false,
     verifiedIdLabel: 'data.gov.in',
     isDemo: false,
     source: 'govt',
-    sourceLabel: 'AGMARKNET / data.gov.in',
+    sourceLabel: 'data.gov.in',
   }
 }
 

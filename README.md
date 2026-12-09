@@ -4,7 +4,7 @@
 
 A two-sided mandi price terminal for farmers and vegetable mandi agents
 across Chhattisgarh: 17 seeded mandis in every region, a directory of 92
-AGMARKNET-reporting mandis, and 187 APMC mandis statewide. Built for **PromptWars x Rungta
+registered mandis, and 187 APMC mandis statewide. Built for **PromptWars x Rungta
 University** (GDG On Campus Rungta, Google for Developers, Hack2skill).
 
 **Author:** Dikesh Sahu
@@ -37,10 +37,10 @@ voice agent a farmer can simply talk to.
 ## Data story: agent-first
 
 Prices in DigiMandi are entered by verified mandi agents themselves.
-AGMARKNET / data.gov.in is only an optional cross-check, never the primary
-source. The demo seed follows AGMARKNET market and commodity naming
+data.gov.in is only an optional cross-check, never the primary
+source. The demo seed follows registered market and commodity naming
 (min/modal/max per quintal) across 17 Chhattisgarh mandis; Gandai demo
-values use AGMARKNET-reported example modal prices from public reports
+values use publicly reported example modal prices from public reports
 dated 5 Dec 2026, still labelled DEMO, never live official data.
 
 **Contact:** support@digimandi.in (domain inbox to be activated).
@@ -67,7 +67,7 @@ right. So every number in this app carries its evidence:
   break a screen or inject a fake quote.
 - **Source is labelled.** Demo, agent-submitted and government prices are
   labelled separately and never mixed silently. Government prices appear
-  only after a successful data.gov.in response, with AGMARKNET source and
+  only after a successful data.gov.in response, with government source and
   arrival date.
 
 ## Features
@@ -171,14 +171,14 @@ right. So every number in this app carries its evidence:
 - **Farmer tools.** Star favourites, a Pasandida filter, WhatsApp price and
   decision sharing, CSV download, device-only price alerts, preferred
   village, suspicious-price reporting and a plain-language help centre with
-  official AGMARKNET, e-NAM, data.gov.in and IMD links.
+  official e-NAM, data.gov.in and IMD links.
 - **Agent Desk transparency.** Every non-recommended mandi gets a one-line
   why-not explanation. The last five decisions are saved on the device and
   can be cleared.
 - **Agent submissions.** Agents see their posted prices with fresh, stale or
   expired status, a warning after six hours, and correct/repost prefill.
 - **Government data, honestly.** A user can paste their own free
-  data.gov.in API key to fetch Chhattisgarh mandi prices from the AGMARKNET
+  data.gov.in API key to fetch Chhattisgarh mandi prices from the government mandi price dataset
   resource. The key stays in localStorage on that device and is sent only to
   api.data.gov.in. No key, an invalid key, a network failure or empty records
   each show a clear state; official prices are never fabricated. See
@@ -196,7 +196,7 @@ right. So every number in this app carries its evidence:
 - [FEATURES.md](FEATURES.md): P0, P1 and P2 inventory.
 - [ARCHITECTURE.md](ARCHITECTURE.md): current and production architecture.
 - [DATABASE.md](DATABASE.md): production schema plan.
-- [API.md](API.md): data.gov.in and AGMARKNET integration.
+- [API.md](API.md): data.gov.in integration.
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md): visual and interaction rules.
 - [SECURITY.md](SECURITY.md): privacy, verification and DPDP notes.
 - [TESTING.md](TESTING.md): commands and coverage.
@@ -310,7 +310,7 @@ Built with **Google Antigravity** as the main development tool and
 
 ## Final build highlights
 
-- 17 seeded Chhattisgarh mandis, 92-mandi AGMARKNET-reporting directory,
+- 17 seeded Chhattisgarh mandis, 92-mandi registered directory,
   district-wise typed combobox selection and missing-mandi requests.
 - Sabji Index with points, selected-mandi overall growth, top gainer,
   top loser, gainers/losers breadth and live IST clock.

@@ -278,7 +278,7 @@ const FALLBACK_LABELS = {
     'board.sourceGovt': 'Government Price',
     'share.demoNote': 'Demo/sample data, not a real price.',
     'share.agentNote': 'Price entered by the agent.',
-    'share.govtNote': 'Government price. Source: AGMARKNET / data.gov.in.',
+    'share.govtNote': 'Government price. Source: data.gov.in.',
     'share.decisionNote': 'Calculation based on demo/sample data.',
   },
   hi: {
@@ -305,7 +305,7 @@ const FALLBACK_LABELS = {
     'board.sourceGovt': 'सरकारी भाव',
     'share.demoNote': 'डेमो/नमूना डेटा है, असली भाव नहीं है।',
     'share.agentNote': 'एजेंट द्वारा डाला गया भाव है।',
-    'share.govtNote': 'सरकारी भाव है। स्रोत: AGMARKNET / data.gov.in।',
+    'share.govtNote': 'सरकारी भाव है। स्रोत: data.gov.in।',
     'share.decisionNote': 'डेमो/नमूना डेटा पर आधारित हिसाब है।',
   },
 }

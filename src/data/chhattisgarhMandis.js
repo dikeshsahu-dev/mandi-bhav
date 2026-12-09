@@ -1,5 +1,5 @@
 // Chhattisgarh mandi directory.
-// Market names are AGMARKNET reporting-market names, grouped by district.
+// Market names are registered market names, grouped by district.
 // Chhattisgarh has 187 APMC mandis in total (official figure); this is the
 // list of reporting markets and may not be exhaustive.
 import { matchesMandiSearch } from '../utils/localizedNames'

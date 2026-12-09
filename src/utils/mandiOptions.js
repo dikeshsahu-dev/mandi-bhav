@@ -6,7 +6,7 @@ import { matchesMandiSearch } from './localizedNames'
 
 /**
  * Every mandi a user can pick from the dropdown:
- * built-in mandis first, then the Chhattisgarh registered (AGMARKNET
+ * built-in mandis first, then the Chhattisgarh registered (mandi
  * reporting) mandis with their district, then user-added mandis.
  * De-duplicated by name (case-insensitive); the earliest source wins so
  * Built-in mandis keep their entry and gain district info.

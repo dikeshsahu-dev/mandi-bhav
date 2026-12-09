@@ -4,7 +4,6 @@ import { CloseIcon } from './Icons'
 import LogoMark from './LogoMark'
 
 const OFFICIAL_LINKS = [
-  ['https://agmarknet.gov.in', 'help.linkAgmarknet'],
   ['https://enam.gov.in', 'help.linkEnam'],
   ['https://data.gov.in', 'help.linkDataGov'],
   ['https://mausam.imd.gov.in', 'help.linkImd'],

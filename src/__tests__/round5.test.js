@@ -151,7 +151,7 @@ describe('government data integration', () => {
     modal_price: '1800',
   }
 
-  it('normalizes AGMARKNET records with government source labelling', () => {
+  it('normalizes government records with government source labelling', () => {
     const normalized = normalizeGovRecord(record)
     expect(normalized).toMatchObject({
       vegetableId: 'tomato',
@@ -162,7 +162,7 @@ describe('government data integration', () => {
       maxPrice: 2100,
       arrivalDate: '2026-12-09',
       source: 'govt',
-      sourceLabel: 'AGMARKNET / data.gov.in',
+      sourceLabel: 'data.gov.in',
       isDemo: false,
     })
     expect(filterTargetMarkets([normalized, { market: 'Indore' }])).toEqual([normalized])

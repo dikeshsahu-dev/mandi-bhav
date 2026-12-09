@@ -3,7 +3,7 @@
 **DigiMandi** — *Sabji ka Sensex*.
 
 ## Current government integration
-The browser calls the data.gov.in resource for current daily mandi prices sourced from AGMARKNET:
+The browser calls the data.gov.in resource for current daily mandi prices sourced from government mandi reporting:
 
 `GET https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=<KEY>&format=json&limit=100&filters[state]=Chhattisgarh`
 
@@ -26,7 +26,6 @@ dispatch estimate labelled as an estimate. Results are cached per place on
 the device. Google Maps directions links need no key.
 
 ## Future sources to investigate
-- AGMARKNET for official mandi price publication.
 - data.gov.in for registered API access, update frequency and licence terms.
 - e-NAM for electronic trading, bidding, assaying and payments context.
 - IMD for weather inputs.

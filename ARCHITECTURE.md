@@ -15,4 +15,4 @@ Main areas:
 React frontend, Node.js or FastAPI backend, PostgreSQL, object storage, background jobs and server-side role authorization. Price ingestion, notifications, audit logs, rate limiting, backups and monitoring belong on the server.
 
 ## Data flow
-Demo and agent prices are local today. Government prices are fetched directly from data.gov.in with the user's own key, normalized in the browser, shown in a separate AGMARKNET section and cached locally. No key is committed or sent to any other service.
+Demo and agent prices are local today. Government prices are fetched directly from data.gov.in with the user's own key, normalized in the browser, shown in a separate government section and cached locally. No key is committed or sent to any other service.

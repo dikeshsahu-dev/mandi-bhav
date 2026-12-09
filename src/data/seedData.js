@@ -1,9 +1,9 @@
 // DigiMandi demo seed data for the whole of Chhattisgarh.
 //
 // Data story (agent-first): in the real product, prices are entered by
-// verified mandi agents themselves. AGMARKNET / data.gov.in is only an
+// verified mandi agents themselves. data.gov.in is only an
 // optional cross-check. This demo seed therefore models agent-entered
-// prices: AGMARKNET market and commodity naming, min/modal/max per
+// prices: registered market and commodity naming, min/modal/max per
 // quintal, a named demo agent per mandi, and a DEMO label on every quote.
 // Nothing here is live official data.
 
@@ -247,7 +247,7 @@ const DEFAULT_FEATURED_MANDI = {
   lauki: 'Gandai',
 }
 
-// AGMARKNET-reported example modal prices (per quintal) used as demo seed
+// Publicly reported example modal prices (per quintal) used as demo seed
 // values for Gandai, from public reports dated 5 Dec 2026. Still labelled
 // DEMO in the app; never presented as live official data.
 const GANDAI_REPORTED_MODAL = {

@@ -645,7 +645,6 @@ export default function App() {
             <h3 className="font-serif text-base font-bold text-white">{t('footer.govLinks')}</h3>
             <ul className="mt-2 flex flex-col">
               {[
-                ['AGMARKNET', 'https://agmarknet.gov.in', 'help.linkAgmarknet'],
                 ['e-NAM', 'https://enam.gov.in', 'help.linkEnam'],
                 ['data.gov.in', 'https://data.gov.in', 'help.linkDataGov'],
                 ['IMD', 'https://mausam.imd.gov.in', 'help.linkImd'],

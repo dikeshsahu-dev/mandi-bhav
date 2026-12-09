@@ -100,7 +100,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
           <p className="text-xs text-[#595959] mt-1 max-w-2xl">{t('gov.sub')}</p>
         </div>
         <span className="px-2 py-1 rounded-lg border border-[#5B9CC4] text-[#1A1A1A] bg-[#EAF6FD] font-mono text-[10px] font-semibold">
-          AGMARKNET
+          data.gov.in
         </span>
       </div>
 
