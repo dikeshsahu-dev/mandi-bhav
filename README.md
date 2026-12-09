@@ -6,6 +6,17 @@ University** (GDG On Campus Rungta, Google for Developers, Hack2skill).
 
 **Author:** Dikesh Sahu
 
+**Live demo:** https://mandi-bhav-drab.vercel.app
+
+## Core objective
+
+Help a vegetable farmer answer one question before leaving home: **where
+should I sell today so that the most money actually reaches my hand?**
+The app shows today's mandi rates with their source and time, deducts
+freight, hamali, mandi shulk, commission and spoilage risk, and recommends
+the mandi with the highest net realization — in the farmer's own language,
+and by voice for farmers who cannot read.
+
 ## The problem
 
 A farmer bringing vegetables to the mandi often does not know today's
@@ -15,17 +26,48 @@ are hard to reach, and most price apps assume the user can read English.
 Meanwhile the agents who know the rates have no simple, trusted way to
 publish them.
 
-Sabji ka Sensex treats vegetable prices like a stock index: a live ticker,
-a price board with 7-day trends, a decision agent that ranks mandis by net
-realization per quintal, and a voice agent a farmer can simply talk to.
+Sabji ka Sensex treats vegetable prices like a stock index: a Sabji Index
+with gainers and losers, a live ticker, a price board with 7-day trends,
+a decision agent that ranks mandis by net realization per quintal, and a
+voice agent a farmer can simply talk to.
+
+## Trust model
+
+A verified agent is **not** the same as a verified price. Identity
+verification tells you who posted a rate; it cannot guarantee the rate is
+right. So every number in this app carries its evidence:
+
+- **Source on every price.** Each price card and compare row shows the
+  posting agent's name, a verified badge when the agent is ID-verified,
+  and the exact update time (HH:MM, DD/MM/YYYY).
+- **Stale-data warning.** A quote older than 6 hours is flagged
+  "purana bhav" (old price); older than 24 hours gets a stronger stale
+  warning, so a farmer never mistakes yesterday's rate for today's.
+- **Abnormal-price guard.** If an agent enters a modal price more than
+  60% away from the current rate for that vegetable and mandi — for
+  example ₹50,000 instead of ₹5,000 — publishing is blocked with a clear
+  warning showing the current bhav.
+- **Input validation.** Prices must be positive, within ₹1–₹50,000 per
+  quintal, with min ≤ modal ≤ max, and the date cannot be in the future.
+  Stored data is sanitized on load, so malformed localStorage can never
+  break a screen or inject a fake quote.
+- **Demo data is labelled.** All prices, agents and numbers in this build
+  are sample data, marked DEMO everywhere they appear.
 
 ## Features
 
 - **Role entry with strict division.** The app first asks
-  "Aap yahan kya karne aaye hain?" A farmer sees only Agent Desk, Aaj ke
-  Bhav, Compare and the Agent Directory. A mandi agent sees only Bhav Daalo
-  (post today's approximate price) and Verify ID. The role is remembered,
-  and can be changed anytime from the header.
+  "Aap yahan kya karne aaye hain?" A farmer lands on Aaj ke Bhav and sees
+  Compare, the Agent Directory, and a small Agent Desk corner tab for
+  transparency — whoever wants to watch the live working can open it. A
+  mandi agent sees only Bhav Daalo (post today's approximate price) and
+  Verify ID. A visitor who only wants prices sees Aaj ke Bhav and Compare
+  only: no directory, no phone numbers, no Agent Desk, no voice agent.
+  The role is remembered and can be changed anytime from the header.
+- **Sabji Index strip.** An index value derived from the average modal
+  price change, a 7-day spark chart, the top two gainers and losers, and
+  a market open/closed pill with a live IST clock (demo timing
+  06:00–14:00 IST).
 - **Voice agent for farmers who cannot read.** One large mic button starts
   a hands-free conversation in the selected language: "Tamatar ka bhav kya
   hai?", "Mere paas 50 quintal pyaaz hai, kahan bechun?", "Bhilai ke agent
@@ -33,39 +75,129 @@ realization per quintal, and a voice agent a farmer can simply talk to.
   the agent keeps listening until stopped. Typed questions work too, and
   are answered by voice.
 - **Agent Desk decision engine.** For a chosen vegetable, lot size and
-  dispatch origin, it deducts route freight, ₹25 per quintal hamali and
-  1.5% mandi shulk from each mandi's modal price and recommends the mandi
-  with the highest net realization, with a step-by-step agent log and a
-  financial comparison table.
+  dispatch origin, it deducts route freight, ₹25 per quintal hamali, 1.5%
+  mandi shulk, 2% commission and spoilage risk from each mandi's modal
+  price and recommends the mandi with the highest net realization. The
+  decision report shows a confidence score (margin over the runner-up,
+  data freshness, verified source), a plain-language reason why the
+  mandi wins, and a full per-mandi cost breakdown: gross, freight,
+  hamali, shulk, commission, spoilage, net.
+- **What-if analysis.** Pick a mandi and move its price from −500 to
+  +500 ₹/quintal; the winner is recomputed live and the app states
+  whether the recommendation changes. Deterministic arithmetic only.
+- **Spoilage risk.** Per-vegetable perishability (palak and mirchi high,
+  aaloo and pyaaz low) multiplied by haul distance gives a kam / madhyam /
+  zyada risk label, factored transparently into the net amount.
 - **Agent Directory.** Registered vegetable agents by village, town and
   city (Gaon / Kasba / Shahar) around Bhilai, Raipur, Durg, Rajnandgaon,
   Kawardha and Bemetara, with verified badges, languages, specialization,
-  and one-tap Call / WhatsApp. Phone numbers appear only in the directory,
-  in voice answers, and for the recommended mandi in the decision report.
+  and one-tap Call / WhatsApp. Phone numbers appear only in the
+  directory, in voice answers, and for the recommended mandi in the
+  decision report. Unverified agents show no number and cannot publish
+  prices.
 - **14 languages.** Hindi, English, Chhattisgarhi, Marathi, Odia, Bengali,
   Punjabi, Gujarati, Telugu, Tamil, Kannada, Malayalam, Assamese and Urdu
-  (with right-to-left layout), inspired by india.gov.in. The voice agent
-  listens and speaks in the selected language.
+  (with right-to-left layout; numbers and phone numbers stay LTR),
+  inspired by india.gov.in. The voice agent listens and speaks in the
+  selected language.
 - **Accessibility tools.** Text size controls (A- / A / A+), high contrast
-  mode, skip-to-main-content link, ARIA labels, visible focus states,
-  semantic landmarks and 48px touch targets, inspired by india.gov.in.
+  mode, skip-to-main-content link, ARIA labels and live regions, visible
+  focus states, labelled form inputs, semantic landmarks and 48px touch
+  targets, inspired by india.gov.in. Muted text meets WCAG AA contrast.
 - **Price board and ticker.** Ten vegetables across three mandis, modal
-  price and range per quintal, 7-day sparklines, search and mandi filters,
-  and a scrolling live bhav ticker.
-- **Agent posting and verification.** Agents publish today's range per
-  quintal, which updates the ticker, board and decision engine instantly.
-  A simulated 3-step government ID verification (Aadhaar or APMC Mandi
-  License) issues a verified badge; only a masked ID is stored.
-- **Offline ready.** Quotes, role, language and accessibility settings
-  persist in localStorage, and a service worker precaches the app.
+  price and range per quintal, 7-day sparklines, search and mandi
+  filters, and a scrolling live bhav ticker that pauses on hover.
+- **Agent posting and verification.** Verified agents publish today's
+  min / modal / max range per quintal, which updates the ticker, board
+  and decision engine instantly. A simulated 3-step government ID
+  verification (Aadhaar or APMC Mandi License) issues a verified badge;
+  only a masked ID is stored, never the raw number.
+- **Add your own mandi or vegetable.** Agents can add a mandi (name +
+  place) or a vegetable (Hindi + English name, code auto-generated) from
+  Bhav Daalo; both are saved on the device, marked as user-added, and
+  appear in the board, compare and directory selectors. Duplicates are
+  rejected.
+- **Price entry in trading units.** Agents can post prices per quintal,
+  per kg, per dozen (with an editable kg-per-dozen assumption shown in
+  the form), per panni of 15 kg or 12 kg, or a custom unit. A live
+  preview shows the converted ₹ per quintal, storage stays per quintal,
+  the abnormal-price guard runs after conversion, and the price card
+  notes the original unit (for example "₹45 per kg se dala gaya").
+- **Farmer availability requests.** A farmer whose vegetable has no rate
+  yet can send "Mere paas sabzi hai" with vegetable, quantity and unit,
+  village and optional name. The agent sees a notification bell with an
+  unread badge, a banner on landing, and a panel listing requests newest
+  first, each with a one-tap jump to Bhav Daalo prefilled with that
+  vegetable. In this demo the notification travels through localStorage
+  on the same device (labelled honestly in the UI); in production it
+  would go real-time through the server. Visitors get neither the form
+  nor notifications.
+- **Offline ready and fast.** Quotes, role, language and accessibility
+  settings persist in localStorage. A service worker caches the app shell
+  (network-first navigation, cache-first hashed assets, versioned cache),
+  and heavy screens (Agent Desk, voice agent, verification, directory)
+  are lazy-loaded, and each of the 14 language dictionaries is its own
+  chunk loaded on demand (only Hindi + English ship upfront), so the
+  first screen stays lean on slow networks.
 
-## Tech stack
+## Architecture: today vs production
 
-- React 19 + Vite 7
-- Tailwind CSS 3.4
+**Today (hackathon prototype)**
+
+- React 19 + Vite 7 + Tailwind CSS 3.4, single-page app
+- No backend: seed demo data + localStorage persistence, sanitized on read
+- Deterministic decision engine in plain JavaScript (freight, hamali,
+  shulk, commission, spoilage, confidence, what-if)
 - Web Speech API (SpeechRecognition + SpeechSynthesis) for the voice agent
-- Vitest for unit tests, ESLint for linting
-- No backend: all state lives in the browser (localStorage)
+- Vitest unit tests (decision engine, voice intents, price validation,
+  stale thresholds, storage sanitization, directory filtering, spoilage,
+  what-if winner flip, role tab sets, Sabji Index) and ESLint
+
+**Production (next)**
+
+- Node.js or FastAPI backend with PostgreSQL (or Supabase) for quotes,
+  agents and audit history — every price change kept, never overwritten
+  silently
+- Real authentication and agent verification (government ID + mandi
+  licence check), consent-based phone number display
+- Maps/distance API for real freight estimates and a weather API for
+  spoilage and harvest-timing advice
+- Push/SMS/WhatsApp alerts when a watched vegetable moves sharply
+- AI only explains: the recommendation, confidence and cost breakdown are
+  always computed deterministically from posted prices. **AI explains the
+  decision; it never invents a price.**
+
+## Roadmap
+
+1. **Trust.** Source, timestamp and stale indicator on every price;
+   abnormal-price guard; verified-agent gating. (Done in this build.)
+2. **Decision engine.** Net-realization ranking with confidence,
+   explainable cost breakdown, spoilage risk and what-if analysis.
+   (Done in this build.)
+3. **Real integration.** Backend, database, real agent onboarding,
+   maps/distance and weather data, live rate publishing from mandis.
+4. **AI and regional access.** Voice-first access in more dialects,
+   spoken daily summary, price alerts, and AI explanations of the
+   deterministic decision in simple local language.
+5. **Pilot with real farmers.** Field pilot with farmers and agents in
+   Bhilai, Durg and Raipur; measure whether farmers actually earn more
+   per quintal, then expand mandi by mandi.
+
+## Business model
+
+**Farmers never pay for essential prices.** Knowing today's rate and
+where to sell is the core promise and stays free. Revenue, if any, comes
+from the other side of the market later: agent tools (rate publishing,
+buyer reach), mandi-level analytics for institutions, and logistics
+partners — never from charging a farmer to see a price.
+
+## Golden rule
+
+> Har bhav ka source, samay aur hisaab saaf dikhega; AI samjhayega,
+> bhav invent nahi karega.
+>
+> Every price will clearly show its source, its time and its full
+> calculation; AI will explain, it will never invent a price.
 
 ## Run it
 
@@ -74,7 +206,7 @@ npm install
 npm run dev      # local development server
 npm run build    # production build into dist/
 npm run lint     # ESLint over src/
-npm test         # Vitest unit tests (decision engine + voice intents)
+npm test         # Vitest unit tests
 ```
 
 The voice agent works best in Chrome, where SpeechRecognition is

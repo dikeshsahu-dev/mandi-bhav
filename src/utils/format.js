@@ -7,7 +7,11 @@ export function getChangePercent(entry) {
     return 0
   }
   const yesterday = Number(entry.history7d[entry.history7d.length - 2])
-  const today = getMidPrice(entry.minPrice, entry.maxPrice)
+  const storedModal = Number(entry.modalPrice)
+  const today =
+    Number.isFinite(storedModal) && storedModal > 0
+      ? storedModal
+      : getMidPrice(entry.minPrice, entry.maxPrice)
   if (!yesterday || Number.isNaN(yesterday)) return 0
   return Number((((today - yesterday) / yesterday) * 100).toFixed(1))
 }

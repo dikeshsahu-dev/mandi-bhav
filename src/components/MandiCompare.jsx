@@ -1,27 +1,28 @@
 import { useState } from 'react'
-import { MANDI_DETAILS, VEGETABLES } from '../data/seedData'
+import { MANDI_DETAILS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import {
   formatChangePct,
   formatDisplayDate,
   formatINR,
   getChangePercent,
-  getMidPrice,
 } from '../utils/format'
-import { ArrowRightIcon, ShieldCheckIcon } from './Icons'
+import { getQuoteModal } from '../utils/priceTrust'
+import { ArrowRightIcon } from './Icons'
+import QuoteSource from './QuoteSource'
 import Ltr from './Ltr'
 
-export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
+export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }) {
   const { t } = useLanguage()
-  const [selectedVegId, setSelectedVegId] = useState(VEGETABLES[0].id)
+  const [selectedVegId, setSelectedVegId] = useState(vegetables[0].id)
 
-  const selectedVeg = VEGETABLES.find((v) => v.id === selectedVegId) || VEGETABLES[0]
+  const selectedVeg = vegetables.find((v) => v.id === selectedVegId) || vegetables[0]
 
   const comparedMandis = quotes
     .filter((q) => q.vegetableId === selectedVeg.id)
     .map((entry) => ({
       ...entry,
-      midPrice: Math.round(getMidPrice(entry.minPrice, entry.maxPrice)),
+      midPrice: Math.round(getQuoteModal(entry)),
       changePct: getChangePercent(entry),
     }))
     .sort((a, b) => {
@@ -60,7 +61,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
         <div className="pt-4">
           <span className="section-label block mb-2">{t('compare.selectVeg')}</span>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {VEGETABLES.map((veg) => {
+            {vegetables.map((veg) => {
               const active = veg.id === selectedVeg.id
               return (
                 <button
@@ -137,7 +138,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
             <span className="font-mono text-[11px] text-[#475467]"><Ltr>{selectedVeg.code}</Ltr></span>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full min-w-[820px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] font-mono text-[10px] uppercase tracking-wider text-[#475467]">
                   <th className="py-2.5 px-4 font-semibold">{t('compare.rankMandi')}</th>
@@ -182,7 +183,7 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                             {entry.mandi}
                           </span>
                           {isHighest ? (
-                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-white text-[10px] font-semibold uppercase tracking-wider">
+                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] text-[10px] font-semibold uppercase tracking-wider">
                               {t('compare.highestBadge')}
                             </span>
                           ) : null}
@@ -224,14 +225,9 @@ export default function MandiCompare({ quotes, onAnalyzeInTerminal }) {
                           t('compare.sameRate')
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-right font-sans">
-                        <div className="inline-flex items-center justify-end gap-1.5">
-                          {entry.isVerified ? (
-                            <ShieldCheckIcon className="w-3.5 h-3.5 text-[#15803D]" />
-                          ) : null}
-                          <span className="text-xs font-medium text-[#101828]">{entry.agentName}</span>
-                        </div>
-                        <span className="block font-mono text-[10px] text-[#475467]">
+                      <td className="py-3.5 px-4 text-right font-sans min-w-[230px]">
+                        <QuoteSource entry={entry} />
+                        <span className="block font-mono text-[10px] text-[#475467] mt-1">
                           {entry.isDemo ? 'DEMO' : 'LIVE'} &middot; <Ltr>{formatDisplayDate(entry.date)}</Ltr>
                         </span>
                       </td>

@@ -3,6 +3,7 @@ import { formatChangePct, formatDateDMY } from '../utils/format'
 import Ltr from './Ltr'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import {
+  BellIcon,
   PlusSquareIcon,
   RotateCcwIcon,
   ScaleIcon,
@@ -46,6 +47,8 @@ export default function Header({
   onTextScale,
   highContrast,
   onToggleContrast,
+  unreadNotifications = 0,
+  onOpenNotifications,
 }) {
   const { t } = useLanguage()
   const isUp = marketAvgChange >= 0
@@ -114,11 +117,27 @@ Bhilai &middot; Raipur &middot; Durg
             <span>{isOnline ? t('header.offlineReady') : t('header.offline')}</span>
           </span>
 
+          {role === 'agent' ? (
+            <button
+              type="button"
+              onClick={onOpenNotifications}
+              aria-label={`${t('notif.title')}${unreadNotifications ? `: ${unreadNotifications}` : ''}`}
+              className="relative inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-[4px] border border-white/30 hover:bg-[#083023] text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <BellIcon className="w-5 h-5" />
+              {unreadNotifications > 0 ? (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-[#E8590C] text-[#101828] font-mono text-[11px] font-bold inline-flex items-center justify-center">
+                  <Ltr>{unreadNotifications}</Ltr>
+                </span>
+              ) : null}
+            </button>
+          ) : null}
+
           {role === 'agent' && agentProfile?.isVerified ? (
             <button
               type="button"
               onClick={() => onChangeTab('verify')}
-              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] bg-[#E8590C] hover:bg-[#C24E0A] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] bg-[#E8590C] hover:bg-[#C24E0A] text-[#101828] text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <ShieldCheckIcon className="w-3.5 h-3.5" />
               <span>{agentProfile.agentName}</span>

@@ -65,6 +65,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'टमाटर',
     english: 'Tomato',
     unit: 'quintal',
+    perishability: 0.75,
   },
   {
     id: 'aaloo',
@@ -73,6 +74,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'आलू',
     english: 'Potato',
     unit: 'quintal',
+    perishability: 0.15,
   },
   {
     id: 'pyaaz',
@@ -81,6 +83,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'प्याज़',
     english: 'Onion',
     unit: 'quintal',
+    perishability: 0.1,
   },
   {
     id: 'bhindi',
@@ -89,6 +92,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'भिंडी',
     english: 'Okra',
     unit: 'quintal',
+    perishability: 0.7,
   },
   {
     id: 'baingan',
@@ -97,6 +101,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'बैंगन',
     english: 'Brinjal',
     unit: 'quintal',
+    perishability: 0.55,
   },
   {
     id: 'gobhi',
@@ -105,6 +110,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'गोभी',
     english: 'Cauliflower',
     unit: 'quintal',
+    perishability: 0.65,
   },
   {
     id: 'mirchi',
@@ -113,6 +119,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'हरी मिर्च',
     english: 'Green Chilli',
     unit: 'quintal',
+    perishability: 0.85,
   },
   {
     id: 'palak',
@@ -121,6 +128,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'पालक',
     english: 'Spinach',
     unit: 'quintal',
+    perishability: 0.95,
   },
   {
     id: 'gajar',
@@ -129,6 +137,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'गाजर',
     english: 'Carrot',
     unit: 'quintal',
+    perishability: 0.35,
   },
   {
     id: 'lauki',
@@ -137,6 +146,7 @@ export const VEGETABLES = [
     hindiDevanagari: 'लौकी',
     english: 'Bottle Gourd',
     unit: 'quintal',
+    perishability: 0.45,
   },
 ]
 
@@ -251,6 +261,7 @@ export function createInitialSeedData() {
         vegetableId: veg.id,
         mandi,
         minPrice: cfg.min,
+        modalPrice: todayMid,
         maxPrice: cfg.max,
         history7d,
         date: today,

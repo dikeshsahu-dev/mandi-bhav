@@ -1,7 +1,16 @@
-import { useState } from 'react'
-import { MANDIS, VEGETABLES, getTodayISO } from '../data/seedData'
+import { useEffect, useState } from 'react'
+import { getTodayISO } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatDisplayDate, formatINR } from '../utils/format'
+import { getQuoteModal, validatePriceSubmission } from '../utils/priceTrust'
+import {
+  PRICE_UNITS,
+  convertFromPerQuintal,
+  convertToPerQuintal,
+  getUnit,
+  isValidKgPerUnit,
+  resolveKgPerUnit,
+} from '../utils/units'
 import Ltr from './Ltr'
 import {
   AlertIcon,
@@ -15,6 +24,12 @@ import {
 
 export default function BhavDaaloForm({
   quotes,
+  mandis,
+  customMandis = [],
+  vegetables,
+  onAddMandi,
+  onAddVegetable,
+  prefillVegetableId,
   agentProfile,
   justPublished,
   onDismissPublished,
@@ -23,22 +38,87 @@ export default function BhavDaaloForm({
 }) {
   const { t } = useLanguage()
   const [agentName, setAgentName] = useState(agentProfile?.agentName || '')
-  const [vegetableId, setVegetableId] = useState(VEGETABLES[0].id)
-  const [mandi, setMandi] = useState(agentProfile?.mandi || MANDIS[0])
+  const [vegetableId, setVegetableId] = useState(vegetables[0].id)
+  const [mandi, setMandi] = useState(agentProfile?.mandi || mandis[0])
   const [minPrice, setMinPrice] = useState('')
   const [maxPrice, setMaxPrice] = useState('')
+  const [modalPrice, setModalPrice] = useState('')
   const [date, setDate] = useState(getTodayISO())
   const [error, setError] = useState('')
+  const [unitId, setUnitId] = useState('quintal')
+  const [kgPerUnitInput, setKgPerUnitInput] = useState('')
+  const [showAddMandi, setShowAddMandi] = useState(false)
+  const [newMandiName, setNewMandiName] = useState('')
+  const [newMandiPlace, setNewMandiPlace] = useState('')
+  const [showAddVegetable, setShowAddVegetable] = useState(false)
+  const [newVegHindi, setNewVegHindi] = useState('')
+  const [newVegEnglish, setNewVegEnglish] = useState('')
 
-  const selectedVeg = VEGETABLES.find((v) => v.id === vegetableId) || VEGETABLES[0]
+  useEffect(() => {
+    if (prefillVegetableId && vegetables.some((v) => v.id === prefillVegetableId)) {
+      setVegetableId(prefillVegetableId)
+    }
+  }, [prefillVegetableId, vegetables])
+
+  const selectedVeg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const currentQuote = quotes.find(
     (q) => q.vegetableId === vegetableId && q.mandi === mandi,
   )
 
+  const kgPerUnit = resolveKgPerUnit(unitId, kgPerUnitInput)
+  const converted = {
+    minPrice: convertToPerQuintal(minPrice, kgPerUnit),
+    modalPrice: convertToPerQuintal(modalPrice, kgPerUnit),
+    maxPrice: convertToPerQuintal(maxPrice, kgPerUnit),
+  }
+  const hasPreview =
+    unitId !== 'quintal' &&
+    [converted.minPrice, converted.modalPrice, converted.maxPrice].every(
+      (value) => Number.isFinite(value) && value > 0,
+    )
+
   const handleUseCurrentAsHint = () => {
     if (!currentQuote) return
-    setMinPrice(String(currentQuote.minPrice))
-    setMaxPrice(String(currentQuote.maxPrice))
+    setMinPrice(String(convertFromPerQuintal(currentQuote.minPrice, kgPerUnit)))
+    setMaxPrice(String(convertFromPerQuintal(currentQuote.maxPrice, kgPerUnit)))
+    setModalPrice(String(convertFromPerQuintal(getQuoteModal(currentQuote), kgPerUnit)))
+    setError('')
+  }
+
+  const handleAddMandi = () => {
+    const name = newMandiName.trim()
+    if (name.length < 2) {
+      setError(t('post.mandiName'))
+      return
+    }
+    const added = onAddMandi?.({ name, place: newMandiPlace.trim() })
+    if (!added) {
+      setError(t('post.duplicateMandi'))
+      return
+    }
+    setMandi(name)
+    setNewMandiName('')
+    setNewMandiPlace('')
+    setShowAddMandi(false)
+    setError('')
+  }
+
+  const handleAddVegetable = () => {
+    const hindi = newVegHindi.trim()
+    const english = newVegEnglish.trim()
+    if (hindi.length < 2 || english.length < 2) {
+      setError(t('post.duplicateVegetable'))
+      return
+    }
+    const added = onAddVegetable?.({ hindi, english })
+    if (!added) {
+      setError(t('post.duplicateVegetable'))
+      return
+    }
+    setVegetableId(added.id)
+    setNewVegHindi('')
+    setNewVegEnglish('')
+    setShowAddVegetable(false)
     setError('')
   }
 
@@ -48,41 +128,57 @@ export default function BhavDaaloForm({
       setError(t('post.verifyRequiredTitle'))
       return
     }
-    const trimmedName = agentName.trim()
-    const minVal = Number(minPrice)
-    const maxVal = Number(maxPrice)
-
-    if (trimmedName.length < 2) {
-      setError('Please enter Agent Name (minimum 2 characters).')
+    if (!isValidKgPerUnit(unitId, kgPerUnitInput)) {
+      setError(t('post.errorUnitKg'))
       return
     }
-    if (!minPrice || Number.isNaN(minVal) || minVal < 1 || minVal > 50000) {
-      setError('Enter a valid minimum price between ₹1 and ₹50,000 per quintal.')
-      return
-    }
-    if (!maxPrice || Number.isNaN(maxVal) || maxVal < 1 || maxVal > 50000) {
-      setError('Enter a valid maximum price between ₹1 and ₹50,000 per quintal.')
-      return
-    }
-    if (maxVal < minVal) {
-      setError('Maximum price must be greater than or equal to Minimum price.')
-      return
-    }
-    if (!date) {
-      setError('Please select a valid date.')
+    const result = validatePriceSubmission({
+      agentName,
+      minPrice: converted.minPrice,
+      modalPrice: converted.modalPrice,
+      maxPrice: converted.maxPrice,
+      date,
+      todayISO: getTodayISO(),
+      currentModal: currentQuote ? getQuoteModal(currentQuote) : null,
+    })
+    if (!result.ok) {
+      if (result.errorCode === 'abnormal') {
+        setError(
+          t('post.abnormalWarning', {
+            entered: `\u2066${formatINR(result.enteredModal)}\u2069`,
+            current: `\u2066${formatINR(result.currentModal)}\u2069`,
+            pct: result.deviationPct,
+          }),
+        )
+      } else {
+        const errorKeys = {
+          name: 'post.errorName',
+          prices: 'post.errorPrices',
+          range: 'post.errorRange',
+          modalRange: 'post.errorModalRange',
+          date: 'post.errorDate',
+          futureDate: 'post.errorFutureDate',
+        }
+        setError(t(errorKeys[result.errorCode] || 'post.errorPrices'))
+      }
       return
     }
 
     setError('')
     onSubmitQuote({
-      agentName: trimmedName,
+      agentName: result.values.agentName,
       vegetableId,
       mandi,
-      minPrice: Math.round(minVal),
-      maxPrice: Math.round(maxVal),
-      date,
+      minPrice: result.values.minPrice,
+      modalPrice: result.values.modalPrice,
+      maxPrice: result.values.maxPrice,
+      date: result.values.date,
       isVerified: Boolean(agentProfile?.isVerified),
       verifiedIdLabel: agentProfile?.maskedId || 'Unverified Post',
+      sourceUnit:
+        unitId === 'quintal'
+          ? null
+          : { unit: unitId, kgPerUnit, enteredModal: Number(modalPrice) },
     })
   }
 
@@ -99,6 +195,7 @@ export default function BhavDaaloForm({
       {justPublished ? (
         <div
           role="status"
+          aria-live="polite"
           className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
         >
           <div className="text-sm leading-relaxed">
@@ -140,7 +237,7 @@ export default function BhavDaaloForm({
               </p>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded-[4px] bg-[#E8590C] text-white font-mono text-[10px] font-semibold shrink-0">
+          <span className="px-2 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold shrink-0">
             VERIFIED
           </span>
         </div>
@@ -177,7 +274,7 @@ export default function BhavDaaloForm({
             className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5"
           >
             <UserIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
-            <span>Agent Name &middot; एजेंट का नाम</span>
+            <span>{t('post.agentName')}</span>
           </label>
           <input
             id="agent-name-input"
@@ -192,10 +289,10 @@ export default function BhavDaaloForm({
         <div>
           <span className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5">
             <MapPinIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
-            <span>Mandi &middot; मंडी चुनें</span>
+            <span>{t('post.mandiChoose')}</span>
           </span>
-          <div className="grid grid-cols-3 gap-2">
-            {MANDIS.map((m) => {
+          <div className="flex flex-wrap gap-2">
+            {mandis.map((m) => {
               const active = mandi === m
               return (
                 <button
@@ -209,10 +306,57 @@ export default function BhavDaaloForm({
                   }`}
                 >
                   {m}
+                  {customMandis.some((custom) => custom.name === m) ? (
+                    <span className="block text-[9px] font-medium opacity-80">{t('post.userAdded')}</span>
+                  ) : null}
                 </button>
               )
             })}
+            <button
+              type="button"
+              onClick={() => setShowAddMandi((value) => !value)}
+              aria-expanded={showAddMandi}
+              className="min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            >
+              + {t('post.addMandi')}
+            </button>
           </div>
+          {showAddMandi ? (
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
+              <div>
+                <label htmlFor="new-mandi-name" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                  {t('post.mandiName')}
+                </label>
+                <input
+                  id="new-mandi-name"
+                  type="text"
+                  value={newMandiName}
+                  onChange={(e) => setNewMandiName(e.target.value)}
+                  className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                />
+              </div>
+              <div>
+                <label htmlFor="new-mandi-place" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                  {t('post.mandiPlace')}
+                </label>
+                <input
+                  id="new-mandi-place"
+                  type="text"
+                  value={newMandiPlace}
+                  onChange={(e) => setNewMandiPlace(e.target.value)}
+                  className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                />
+              </div>
+              <div className="flex gap-2 sm:col-span-2">
+                <button type="button" onClick={handleAddMandi} className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                  {t('post.saveAdd')}
+                </button>
+                <button type="button" onClick={() => setShowAddMandi(false)} className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                  {t('post.cancel')}
+                </button>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div>
@@ -220,7 +364,7 @@ export default function BhavDaaloForm({
             htmlFor="veg-select"
             className="block text-xs font-semibold text-[#101828] mb-1.5"
           >
-            Commodity &middot; सब्ज़ी चुनें
+            {t('post.vegChoose')}
           </label>
           <select
             id="veg-select"
@@ -228,27 +372,71 @@ export default function BhavDaaloForm({
             onChange={(e) => setVegetableId(e.target.value)}
             className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           >
-            {VEGETABLES.map((veg) => (
+            {vegetables.map((veg) => (
               <option key={veg.id} value={veg.id}>
                 {veg.code} — {veg.hindi} / {veg.english} ({veg.hindiDevanagari})
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={() => setShowAddVegetable((value) => !value)}
+            aria-expanded={showAddVegetable}
+            className="mt-2 min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            + {t('post.addVegetable')}
+          </button>
+          {showAddVegetable ? (
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
+              <div>
+                <label htmlFor="new-veg-hindi" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                  {t('post.vegHindiName')}
+                </label>
+                <input
+                  id="new-veg-hindi"
+                  type="text"
+                  value={newVegHindi}
+                  onChange={(e) => setNewVegHindi(e.target.value)}
+                  className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                />
+              </div>
+              <div>
+                <label htmlFor="new-veg-english" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                  {t('post.vegEnglishName')}
+                </label>
+                <input
+                  id="new-veg-english"
+                  type="text"
+                  value={newVegEnglish}
+                  onChange={(e) => setNewVegEnglish(e.target.value)}
+                  className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                />
+              </div>
+              <div className="flex gap-2 sm:col-span-2">
+                <button type="button" onClick={handleAddVegetable} className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                  {t('post.saveAdd')}
+                </button>
+                <button type="button" onClick={() => setShowAddVegetable(false)} className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                  {t('post.cancel')}
+                </button>
+              </div>
+            </div>
+          ) : null}
 
           {currentQuote ? (
             <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#475467]">
               <span>
-                Current {mandi} rate:{' '}
+                {t('post.currentModal')} ({mandi}):{' '}
                 <strong className="font-mono text-[#0B3D2E] tabular-nums">
-                  <Ltr>{formatINR(currentQuote.minPrice)} – {formatINR(currentQuote.maxPrice)}</Ltr> {t('common.perQuintal')}
+                  <Ltr>{formatINR(getQuoteModal(currentQuote))}</Ltr> {t('common.perQuintal')}
                 </strong>
               </span>
               <button
                 type="button"
                 onClick={handleUseCurrentAsHint}
-                className="font-mono font-semibold text-[#0B3D2E] hover:underline cursor-pointer"
+                className="min-h-[48px] px-2 font-mono font-semibold text-[#0B3D2E] hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
               >
-                Copy current
+                {t('post.copyCurrent')}
               </button>
             </div>
           ) : null}
@@ -256,11 +444,53 @@ export default function BhavDaaloForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
+            <label htmlFor="price-unit-select" className="block text-xs font-semibold text-[#101828] mb-1.5">
+              {t('post.unit')}
+            </label>
+            <select
+              id="price-unit-select"
+              value={unitId}
+              onChange={(e) => {
+                setUnitId(e.target.value)
+                setKgPerUnitInput('')
+              }}
+              className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+            >
+              {PRICE_UNITS.map((unit) => (
+                <option key={unit.id} value={unit.id}>
+                  {t(`unit.${unit.id}`)}
+                </option>
+              ))}
+            </select>
+          </div>
+          {!getUnit(unitId).kgPerUnit ? (
+            <div>
+              <label htmlFor="kg-per-unit-input" className="block text-xs font-semibold text-[#101828] mb-1.5">
+                {t(unitId === 'dozen' ? 'post.kgPerDozen' : 'post.kgPerUnit')}
+              </label>
+              <input
+                id="kg-per-unit-input"
+                type="number"
+                inputMode="decimal"
+                min="0.1"
+                max="1000"
+                step="0.1"
+                value={kgPerUnitInput}
+                placeholder={String(getUnit(unitId).defaultKgPerUnit)}
+                onChange={(e) => setKgPerUnitInput(e.target.value)}
+                className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              />
+            </div>
+          ) : null}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
             <label
               htmlFor="min-price-input"
               className="block text-xs font-semibold text-[#101828] mb-1.5"
             >
-              Min Price (₹ per quintal)
+              {t('post.minPrice').split('(')[0]} ({t(`unit.${unitId}`)})
             </label>
             <input
               id="min-price-input"
@@ -281,7 +511,7 @@ export default function BhavDaaloForm({
               htmlFor="max-price-input"
               className="block text-xs font-semibold text-[#101828] mb-1.5"
             >
-              Max Price (₹ per quintal)
+              {t('post.maxPrice').split('(')[0]} ({t(`unit.${unitId}`)})
             </label>
             <input
               id="max-price-input"
@@ -296,7 +526,37 @@ export default function BhavDaaloForm({
               className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base font-bold text-[#0B3D2E] tabular-nums placeholder:text-[#475467] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
           </div>
+          <div>
+            <label
+              htmlFor="modal-price-input"
+              className="block text-xs font-semibold text-[#101828] mb-1.5"
+            >
+              {t('post.modalPrice').split('(')[0]} ({t(`unit.${unitId}`)})
+            </label>
+            <input
+              id="modal-price-input"
+              type="number"
+              inputMode="numeric"
+              min="1"
+              max="50000"
+              step="1"
+              value={modalPrice}
+              onChange={(e) => setModalPrice(e.target.value)}
+              placeholder="e.g. 2800"
+              aria-describedby={error ? 'bhav-form-error' : undefined}
+              className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base font-bold text-[#0B3D2E] tabular-nums placeholder:text-[#475467] placeholder:text-sm placeholder:font-normal focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+            />
+          </div>
         </div>
+
+        {hasPreview ? (
+          <p role="status" aria-live="polite" className="rounded-[4px] border border-[#15803D]/40 bg-[#F7F8F7] px-3 py-2.5 text-sm font-medium text-[#101828]">
+            {t('post.convertedPreview', {
+              range: `\u2066${formatINR(converted.minPrice)} – ${formatINR(converted.modalPrice)} – ${formatINR(converted.maxPrice)}\u2069`,
+            })}{' '}
+            {t('common.perQuintal')}
+          </p>
+        ) : null}
 
         <div>
           <label
@@ -304,12 +564,13 @@ export default function BhavDaaloForm({
             className="flex items-center gap-1.5 text-xs font-semibold text-[#101828] mb-1.5"
           >
             <CalendarIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
-            <span>Date &middot; तारीख़</span>
+            <span>{t('post.date')}</span>
           </label>
           <input
             id="bhav-date-input"
             type="date"
             value={date}
+            max={getTodayISO()}
             onChange={(e) => setDate(e.target.value)}
             className="w-full min-h-[48px] px-3.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
           />
@@ -320,6 +581,7 @@ export default function BhavDaaloForm({
 
         {error ? (
           <div
+            id="bhav-form-error"
             role="alert"
             className="bg-[#F7F8F7] border border-[#B91C1C] text-[#B91C1C] text-xs font-medium rounded-[4px] px-3 py-2.5"
           >

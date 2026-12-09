@@ -7,9 +7,9 @@ import {
   CalendarIcon,
   MapPinIcon,
   MinusIcon,
-  ShieldCheckIcon,
 } from './Icons'
 import Ltr from './Ltr'
+import QuoteSource from './QuoteSource'
 import Sparkline from './Sparkline'
 
 export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
@@ -32,7 +32,7 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
     <article className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition duration-200 hover:border-[#0B3D2E]/40 hover:-translate-y-px">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-3 min-w-0">
-          <div className="px-2 py-1.5 rounded-[4px] bg-[#0B3D2E] text-[#FFD8A8] font-mono text-[11px] font-semibold tracking-wider shrink-0">
+          <div data-latin className="px-2 py-1.5 rounded-[4px] bg-[#0B3D2E] text-[#FFD8A8] font-mono text-[11px] font-semibold tracking-wider shrink-0">
             <Ltr>{vegetable.code}</Ltr>
           </div>
           <div className="min-w-0">
@@ -64,7 +64,7 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
         </span>
       </div>
 
-      <div className="mt-3 pt-3 border-t border-[#E4E7EC] flex items-center justify-between gap-3">
+      <div className="mt-3 pt-3 border-t border-[#E4E7EC] flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="section-label block text-[10px]">
             {t('price.todayRange')}
@@ -95,20 +95,17 @@ export default function PriceCard({ vegetable, entry, onAnalyzeInTerminal }) {
         </div>
       </div>
 
+      {entry.sourceUnit ? (
+        <p className="mt-2 text-[11px] font-medium text-[#475467]">
+          {t('price.postedInUnit', {
+            amount: `\u2066${formatINR(entry.sourceUnit.enteredModal)}\u2069`,
+            unit: t(`unit.${entry.sourceUnit.unit}`),
+          })}
+        </p>
+      ) : null}
+
       <div className="mt-3 pt-2.5 border-t border-[#E4E7EC] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div className="flex items-center gap-1.5 min-w-0">
-          {entry.isVerified ? (
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#F7F8F7] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px] shrink-0">
-              <ShieldCheckIcon className="w-3 h-3" />
-              {t('price.verified')}
-            </span>
-          ) : (
-            <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#475467] bg-[#F7F8F7] border border-[#E4E7EC] px-1.5 py-0.5 rounded-[4px] shrink-0">
-              {t('price.agentPost')}
-            </span>
-          )}
-          <span className="text-[#101828] font-medium truncate">{entry.agentName}</span>
-        </div>
+        <QuoteSource entry={entry} />
 
         <div className="flex items-center gap-2 shrink-0">
           {entry.isDemo ? (

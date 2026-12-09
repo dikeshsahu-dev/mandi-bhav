@@ -1,0 +1,98 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext'
+import { formatChangePct } from '../utils/format'
+import { buildSabjiIndex, getIstMarketStatus } from '../utils/marketIndex'
+import Ltr from './Ltr'
+import Sparkline from './Sparkline'
+
+function Movers({ title, items, tone }) {
+  const { t } = useLanguage()
+  if (items.length === 0) return null
+  return (
+    <div className="min-w-0">
+      <span className="section-label block text-[10px]">{title}</span>
+      <ul className="mt-1 space-y-0.5">
+        {items.map(({ vegetable, changePct }) => (
+          <li key={vegetable.id} className="flex items-center justify-between gap-2 text-xs">
+            <span className="truncate font-medium text-[#101828]">
+              {vegetable.hindi} <span className="text-[#475467]">{vegetable.hindiDevanagari}</span>
+            </span>
+            <span className={`font-mono font-semibold tabular-nums ${tone}`}>
+              <Ltr>{formatChangePct(changePct)}</Ltr>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <span className="sr-only">{t('common.perQuintal')}</span>
+    </div>
+  )
+}
+
+export default function MarketStrip({ quotes }) {
+  const { t } = useLanguage()
+  const [status, setStatus] = useState(() => getIstMarketStatus())
+  const index = useMemo(() => buildSabjiIndex(quotes), [quotes])
+  const isUp = index.changePct >= 0
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setStatus(getIstMarketStatus()), 30000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  return (
+    <section
+      aria-label={t('market.index')}
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] px-4 py-3"
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+        <div className="min-w-0">
+          <span className="section-label block">{t('market.index')}</span>
+          <div className="mt-1 flex flex-wrap items-baseline gap-2">
+            <span className="font-mono text-2xl font-bold tabular-nums text-[#0B3D2E]">
+              <Ltr>{index.value.toLocaleString('en-IN')}</Ltr>
+            </span>
+            <span
+              className={`font-mono text-sm font-semibold tabular-nums ${
+                isUp ? 'text-[#15803D]' : 'text-[#B91C1C]'
+              }`}
+            >
+              <Ltr>
+                {isUp ? '▲' : '▼'} {formatChangePct(index.changePct)}
+              </Ltr>
+            </span>
+          </div>
+          <p className="text-[11px] text-[#475467] mt-0.5">{t('market.indexNote')}</p>
+        </div>
+
+        <div className="justify-self-start sm:justify-self-center" aria-hidden="true">
+          <Sparkline data={index.history} isPositive={isUp} formatValue={(value) => Math.round(value).toLocaleString('en-IN')} />
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 min-w-0">
+          <Movers title={t('market.gainers')} items={index.gainers} tone="text-[#15803D]" />
+          <Movers title={t('market.losers')} items={index.losers} tone="text-[#B91C1C]" />
+        </div>
+
+        <div className="min-w-0 lg:text-right">
+          <span
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${
+              status.isOpen
+                ? 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'
+                : 'border-[#E8590C] text-[#101828] bg-[#FFF1E6]'
+            }`}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-[#15803D]' : 'bg-[#E8590C]'}`}
+              aria-hidden="true"
+            />
+            {t(status.isOpen ? 'market.open' : 'market.closed')}
+          </span>
+          <p className="font-mono text-xs tabular-nums text-[#101828] mt-1.5">
+            <Ltr>{t('market.istTime', { time: status.timeLabel })}</Ltr>
+          </p>
+          <p className="text-[11px] text-[#475467] mt-0.5">{t('market.demoTiming')}</p>
+        </div>
+      </div>
+    </section>
+  )
+}

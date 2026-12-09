@@ -43,6 +43,7 @@ export default function VoiceAgent({
 
   const activeRef = useRef(false)
   const recognitionRef = useRef(null)
+  const micButtonRef = useRef(null)
   const noSpeechCountRef = useRef(0)
   const tRef = useRef(t)
   const speechLangRef = useRef(languageMeta.speech)
@@ -350,8 +351,9 @@ export default function VoiceAgent({
               onClick={() => {
                 stopConversation()
                 setOpen(false)
+                window.requestAnimationFrame(() => micButtonRef.current?.focus())
               }}
-              aria-label={t('post.dismiss')}
+              aria-label={t('voice.closePanel')}
               className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
             >
               <CloseIcon className="w-4 h-4" />
@@ -388,7 +390,7 @@ export default function VoiceAgent({
             ) : null}
 
             {reply ? (
-              <div aria-live="polite">
+              <div aria-live="polite" aria-atomic="true">
                 <span className="section-label block">{t('voice.agentSays')}</span>
                 <p className="text-lg text-[#101828] leading-relaxed mt-1">{renderBidiText(reply)}</p>
               </div>
@@ -458,6 +460,7 @@ export default function VoiceAgent({
       ) : null}
 
       <button
+        ref={micButtonRef}
         type="button"
         onClick={handleMicButton}
         aria-label={`${t('voice.title')}: ${t('voice.tapToTalk')}`}

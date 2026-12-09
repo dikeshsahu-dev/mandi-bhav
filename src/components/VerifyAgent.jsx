@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { MANDIS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatDateDMY, maskGovId } from '../utils/format'
 import Ltr from './Ltr'
@@ -19,7 +18,7 @@ const STEPS = [
   { id: 3, label: 'Verified' },
 ]
 
-export default function VerifyAgent({
+export default function VerifyAgent({ mandis,
   agentProfile,
   onSaveVerifiedAgent,
   onClearVerifiedAgent,
@@ -28,7 +27,7 @@ export default function VerifyAgent({
   const { t } = useLanguage()
   const [step, setStep] = useState(agentProfile?.isVerified ? 3 : 1)
   const [agentName, setAgentName] = useState(agentProfile?.agentName || '')
-  const [mandi, setMandi] = useState(agentProfile?.mandi || MANDIS[0])
+  const [mandi, setMandi] = useState(agentProfile?.mandi || mandis[0])
   const [idType, setIdType] = useState(agentProfile?.idType || 'aadhaar')
   const [govIdInput, setGovIdInput] = useState('')
   const [otpInput, setOtpInput] = useState('')
@@ -171,7 +170,7 @@ export default function VerifyAgent({
               Primary Mandi &middot; मुख्य मंडी
             </span>
             <div className="grid grid-cols-3 gap-2">
-              {MANDIS.map((m) => (
+              {mandis.map((m) => (
                 <button
                   key={m}
                   type="button"

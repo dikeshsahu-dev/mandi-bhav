@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { AGENTS, phoneDigits } from '../data/agents'
-import { MANDIS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
+import { filterAgents } from '../utils/agentDirectory'
 import {
   MapPinIcon,
   MessageCircleIcon,
@@ -18,6 +18,7 @@ const PLACE_TYPE_KEYS = {
 }
 
 export default function AgentDirectory({
+  mandis,
   searchQuery,
   onSearchChange,
   selectedMandi,
@@ -25,19 +26,10 @@ export default function AgentDirectory({
 }) {
   const { t } = useLanguage()
 
-  const filteredAgents = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase()
-    return AGENTS.filter((agent) => {
-      if (selectedMandi !== 'All' && agent.mandi !== selectedMandi) return false
-      if (!query) return true
-      return (
-        agent.name.toLowerCase().includes(query) ||
-        agent.place.toLowerCase().includes(query) ||
-        agent.mandi.toLowerCase().includes(query) ||
-        agent.specialization.toLowerCase().includes(query)
-      )
-    })
-  }, [searchQuery, selectedMandi])
+  const filteredAgents = useMemo(
+    () => filterAgents(AGENTS, searchQuery, selectedMandi),
+    [searchQuery, selectedMandi],
+  )
 
   return (
     <section aria-label={t('directory.heading')} className="space-y-4">
@@ -52,15 +44,16 @@ export default function AgentDirectory({
 
         <div className="pt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-6 relative">
+            <label htmlFor="directory-search" className="sr-only">{t('directory.searchLabel')}</label>
             <SearchIcon className="w-4 h-4 text-[#475467] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="directory-search"
               type="text"
               inputMode="search"
               role="searchbox"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('directory.searchPlaceholder')}
-              aria-label={t('directory.searchPlaceholder')}
               className="w-full min-h-[48px] pl-9 pr-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
             />
           </div>
@@ -69,7 +62,7 @@ export default function AgentDirectory({
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
               {t('board.mandiFilter')}
             </span>
-            {['All', ...MANDIS].map((mandi) => {
+            {['All', ...mandis].map((mandi) => {
               const active = selectedMandi === mandi
               return (
                 <button

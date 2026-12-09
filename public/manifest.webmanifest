@@ -1,11 +1,13 @@
 {
-  "name": "Sabji ka Sensex - Mandi Agent",
+  "name": "Sabji ka Sensex - Mandi Bhav",
   "short_name": "Sabji Sensex",
-  "description": "Mandi price trading terminal for Bhilai, Raipur, and Durg mandis.",
+  "description": "Kisaan ke liye mandi bhav, bechne ka sahi faisla aur awaaz agent. Mandi prices and selling decisions for farmers. Demo data.",
+  "lang": "hi",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#FAF7F0",
-  "theme_color": "#14532D",
+  "background_color": "#F7F8F7",
+  "theme_color": "#0B3D2E",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { findAgentForMandi, phoneDigits } from '../data/agents'
-import { DISPATCH_ORIGINS, MANDI_DETAILS, VEGETABLES } from '../data/seedData'
+import { DISPATCH_ORIGINS, MANDI_DETAILS } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { analyzeMandiLot } from '../utils/agentEngine'
 import { formatChangePct, formatINR, formatSignedINR } from '../utils/format'
@@ -19,6 +19,8 @@ const LOT_PRESETS = [10, 25, 50, 100]
 
 export default function AgentTerminal({
   quotes,
+  mandis,
+  vegetables,
   selectedVegId,
   onSelectVegId,
   lotQuintals,
@@ -32,6 +34,8 @@ export default function AgentTerminal({
   const [visibleStepsCount, setVisibleStepsCount] = useState(0)
   const [status, setStatus] = useState('idle') // 'idle' | 'running' | 'complete'
   const [analysisSnapshot, setAnalysisSnapshot] = useState(null)
+  const [whatIfMandi, setWhatIfMandi] = useState(mandis[0])
+  const [whatIfDelta, setWhatIfDelta] = useState(0)
 
   const timersRef = useRef([])
   const lotQuintalsRef = useRef(lotQuintals)
@@ -50,6 +54,7 @@ export default function AgentTerminal({
       clearTimers()
       const result = analyzeMandiLot({
         quotes,
+        vegetables,
         vegetableId: vegIdToRun,
         lotQuintals: qtyToRun,
         originId: originToRun,
@@ -77,7 +82,7 @@ export default function AgentTerminal({
         timersRef.current.push(timerId)
       })
     },
-    [clearTimers, quotes],
+    [clearTimers, quotes, vegetables],
   )
 
   useEffect(() => {
@@ -115,6 +120,30 @@ export default function AgentTerminal({
     return analysisSnapshot.steps.slice(0, visibleStepsCount)
   }, [analysisSnapshot, visibleStepsCount])
 
+  const whatIfResult = useMemo(() => {
+    if (!analysisSnapshot) return null
+    return analyzeMandiLot({
+      quotes,
+      vegetables,
+      vegetableId: analysisSnapshot.vegetable.id,
+      lotQuintals: analysisSnapshot.lotQuintals,
+      originId: analysisSnapshot.origin.id,
+      priceAdjustments: { [whatIfMandi]: whatIfDelta },
+    })
+  }, [analysisSnapshot, quotes, vegetables, whatIfMandi, whatIfDelta])
+
+  const runnerUp = analysisSnapshot?.rows?.[1] || null
+  const confidence = analysisSnapshot?.confidence || null
+  const freshnessLabel = confidence
+    ? t(
+        confidence.freshness === 'veryStale'
+          ? 'terminal.veryStaleQuote'
+          : confidence.freshness === 'stale'
+            ? 'terminal.staleQuote'
+            : 'terminal.freshQuote',
+      )
+    : ''
+
   const bestMeta = analysisSnapshot?.best
     ? MANDI_DETAILS[analysisSnapshot.best.mandi]
     : null
@@ -135,7 +164,7 @@ export default function AgentTerminal({
           </div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] text-[#475467] tabular-nums">
-              Fee: 1.5% shulk + ₹25 per quintal hamali
+              1.5% shulk + 2% commission + ₹25/q hamali
             </span>
           </div>
         </div>
@@ -154,7 +183,7 @@ export default function AgentTerminal({
               onChange={(e) => onSelectVegId(e.target.value)}
               className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             >
-              {VEGETABLES.map((veg) => (
+              {vegetables.map((veg) => (
                 <option key={veg.id} value={veg.id}>
                   {veg.code} — {veg.hindi} / {veg.english} ({veg.hindiDevanagari})
                 </option>
@@ -179,7 +208,7 @@ export default function AgentTerminal({
                       onLotQuintalsChange(preset)
                       runAgent(selectedVegId, preset, originId)
                     }}
-                    className={`px-1.5 py-0.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors ${
+                    className={`min-h-[48px] min-w-[48px] px-1.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
                       Number(lotQuintals) === preset
                         ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                         : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC] hover:text-[#101828]'
@@ -404,6 +433,47 @@ export default function AgentTerminal({
                   </p>
                 </div>
 
+                {confidence ? (
+                  <div className="rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] px-4 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="section-label">{t('terminal.confidence')}</span>
+                      <span className="font-mono text-xl font-bold tabular-nums text-[#0B3D2E]">
+                        <Ltr>{confidence.score}%</Ltr>
+                      </span>
+                    </div>
+                    <div
+                      className="mt-2 h-2 rounded-full bg-[#E4E7EC] overflow-hidden"
+                      role="img"
+                      aria-label={`${t('terminal.confidence')}: ${confidence.score}%`}
+                    >
+                      <div
+                        className="h-full bg-[#15803D] transition-[width] duration-300"
+                        style={{ width: `${confidence.score}%` }}
+                      />
+                    </div>
+                    <p className="text-xs text-[#475467] mt-2">
+                      {t('terminal.confidenceReason', {
+                        margin: confidence.marginPct,
+                        freshness: freshnessLabel,
+                        source: t(
+                          confidence.verified
+                            ? 'terminal.verifiedSource'
+                            : 'terminal.unverifiedSource',
+                        ),
+                      })}
+                    </p>
+                    {runnerUp ? (
+                      <p className="text-sm font-medium text-[#101828] mt-2 leading-relaxed">
+                        {t('terminal.whyWins', {
+                          mandi: analysisSnapshot.best.mandi,
+                          runner: runnerUp.mandi,
+                          amount: `\u2066${formatINR(analysisSnapshot.best.netRealization - runnerUp.netRealization)}\u2069`,
+                        })}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+
                 {(() => {
                   const mandiAgent = findAgentForMandi(analysisSnapshot.best.mandi)
                   if (!mandiAgent) return null
@@ -481,7 +551,7 @@ export default function AgentTerminal({
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left">
+                <table className="w-full min-w-[760px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
@@ -513,7 +583,7 @@ export default function AgentTerminal({
                                 {row.mandi}
                               </span>
                               {row.isBest ? (
-                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-white font-mono text-[10px] font-semibold uppercase tracking-wider">
+                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider">
                                   {t('compare.highestBadge')}
                                 </span>
                               ) : null}
@@ -560,6 +630,122 @@ export default function AgentTerminal({
               </div>
             )}
           </div>
+
+          {isDecisionReady ? (
+            <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#E4E7EC]">
+                <span className="section-label">{t('terminal.costBreakdown')}</span>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[900px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
+                      <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.gross')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.freight')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.hamali')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.shulk')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.commission')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.spoilage')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.spoilageRisk')}</th>
+                      <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.net')}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E4E7EC] font-mono text-xs tabular-nums">
+                    {analysisSnapshot.rows.map((row) => (
+                      <tr key={`cost-${row.id}`} className={row.isBest ? 'bg-[#FFF1E6]' : 'bg-[#FFFFFF]'}>
+                        <td className="py-3 px-3 font-sans font-semibold text-[#101828]">{row.mandi}</td>
+                        <td className="py-3 px-3 text-right"><Ltr>{formatINR(row.grossValue)}</Ltr></td>
+                        <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.freightTotal)}</Ltr></td>
+                        <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.hamaliTotal)}</Ltr></td>
+                        <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.shulkTotal)}</Ltr></td>
+                        <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.commissionTotal)}</Ltr></td>
+                        <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.spoilageTotal)}</Ltr></td>
+                        <td className="py-3 px-3 text-right font-sans">
+                          <span className={`inline-flex px-2 py-1 rounded-[4px] border text-[11px] font-semibold ${row.spoilageRisk === 'high' ? 'border-[#B91C1C] text-[#B91C1C] bg-[#F7F8F7]' : row.spoilageRisk === 'medium' ? 'border-[#E8590C] text-[#101828] bg-[#FFF1E6]' : 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'}`}>
+                            {t(`risk.${row.spoilageRisk}`)} <Ltr>({row.spoilagePct}%)</Ltr>
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 text-right font-bold text-[#0B3D2E]"><Ltr>{formatINR(row.netRealization)}</Ltr></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="border-t border-[#E4E7EC] p-4 space-y-3">
+                <div>
+                  <span className="section-label block">{t('terminal.whatIf')}</span>
+                  <p className="text-xs text-[#475467] mt-1">{t('terminal.whatIfHint')}</p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                  <div>
+                    <label htmlFor="what-if-mandi" className="block text-xs font-medium text-[#101828] mb-1">
+                      {t('terminal.whatIfMandi')}
+                    </label>
+                    <select
+                      id="what-if-mandi"
+                      value={whatIfMandi}
+                      onChange={(e) => setWhatIfMandi(e.target.value)}
+                      className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                    >
+                      {mandis.map((mandi) => (
+                        <option key={mandi} value={mandi}>{mandi}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="what-if-delta" className="block text-xs font-medium text-[#101828] mb-1">
+                      {t('terminal.whatIfDelta')}: <Ltr>{whatIfDelta > 0 ? '+' : ''}{whatIfDelta}</Ltr>
+                    </label>
+                    <input
+                      id="what-if-delta"
+                      type="range"
+                      min="-500"
+                      max="500"
+                      step="50"
+                      value={whatIfDelta}
+                      onChange={(e) => setWhatIfDelta(Number(e.target.value))}
+                      aria-valuetext={`${whatIfDelta} rupees per quintal`}
+                      className="w-full min-h-[48px] accent-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <div className="flex-1">
+                      <label htmlFor="what-if-delta-number" className="sr-only">
+                        {t('terminal.whatIfDelta')}
+                      </label>
+                      <input
+                        id="what-if-delta-number"
+                        type="number"
+                        min="-500"
+                        max="500"
+                        step="50"
+                        value={whatIfDelta}
+                        onChange={(e) => setWhatIfDelta(Math.max(-500, Math.min(500, Number(e.target.value) || 0)))}
+                        className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setWhatIfDelta(0)}
+                      className="min-h-[48px] px-3 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    >
+                      {t('terminal.whatIfReset')}
+                    </button>
+                  </div>
+                </div>
+                <p role="status" aria-live="polite" className="text-sm font-semibold text-[#0B3D2E]">
+                  {whatIfResult && whatIfResult.best.mandi !== analysisSnapshot.best.mandi
+                    ? t('terminal.whatIfChanged', {
+                        old: analysisSnapshot.best.mandi,
+                        new: whatIfResult.best.mandi,
+                      })
+                    : t('terminal.whatIfSame', { mandi: analysisSnapshot.best.mandi })}
+                </p>
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

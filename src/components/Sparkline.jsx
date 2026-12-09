@@ -1,7 +1,7 @@
 import { formatINR } from '../utils/format'
 import Ltr from './Ltr'
 
-export default function Sparkline({ data = [], isPositive = true, isNeutral = false }) {
+export default function Sparkline({ data = [], isPositive = true, isNeutral = false, formatValue = formatINR }) {
   if (!Array.isArray(data) || data.length < 2) {
     return null
   }
@@ -36,7 +36,7 @@ export default function Sparkline({ data = [], isPositive = true, isNeutral = fa
         viewBox={`0 0 ${width} ${height}`}
         className="w-24 h-7 overflow-visible"
         role="img"
-        aria-label={`7-day price trend from ${formatINR(min)} to ${formatINR(max)} per quintal`}
+        aria-label={`7-day trend from ${formatValue(min)} to ${formatValue(max)}`}
       >
         <path d={areaPath} fill={strokeColor} fillOpacity="0.08" />
         <polyline
@@ -57,7 +57,7 @@ export default function Sparkline({ data = [], isPositive = true, isNeutral = fa
         />
       </svg>
       <span className="font-mono text-[10px] text-[#475467] tabular-nums leading-none mt-1">
-        <Ltr>7d: {formatINR(min)}–{formatINR(max)}</Ltr>
+        <Ltr>7d: {formatValue(min)}–{formatValue(max)}</Ltr>
       </span>
     </div>
   )

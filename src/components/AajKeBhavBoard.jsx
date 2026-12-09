@@ -1,12 +1,15 @@
-import { MANDIS, VEGETABLES } from '../data/seedData'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatINR } from '../utils/format'
 import { CloseIcon, SearchIcon, SlidersIcon } from './Icons'
 import Ltr from './Ltr'
+import AvailabilityForm from './AvailabilityForm'
+import MarketStrip from './MarketStrip'
 import PriceCard from './PriceCard'
 
 export default function AajKeBhavBoard({
   quotes,
+  mandis,
+  vegetables,
   selectedMandi,
   onSelectMandi,
   searchQuery,
@@ -14,11 +17,12 @@ export default function AajKeBhavBoard({
   justPublished,
   onDismissPublished,
   onAnalyzeInTerminal,
+  onSubmitAvailability,
 }) {
   const { t } = useLanguage()
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
-  const matchingVegetables = VEGETABLES.filter((veg) => {
+  const matchingVegetables = vegetables.filter((veg) => {
     if (!normalizedQuery) return true
     return (
       veg.hindi.toLowerCase().includes(normalizedQuery) ||
@@ -54,6 +58,7 @@ export default function AajKeBhavBoard({
       {justPublished ? (
         <div
           role="status"
+          aria-live="polite"
           className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
         >
           <div className="text-xs leading-relaxed">
@@ -78,6 +83,12 @@ export default function AajKeBhavBoard({
         </div>
       ) : null}
 
+      <MarketStrip quotes={quotes} />
+
+      {onSubmitAvailability ? (
+        <AvailabilityForm onSubmitAvailability={onSubmitAvailability} />
+      ) : null}
+
       <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E4E7EC]">
           <div>
@@ -92,21 +103,22 @@ export default function AajKeBhavBoard({
             </p>
           </div>
           <span className="font-mono text-xs font-semibold text-[#0B3D2E] bg-[#F7F8F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
-            <Ltr>{cards.length}/{VEGETABLES.length}</Ltr> {t('board.commodities')}
+            <Ltr>{cards.length}/{vegetables.length}</Ltr> {t('board.commodities')}
           </span>
         </div>
 
         <div className="pt-3 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           <div className="md:col-span-6 relative">
+            <label htmlFor="board-search" className="sr-only">{t('board.searchLabel')}</label>
             <SearchIcon className="w-4 h-4 text-[#475467] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="board-search"
               type="text"
               inputMode="search"
               role="searchbox"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('board.searchPlaceholder')}
-              aria-label={t('board.searchLabel')}
               className="w-full min-h-[48px] pl-9 pr-9 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
             />
             {searchQuery ? (
@@ -126,7 +138,7 @@ export default function AajKeBhavBoard({
               <SlidersIcon className="w-3.5 h-3.5" />
               <span>{t('board.mandiFilter')}</span>
             </span>
-            {['All', ...MANDIS].map((mandi) => {
+            {['All', ...mandis].map((mandi) => {
               const active = selectedMandi === mandi
               return (
                 <button

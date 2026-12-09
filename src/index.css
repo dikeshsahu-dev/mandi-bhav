@@ -61,9 +61,20 @@
     sans-serif;
   font-size: 11px;
   font-weight: 600;
+  letter-spacing: normal;
+  color: #475467;
+}
+
+/* Letter-spacing breaks Devanagari and other Indic script joining, so
+   tracking is applied only in English mode. Pure-Latin chips (vegetable
+   codes, DEMO badges) opt back in with data-latin. */
+html[lang='en'] .section-label {
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #475467;
+}
+
+html:not([lang='en']) :where(*):not([data-latin]) {
+  letter-spacing: normal !important;
 }
 
 /* Skip to main content (india.gov.in style accessibility) */
@@ -161,11 +172,7 @@ html.high-contrast :focus-visible {
 
 .ticker-container:hover .ticker-track,
 .ticker-container:active .ticker-track,
-.ticker-container:focus-within .ticker-container {
-  direction: ltr;
-}
-
-.ticker-track {
+.ticker-container:focus-within .ticker-track {
   animation-play-state: paused;
 }
 

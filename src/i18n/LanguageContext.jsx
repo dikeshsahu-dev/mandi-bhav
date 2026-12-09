@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { LANGUAGES, translations } from './translations'
+import { LANGUAGES, baseTranslations, languageLoaders } from './translations'
 
 const LANG_STORAGE_KEY = 'mandi_bhav_lang'
 
@@ -8,7 +8,7 @@ const LanguageContext = createContext(null)
 function loadInitialLanguage() {
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY)
-    if (saved && translations[saved]) return saved
+    if (saved && LANGUAGES.some((l) => l.code === saved)) return saved
   } catch {
     // localStorage blocked; fall through to Hindi default
   }
@@ -17,6 +17,7 @@ function loadInitialLanguage() {
 
 export function LanguageProvider({ children }) {
   const [language, setLanguage] = useState(loadInitialLanguage)
+  const [dictionaries, setDictionaries] = useState(baseTranslations)
 
   const languageMeta = useMemo(
     () => LANGUAGES.find((l) => l.code === language) || LANGUAGES[0],
@@ -33,19 +34,39 @@ export function LanguageProvider({ children }) {
     document.documentElement.dir = languageMeta.dir
   }, [language, languageMeta])
 
+  // Load the selected language dictionary on demand; Hindi/English are
+  // bundled, the other twelve arrive as small chunks. Until a chunk
+  // lands, t() falls back to Hindi so the UI never shows raw keys.
+  useEffect(() => {
+    if (dictionaries[language]) return undefined
+    let cancelled = false
+    languageLoaders[language]?.()
+      .then((mod) => {
+        if (!cancelled) {
+          setDictionaries((prev) => ({ ...prev, [language]: mod.default }))
+        }
+      })
+      .catch(() => {
+        // Chunk failed (offline first visit); Hindi fallback stays active
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [language, dictionaries])
+
   const t = useCallback(
     (key, vars) => {
       const template =
-        translations[language]?.[key] ??
-        translations.hi[key] ??
-        translations.en[key] ??
+        dictionaries[language]?.[key] ??
+        dictionaries.hi[key] ??
+        dictionaries.en[key] ??
         key
       if (!vars) return template
       return template.replace(/\{(\w+)\}/g, (match, name) =>
         vars[name] !== undefined ? String(vars[name]) : match,
       )
     },
-    [language],
+    [language, dictionaries],
   )
 
   const value = useMemo(

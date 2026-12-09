@@ -1,19 +1,34 @@
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import AajKeBhavBoard from './components/AajKeBhavBoard'
-import AgentDirectory from './components/AgentDirectory'
-import AgentTerminal from './components/AgentTerminal'
 import BhavDaaloForm from './components/BhavDaaloForm'
 import Header from './components/Header'
 import LiveTicker from './components/LiveTicker'
+import NotificationsPanel from './components/NotificationsPanel'
 import MandiCompare from './components/MandiCompare'
 import RoleEntry from './components/RoleEntry'
-import VerifyAgent from './components/VerifyAgent'
-import VoiceAgent from './components/VoiceAgent'
-import { DISPATCH_ORIGINS, VEGETABLES } from './data/seedData'
+import { DISPATCH_ORIGINS, MANDIS, VEGETABLES } from './data/seedData'
 import { useLanguage } from './i18n/LanguageContext'
 import { getChangePercent } from './utils/format'
+import { tabsForRole } from './utils/roles'
+import {
+  AVAILABILITY_EVENT,
+  AVAILABILITY_KEY,
+  addAvailabilityRequest,
+  loadAvailabilityRequests,
+  markRequestSeen,
+  unreadCount,
+} from './utils/availability'
+import {
+  loadCustomMandis,
+  loadCustomVegetables,
+  saveCustomMandis,
+  saveCustomVegetables,
+  sanitizeCustomMandis,
+  sanitizeCustomVegetables,
+} from './utils/customCatalog'
 import {
   clearAgentProfile,
+  setAllowedCatalog,
   loadAgentProfile,
   loadQuotes,
   resetQuotesToDemo,
@@ -25,9 +40,22 @@ const ROLE_STORAGE_KEY = 'mandi_bhav_role'
 const TEXT_SCALE_KEY = 'mandi_bhav_text_scale'
 const CONTRAST_KEY = 'mandi_bhav_contrast'
 
-const FARMER_TABS = ['board', 'compare', 'directory', 'terminal']
-const VISITOR_TABS = ['board', 'compare']
-const AGENT_TABS = ['post', 'verify']
+const AgentDirectory = lazy(() => import('./components/AgentDirectory'))
+const AgentTerminal = lazy(() => import('./components/AgentTerminal'))
+const VerifyAgent = lazy(() => import('./components/VerifyAgent'))
+const VoiceAgent = lazy(() => import('./components/VoiceAgent'))
+
+function ScreenFallback({ label }) {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] px-4 py-8 text-center text-sm font-medium text-[#475467]"
+    >
+      {label}
+    </div>
+  )
+}
 
 function loadRole() {
   try {
@@ -59,7 +87,15 @@ function loadContrast() {
 
 export default function App() {
   const { t } = useLanguage()
-  const [quotes, setQuotes] = useState(() => loadQuotes())
+  const [customMandis, setCustomMandis] = useState(() => loadCustomMandis())
+  const [customVegetables, setCustomVegetables] = useState(() => loadCustomVegetables())
+  const [quotes, setQuotes] = useState(() => {
+    setAllowedCatalog({
+      vegetableIds: loadCustomVegetables().map((v) => v.id),
+      mandiNames: loadCustomMandis().map((m) => m.name),
+    })
+    return loadQuotes()
+  })
   const [agentProfile, setAgentProfile] = useState(() => loadAgentProfile())
   const [role, setRole] = useState(() => loadRole())
   const [showEntry, setShowEntry] = useState(() => loadRole() === null)
@@ -75,6 +111,12 @@ export default function App() {
   const [selectedMandi, setSelectedMandi] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [justPublished, setJustPublished] = useState(null)
+  const [availabilityRequests, setAvailabilityRequests] = useState(() =>
+    loadAvailabilityRequests(),
+  )
+  const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [badgeClearedAt, setBadgeClearedAt] = useState(0)
+  const [prefillVegetableId, setPrefillVegetableId] = useState(null)
   const [textScale, setTextScale] = useState(() => loadTextScale())
   const [highContrast, setHighContrast] = useState(() => loadContrast())
   const [isOnline, setIsOnline] = useState(() =>
@@ -89,6 +131,19 @@ export default function App() {
     return () => {
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
+
+  useEffect(() => {
+    const refresh = () => setAvailabilityRequests(loadAvailabilityRequests())
+    const onStorage = (event) => {
+      if (event.key === AVAILABILITY_KEY) refresh()
+    }
+    window.addEventListener(AVAILABILITY_EVENT, refresh)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener(AVAILABILITY_EVENT, refresh)
+      window.removeEventListener('storage', onStorage)
     }
   }, [])
 
@@ -126,8 +181,85 @@ export default function App() {
     navigateTab(nextRole === 'agent' ? 'post' : 'board')
   }
 
-  const allowedTabs =
-    role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
+  const allMandis = useMemo(
+    () => [...MANDIS, ...customMandis.map((m) => m.name)],
+    [customMandis],
+  )
+  const allVegetables = useMemo(
+    () => [...VEGETABLES, ...customVegetables],
+    [customVegetables],
+  )
+
+  useEffect(() => {
+    setAllowedCatalog({
+      vegetableIds: customVegetables.map((v) => v.id),
+      mandiNames: customMandis.map((m) => m.name),
+    })
+  }, [customMandis, customVegetables])
+
+  const handleAddMandi = (mandi) => {
+    const next = sanitizeCustomMandis([...customMandis, mandi])
+    if (next.length === customMandis.length) return false
+    setCustomMandis(next)
+    saveCustomMandis(next)
+    setAllowedCatalog({
+      vegetableIds: customVegetables.map((v) => v.id),
+      mandiNames: next.map((m) => m.name),
+    })
+    return true
+  }
+
+  const handleAddVegetable = (vegetable) => {
+    const next = sanitizeCustomVegetables([...customVegetables, vegetable])
+    if (next.length === customVegetables.length) return null
+    const added = next[next.length - 1]
+    setCustomVegetables(next)
+    saveCustomVegetables(next)
+    setAllowedCatalog({
+      vegetableIds: next.map((v) => v.id),
+      mandiNames: customMandis.map((m) => m.name),
+    })
+    return added
+  }
+
+  const ensureVegetable = (hindi, english) => {
+    const existing = allVegetables.find(
+      (v) =>
+        v.hindi.toLowerCase() === hindi.toLowerCase() ||
+        v.english.toLowerCase() === english.toLowerCase(),
+    )
+    if (existing) return existing
+    return handleAddVegetable({ hindi, english })
+  }
+
+  const handleSubmitAvailability = (request) => {
+    const vegetable = ensureVegetable(request.vegetableHindi, request.vegetableEnglish)
+    const next = addAvailabilityRequest(availabilityRequests, {
+      ...request,
+      vegetableId: vegetable?.id || null,
+    })
+    setAvailabilityRequests(next)
+  }
+
+  const unseenRequests = availabilityRequests.filter((request) => !request.seen)
+  const badgeCount = unseenRequests.filter(
+    (request) => request.createdAt > badgeClearedAt,
+  ).length
+
+  const handleOpenNotifications = () => {
+    setNotificationsOpen(true)
+    setBadgeClearedAt(Date.now())
+  }
+
+  const handlePostPriceForRequest = (request) => {
+    const vegetable = ensureVegetable(request.vegetableHindi, request.vegetableEnglish)
+    if (vegetable) setPrefillVegetableId(vegetable.id)
+    setAvailabilityRequests(markRequestSeen(availabilityRequests, request.id))
+    setNotificationsOpen(false)
+    navigateTab('post')
+  }
+
+  const allowedTabs = tabsForRole(role)
   const effectiveTab = allowedTabs.includes(activeTab)
     ? activeTab
     : role === 'agent'
@@ -135,7 +267,7 @@ export default function App() {
       : 'board'
 
   const marketAvgChange = useMemo(() => {
-    const latestPerVeg = VEGETABLES.map((veg) => {
+    const latestPerVeg = allVegetables.map((veg) => {
       const vegQuotes = quotes
         .filter((q) => q.vegetableId === veg.id)
         .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
@@ -145,7 +277,7 @@ export default function App() {
     if (latestPerVeg.length === 0) return 0
     const sum = latestPerVeg.reduce((acc, entry) => acc + getChangePercent(entry), 0)
     return Number((sum / latestPerVeg.length).toFixed(1))
-  }, [quotes])
+  }, [quotes, allVegetables])
 
   const hasDemoEntries = useMemo(() => quotes.some((q) => q.isDemo), [quotes])
   const hasUserEdits = useMemo(() => quotes.some((q) => !q.isDemo), [quotes])
@@ -159,7 +291,7 @@ export default function App() {
   const handleSubmitQuote = (submission) => {
     const { nextQuotes } = upsertQuote(quotes, submission)
     setQuotes(nextQuotes)
-    const veg = VEGETABLES.find((v) => v.id === submission.vegetableId)
+    const veg = allVegetables.find((v) => v.id === submission.vegetableId)
     setJustPublished({
       vegLabel: veg ? `${veg.hindi} / ${veg.english}` : submission.vegetableId,
       mandi: submission.mandi,
@@ -231,6 +363,8 @@ export default function App() {
           onTextScale={setTextScale}
           highContrast={highContrast}
           onToggleContrast={() => setHighContrast((v) => !v)}
+          unreadNotifications={badgeCount}
+          onOpenNotifications={handleOpenNotifications}
         />
         <LiveTicker quotes={quotes} />
       </div>
@@ -239,11 +373,24 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         key={effectiveTab}
-        className="screen-enter flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6 focus:outline-none"
+        className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-28' : ''}`}
       >
+        {role === 'agent' && unseenRequests.length > 0 ? (
+          <button
+            type="button"
+            onClick={handleOpenNotifications}
+            className="w-full text-left rounded-[6px] border border-[#E8590C] bg-[#FFF1E6] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          >
+            {t('notif.banner', { count: unreadCount(availabilityRequests) })}
+          </button>
+        ) : null}
+
         {role === 'farmer' && effectiveTab === 'terminal' ? (
+          <Suspense fallback={<ScreenFallback label={t('common.loading')} />}>
           <AgentTerminal
             quotes={quotes}
+            mandis={allMandis}
+            vegetables={allVegetables}
             selectedVegId={selectedVegId}
             onSelectVegId={setSelectedVegId}
             lotQuintals={lotQuintals}
@@ -253,11 +400,14 @@ export default function App() {
             runSignal={terminalRunSignal}
             onOpenBoardForVeg={handleOpenBoardForVeg}
           />
+          </Suspense>
         ) : null}
 
         {role !== 'agent' && effectiveTab === 'board' ? (
           <AajKeBhavBoard
             quotes={quotes}
+            mandis={allMandis}
+            vegetables={allVegetables}
             selectedMandi={selectedMandi}
             onSelectMandi={setSelectedMandi}
             searchQuery={searchQuery}
@@ -265,28 +415,39 @@ export default function App() {
             justPublished={null}
             onDismissPublished={() => setJustPublished(null)}
             onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
+            onSubmitAvailability={role === 'farmer' ? handleSubmitAvailability : undefined}
           />
         ) : null}
 
         {role !== 'agent' && effectiveTab === 'compare' ? (
           <MandiCompare
             quotes={quotes}
+            vegetables={allVegetables}
             onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
           />
         ) : null}
 
         {role === 'farmer' && effectiveTab === 'directory' ? (
+          <Suspense fallback={<ScreenFallback label={t('common.loading')} />}>
           <AgentDirectory
+            mandis={allMandis}
             searchQuery={directorySearchQuery}
             onSearchChange={setDirectorySearchQuery}
             selectedMandi={directoryMandi}
             onSelectMandi={setDirectoryMandi}
           />
+          </Suspense>
         ) : null}
 
         {role === 'agent' && effectiveTab === 'post' ? (
           <BhavDaaloForm
             quotes={quotes}
+            mandis={allMandis}
+            customMandis={customMandis}
+            vegetables={allVegetables}
+            onAddMandi={handleAddMandi}
+            onAddVegetable={handleAddVegetable}
+            prefillVegetableId={prefillVegetableId}
             agentProfile={agentProfile}
             justPublished={justPublished}
             onDismissPublished={() => setJustPublished(null)}
@@ -296,14 +457,28 @@ export default function App() {
         ) : null}
 
         {role === 'agent' && effectiveTab === 'verify' ? (
+          <Suspense fallback={<ScreenFallback label={t('common.loading')} />}>
           <VerifyAgent
+            mandis={allMandis}
             agentProfile={agentProfile}
             onSaveVerifiedAgent={handleSaveVerifiedAgent}
             onClearVerifiedAgent={handleClearVerifiedAgent}
             onGoPost={() => navigateTab('post')}
           />
+          </Suspense>
         ) : null}
       </main>
+
+      {role === 'agent' && notificationsOpen ? (
+        <NotificationsPanel
+          requests={availabilityRequests}
+          onClose={() => setNotificationsOpen(false)}
+          onPostPrice={handlePostPriceForRequest}
+          onMarkSeen={(id) =>
+            setAvailabilityRequests(markRequestSeen(availabilityRequests, id))
+          }
+        />
+      ) : null}
 
       <footer className="border-t border-[#E4E7EC] bg-[#FFFFFF] py-3 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#475467]">
@@ -313,6 +488,7 @@ export default function App() {
       </footer>
 
       {role === 'farmer' ? (
+        <Suspense fallback={null}>
         <VoiceAgent
           quotes={quotes}
           onShowBoard={handleOpenBoardForVeg}
@@ -320,6 +496,7 @@ export default function App() {
           onNavigateTab={navigateTab}
           originId={terminalOriginId}
         />
+        </Suspense>
       ) : null}
     </div>
   )

@@ -1,8 +1,41 @@
 import { DISPATCH_ORIGINS, MANDI_DETAILS, VEGETABLES } from '../data/seedData'
-import { formatChangePct, formatINR, getChangePercent, getMidPrice } from './format'
+import { formatChangePct, formatINR, getChangePercent } from './format'
+import { getQuoteAgeHours, getQuoteModal, getStaleLevel } from './priceTrust'
 
 const MANDI_SHULK_RATE = 0.015
+const COMMISSION_RATE = 0.02
 const HAMALI_PER_QUINTAL = 25
+
+export function getSpoilageRisk(vegetable, distanceKm) {
+  const perishability = Number(vegetable?.perishability ?? 0.5)
+  const distance = Math.max(0, Number(distanceKm) || 0)
+  const spoilagePct = Number(
+    (perishability * Math.min(3, distance / 25)).toFixed(2),
+  )
+  const level = spoilagePct >= 1.6 ? 'high' : spoilagePct >= 0.75 ? 'medium' : 'low'
+  return { perishability, spoilagePct, level }
+}
+
+export function calculateConfidence({ best, runnerUp, now = Date.now() }) {
+  const marginPct = runnerUp?.netRealization
+    ? Math.max(0, ((best.netRealization - runnerUp.netRealization) / runnerUp.netRealization) * 100)
+    : 10
+  const ageHours = getQuoteAgeHours(best.updatedAt, now)
+  const freshness = getStaleLevel(best.updatedAt, now)
+  const freshnessPoints = freshness === 'fresh' ? 15 : freshness === 'stale' ? 8 : 0
+  const verifiedPoints = best.isVerified ? 10 : 0
+  const score = Math.min(
+    98,
+    Math.max(35, Math.round(45 + Math.min(30, marginPct * 4) + freshnessPoints + verifiedPoints)),
+  )
+  return {
+    score,
+    marginPct: Number(marginPct.toFixed(1)),
+    ageHours: Number.isFinite(ageHours) ? Number(ageHours.toFixed(1)) : null,
+    freshness,
+    verified: Boolean(best.isVerified),
+  }
+}
 
 function formatTimeStamp(dateObj) {
   const hh = String(dateObj.getHours()).padStart(2, '0')
@@ -12,8 +45,8 @@ function formatTimeStamp(dateObj) {
   return `${hh}:${mm}:${ss}.${ms}`
 }
 
-export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) {
-  const veg = VEGETABLES.find((v) => v.id === vegetableId) || VEGETABLES[0]
+export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId, priceAdjustments = {}, now = Date.now(), vegetables = VEGETABLES }) {
+  const veg = vegetables.find((v) => v.id === vegetableId) || vegetables[0]
   const origin = DISPATCH_ORIGINS.find((o) => o.id === originId) || DISPATCH_ORIGINS[0]
   const qty = Math.max(1, Math.min(500, Number(lotQuintals) || 25))
 
@@ -21,25 +54,44 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) 
 
   const rows = vegQuotes
     .map((entry) => {
-      const modalPrice = Math.round(getMidPrice(entry.minPrice, entry.maxPrice))
+      const baseModalPrice = getQuoteModal(entry)
+      const priceAdjustment = Math.max(
+        -500,
+        Math.min(500, Number(priceAdjustments[entry.mandi]) || 0),
+      )
+      const modalPrice = Math.max(1, baseModalPrice + priceAdjustment)
       const changePct = getChangePercent(entry)
       const route = origin.routes[entry.mandi] || { distanceKm: 30, freightPerQuintal: 90 }
       const grossValue = modalPrice * qty
       const freightTotal = route.freightPerQuintal * qty
       const hamaliTotal = HAMALI_PER_QUINTAL * qty
       const shulkTotal = Math.round(grossValue * MANDI_SHULK_RATE)
-      const totalDeductions = freightTotal + hamaliTotal + shulkTotal
+      const commissionTotal = Math.round(grossValue * COMMISSION_RATE)
+      const spoilage = getSpoilageRisk(veg, route.distanceKm)
+      const spoilageTotal = Math.round(grossValue * (spoilage.spoilagePct / 100))
+      const totalDeductions =
+        freightTotal + hamaliTotal + shulkTotal + commissionTotal + spoilageTotal
       const logisticsPerQuintal = Math.round(totalDeductions / qty)
       const netRealization = grossValue - totalDeductions
       const netPerQuintal = Math.round(netRealization / qty)
 
       return {
         ...entry,
+        baseModalPrice,
+        priceAdjustment,
         modalPrice,
         changePct,
         distanceKm: route.distanceKm,
         freightPerQuintal: route.freightPerQuintal,
         grossValue,
+        freightTotal,
+        hamaliTotal,
+        shulkTotal,
+        commissionTotal,
+        spoilageTotal,
+        spoilagePct: spoilage.spoilagePct,
+        spoilageRisk: spoilage.level,
+        perishability: spoilage.perishability,
         totalDeductions,
         logisticsPerQuintal,
         netRealization,
@@ -116,14 +168,14 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) 
       time: stepTime(1080),
       type: 'tool_call',
       tag: 'TOOL_CALL',
-      text: `calc_net_realization({ origin: "${origin.id}", quintals: ${qty}, shulkPct: 1.5, hamaliPerQtl: ${HAMALI_PER_QUINTAL} })`,
+      text: `calc_net_realization({ origin: "${origin.id}", quintals: ${qty}, shulkPct: 1.5, commissionPct: 2, hamaliPerQtl: ${HAMALI_PER_QUINTAL}, spoilage: "${best.spoilageRisk}" })`,
     },
     {
       id: 'res-logistics',
       time: stepTime(1310),
       type: 'success',
       tag: 'OK',
-      text: `Freight ${formatINR(minFreight)}–${formatINR(maxFreight)} per quintal + 1.5% mandi shulk deducted across ${rows.length} routes`,
+      text: `Freight ${formatINR(minFreight)}–${formatINR(maxFreight)} per quintal + hamali, 1.5% shulk, 2% commission and spoilage deducted across ${rows.length} routes`,
     },
     {
       id: 'tool-rank',
@@ -151,7 +203,7 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) 
 
   const reasoning =
     profitGain > 0
-      ? `Dispatching ${qty} quintals of ${veg.hindi} (${veg.english}) from ${origin.label} to ${best.mandi} (${bestMeta?.market || best.mandi}) yields a net realization of ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal net). Even after deducting ${formatINR(best.freightPerQuintal)} per quintal freight (${best.distanceKm} km), ₹${HAMALI_PER_QUINTAL} per quintal hamali, and 1.5% mandi shulk, ${best.mandi} outperforms ${baseline.mandi} by ${formatINR(profitGain)} (+${formatINR(gainPerQuintal)} per quintal)${runnerUp ? ` and leads runner-up ${runnerUp.mandi} by ${formatINR(edgeOverSecond)}` : ''}. Wholesale pricing at ${best.mandi} is ${momentumNote}.`
+      ? `Dispatching ${qty} quintals of ${veg.hindi} (${veg.english}) from ${origin.label} to ${best.mandi} (${bestMeta?.market || best.mandi}) yields a net realization of ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal net). Even after deducting ${formatINR(best.freightPerQuintal)} per quintal freight (${best.distanceKm} km), ₹${HAMALI_PER_QUINTAL} per quintal hamali, 1.5% mandi shulk, 2% commission and ${best.spoilagePct}% spoilage risk, ${best.mandi} outperforms ${baseline.mandi} by ${formatINR(profitGain)} (+${formatINR(gainPerQuintal)} per quintal)${runnerUp ? ` and leads runner-up ${runnerUp.mandi} by ${formatINR(edgeOverSecond)}` : ''}. Wholesale pricing at ${best.mandi} is ${momentumNote}.`
       : `All mandis yield comparable net returns for ${qty} quintals of ${veg.hindi} from ${origin.label}. ${best.mandi} leads marginally at ${formatINR(best.netRealization)} (${formatINR(best.netPerQuintal)} per quintal net) with ${best.distanceKm} km haulage.`
 
   return {
@@ -164,6 +216,7 @@ export function analyzeMandiLot({ quotes, vegetableId, lotQuintals, originId }) 
     profitGain,
     gainPerQuintal,
     edgeOverSecond,
+    confidence: calculateConfidence({ best, runnerUp, now }),
     rows: enrichedRows,
     steps,
     reasoning,
