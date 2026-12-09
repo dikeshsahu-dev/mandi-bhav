@@ -42,7 +42,7 @@ export default function MarketStrip({ quotes }) {
   return (
     <section
       aria-label={t('market.index')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] px-3.5 sm:px-4 py-4"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B2A4A] rounded-[3px] px-3.5 sm:px-4 py-4"
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 sm:gap-4 items-center">
         <div className="min-w-0">

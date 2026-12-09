@@ -108,7 +108,7 @@ export default function Header({
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7]">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-[3px] border border-[#E4E7EC] bg-[#F0F9FF]">
             <span data-latin className="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#475467]">
               SABJI INDEX
             </span>
@@ -126,7 +126,7 @@ export default function Header({
             title={t('header.offlineReady')}
           >
             {isOnline ? (
-              <WifiIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
+              <WifiIcon className="w-3.5 h-3.5 text-[#0B2A4A]" />
             ) : (
               <WifiOffIcon className="w-3.5 h-3.5 text-[#B91C1C]" />
             )}
@@ -138,7 +138,7 @@ export default function Header({
               type="button"
               onClick={onOpenNotifications}
               aria-label={`${t('notif.title')}${unreadNotifications ? `: ${unreadNotifications}` : ''}`}
-              className="relative inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-[3px] border border-[#E4E7EC] hover:border-[#0B3D2E] text-[#101828] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="relative inline-flex items-center justify-center min-h-[48px] min-w-[48px] rounded-[3px] border border-[#E4E7EC] hover:border-[#0B2A4A] text-[#101828] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <BellIcon className="w-5 h-5" />
               {unreadNotifications > 0 ? (
@@ -153,7 +153,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => onChangeTab('verify')}
-              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-[11px] font-mono font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <ShieldCheckIcon className="w-3.5 h-3.5" />
               <span>{agentProfile.agentName}</span>
@@ -164,7 +164,7 @@ export default function Header({
             <button
               type="button"
               onClick={onResetDemo}
-              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] hover:border-[#0B3D2E] text-[#101828] text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] hover:border-[#0B2A4A] text-[#101828] text-[11px] font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
               title={t('header.resetDemo')}
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ export default function Header({
       </div>
 
       {/* Utility row */}
-      <div className="bg-[#F7F8F7] border-y border-[#E4E7EC]">
+      <div className="bg-[#F0F9FF] border-y border-[#E4E7EC]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
           <LanguageSelect id="header-language-select" />
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-between sm:justify-start">
@@ -188,7 +188,7 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B2A4A] text-[#101828] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <HelpIcon className="w-4 h-4" />
               {t('common.help')}
@@ -196,7 +196,7 @@ export default function Header({
             <button
               type="button"
               onClick={onChangeRole}
-              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B2A4A] text-[#101828] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('header.changeRole')}
             </button>
@@ -216,13 +216,13 @@ export default function Header({
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex shrink-0 items-center gap-1.5 min-h-[52px] border-b-[3px] whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E] ${
+                className={`inline-flex shrink-0 items-center gap-1.5 min-h-[52px] border-b-[3px] whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2A4A] ${
                   tab.secondary
                     ? 'ms-2 sm:ms-auto px-2.5 text-[12px] font-medium'
                     : 'px-3 sm:px-3.5 text-sm font-semibold'
                 } ${
                   active
-                    ? 'border-[#0B3D2E] text-[#0B3D2E]'
+                    ? 'border-[#0B2A4A] text-[#0B2A4A]'
                     : 'border-transparent text-[#475467] hover:text-[#101828] hover:border-[#E4E7EC]'
                 }`}
               >

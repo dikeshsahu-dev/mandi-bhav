@@ -26,13 +26,13 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
       aria-label={t('notif.title')}
       className="fixed inset-x-3 top-[calc(12px+env(safe-area-inset-top,0px))] sm:inset-x-auto sm:top-20 sm:right-5 sm:w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain z-50 bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] shadow-[0_8px_30px_rgba(16,24,40,0.18)]"
     >
-      <div className="bg-[#0B3D2E] text-white px-4 py-3 flex items-center justify-between gap-2">
+      <div className="bg-[#0B2A4A] text-white px-4 py-3 flex items-center justify-between gap-2">
         <span className="font-semibold text-sm">{t('notif.title')}</span>
         <button
           type="button"
           onClick={onClose}
           aria-label={t('post.cancel')}
-          className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#08203A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
         >
           <CloseIcon className="w-4 h-4" />
         </button>
@@ -49,7 +49,7 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
               className={`rounded-[3px] border px-3 py-3 ${
                 request.seen
                   ? 'border-[#E4E7EC] bg-[#FFFFFF]'
-                  : 'border-[#0B3D2E] bg-[#EEF4F1]'
+                  : 'border-[#0B2A4A] bg-[#E0F2FE]'
               }`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -80,7 +80,7 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
                 <button
                   type="button"
                   onClick={() => onPostPrice(request)}
-                  className="min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                  className="min-h-[48px] px-3 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                 >
                   {t('notif.postPrice')}
                 </button>
@@ -88,7 +88,7 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
                   <button
                     type="button"
                     onClick={() => onMarkSeen(request.id)}
-                    className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                   >
                     {t('notif.markSeen')}
                   </button>

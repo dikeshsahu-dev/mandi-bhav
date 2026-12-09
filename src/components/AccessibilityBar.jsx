@@ -6,7 +6,7 @@ export function LanguageSelect({ id = 'language-select' }) {
   const { language, setLanguage, languages, t } = useLanguage()
   return (
     <div className="inline-flex items-center gap-1.5 flex-1 min-w-0 sm:flex-none">
-      <GlobeIcon className="w-4 h-4 text-[#0B3D2E] shrink-0" />
+      <GlobeIcon className="w-4 h-4 text-[#0B2A4A] shrink-0" />
       <label htmlFor={id} className="sr-only">
         {t('header.language')}
       </label>
@@ -15,7 +15,7 @@ export function LanguageSelect({ id = 'language-select' }) {
         value={language}
         onChange={(e) => setLanguage(e.target.value)}
         aria-label={t('header.language')}
-        className="min-h-[48px] flex-1 min-w-0 sm:flex-none px-2 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus:border-[#0B3D2E]"
+        className="min-h-[48px] flex-1 min-w-0 sm:flex-none px-2 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus:border-[#0B2A4A]"
       >
         {languages.map((lang) => (
           <option key={lang.code} value={lang.code}>
@@ -36,10 +36,10 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
       aria-label={ariaLabel}
       aria-pressed={textScale === value}
       title={ariaLabel}
-      className={`min-w-[48px] min-h-[48px] px-2 rounded-[4px] border font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${textClass} ${
+      className={`min-w-[48px] min-h-[48px] px-2 rounded-[4px] border font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${textClass} ${
         textScale === value
-          ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
-          : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+          ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'
+          : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
       }`}
     >
       <Ltr>{label}</Ltr>
@@ -63,10 +63,10 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
         aria-pressed={highContrast}
         aria-label={t('a11y.contrast')}
         title={t('a11y.contrast')}
-        className={`inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+        className={`inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
           highContrast
             ? 'bg-[#101828] text-white border-[#101828]'
-            : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+            : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
         }`}
       >
         <ContrastIcon className="w-4 h-4" />

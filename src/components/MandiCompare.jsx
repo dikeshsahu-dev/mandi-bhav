@@ -12,10 +12,15 @@ import { ArrowRightIcon } from './Icons'
 import QuoteSource from './QuoteSource'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
+import MandiPicker from './MandiPicker'
+import MissingMandiRequest from './MissingMandiRequest'
+import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 
-export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }) {
+export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal, mandis = [], customMandis = [], onAddMandi, role = 'farmer' }) {
   const { t } = useLanguage()
   const [selectedVegId, setSelectedVegId] = useState(vegetables[0].id)
+  const [showMandiRequest, setShowMandiRequest] = useState(false)
+  const [pickedMandi, setPickedMandi] = useState('')
 
   const selectedVeg = vegetables.find((v) => v.id === selectedVegId) || vegetables[0]
 
@@ -42,7 +47,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">{t('tab.compare')}</span>
-            <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
+            <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B2A4A] mt-1">
               {t('compare.heading')}
             </h2>
             <p className="text-xs text-[#475467] mt-0.5">{t('compare.sub')}</p>
@@ -51,11 +56,32 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
             <button
               type="button"
               onClick={() => onAnalyzeInTerminal(selectedVeg.id)}
-              className="w-full sm:w-auto justify-center min-h-[52px] px-3.5 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="w-full sm:w-auto justify-center min-h-[52px] px-3.5 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <span>{t('compare.simulateProfit')}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
             </button>
+          ) : null}
+        </div>
+
+        <div className="pt-4 space-y-3">
+          <MandiPicker
+            idPrefix="compare-mandi"
+            options={buildRegisteredMandiOptions({ customMandis })}
+            value={pickedMandi}
+            onSelect={(option) => {
+              if (!mandis.some((m) => m.toLowerCase() === option.name.toLowerCase())) {
+                onAddMandi?.({ name: option.name, place: option.district || '' })
+              }
+              setPickedMandi(option.name)
+            }}
+            onMissingMandi={() => setShowMandiRequest((value) => !value)}
+          />
+          {showMandiRequest ? (
+            <MissingMandiRequest
+              defaultRole={role === 'visitor' ? 'visitor' : 'farmer'}
+              idPrefix="compare-mandi-request"
+            />
           ) : null}
         </div>
 
@@ -70,10 +96,10 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                   type="button"
                   onClick={() => setSelectedVegId(veg.id)}
                   aria-pressed={active}
-                  className={`flex items-center justify-between gap-1 min-h-[52px] px-2.5 sm:px-3 rounded-[4px] border text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                  className={`flex items-center justify-between gap-1 min-h-[52px] px-2.5 sm:px-3 rounded-[4px] border text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
                     active
-                      ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
-                      : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+                      ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'
+                      : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
@@ -99,7 +125,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="section-label block">{t('compare.bestRateLabel')}</span>
-              <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1 flex items-center gap-2.5">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B2A4A] mt-1 flex items-center gap-2.5">
                 <VegetableIcon vegetable={selectedVeg} className="w-9 h-9 shrink-0" />
                 <span>
                   {highest.mandi} &middot; {selectedVeg.hindi} / {selectedVeg.english}
@@ -147,7 +173,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
           <div className="overflow-x-auto">
             <table className="sticky-first-col w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] font-mono text-[10px] uppercase tracking-wider text-[#475467]">
+                <tr className="border-b border-[#E4E7EC] bg-[#F0F9FF] font-mono text-[10px] uppercase tracking-wider text-[#475467]">
                   <th className="py-2.5 px-3 sm:px-4 font-semibold">{t('compare.rankMandi')}</th>
                   <th className="py-2.5 px-3 sm:px-4 font-semibold text-right">{t('compare.rangePerQuintal')}</th>
                   <th className="py-2.5 px-3 sm:px-4 font-semibold text-right">{t('compare.modalPerQuintal')}</th>
@@ -171,7 +197,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                   const meta = MANDI_DETAILS[entry.mandi]
                   const heatSpan = highest && lowest ? highest.midPrice - lowest.midPrice : 0
                   const heat = heatSpan > 0 ? (entry.midPrice - lowest.midPrice) / heatSpan : 1
-                  const heatBg = `rgba(11, 61, 46, ${(0.03 + heat * 0.17).toFixed(3)})`
+                  const heatBg = `rgba(14, 165, 233, ${(0.03 + heat * 0.17).toFixed(3)})`
                   const isUp = entry.changePct > 0.04
                   const isDown = entry.changePct < -0.04
 
@@ -180,8 +206,8 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       key={entry.id}
                       className={
                         isHighest
-                          ? 'bg-[#FFFFFF] border-s-4 border-s-[#E8590C]'
-                          : 'bg-[#FFFFFF] hover:bg-[#F7F8F7]'
+                          ? 'bg-[#FFFFFF] border-s-4 border-s-[#F97316]'
+                          : 'bg-[#FFFFFF] hover:bg-[#F0F9FF]'
                       }
                     >
                       <td className="py-3.5 px-3 sm:px-4 font-sans min-w-[132px]">
@@ -193,7 +219,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                             {entry.mandi}
                           </span>
                           {isHighest ? (
-                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] text-[10px] font-semibold uppercase tracking-wider">
+                            <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F97316] text-[#101828] text-[10px] font-semibold uppercase tracking-wider">
                               {t('compare.highestBadge')}
                             </span>
                           ) : null}
@@ -211,7 +237,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                         <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
                       </td>
                       <td
-                        className="py-3.5 px-3 sm:px-4 text-right font-bold text-[#0B3D2E] whitespace-nowrap"
+                        className="py-3.5 px-3 sm:px-4 text-right font-bold text-[#0B2A4A] whitespace-nowrap"
                         style={{ backgroundColor: heatBg }}
                       >
                         <Ltr>{formatINR(entry.midPrice)}</Ltr>

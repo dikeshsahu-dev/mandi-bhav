@@ -235,7 +235,7 @@ export default function AgentTerminal({
               {t('terminal.sub')}
             </p>
             {preferredPlace ? (
-              <p className="text-xs font-medium text-[#0B3D2E] mt-1">
+              <p className="text-xs font-medium text-[#0B2A4A] mt-1">
                 {t('place.originNote', { place: preferredPlace })}
               </p>
             ) : null}
@@ -263,7 +263,7 @@ export default function AgentTerminal({
               id="terminal-veg-select"
               value={selectedVegId}
               onChange={(e) => onSelectVegId(e.target.value)}
-              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
             >
               {vegetables.map((veg) => (
                 <option key={veg.id} value={veg.id}>
@@ -290,10 +290,10 @@ export default function AgentTerminal({
                       onLotQuintalsChange(preset)
                       runAgent(selectedVegId, preset, originId)
                     }}
-                    className={`min-h-[48px] min-w-[48px] px-1.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                    className={`min-h-[48px] min-w-[48px] px-1.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
                       Number(lotQuintals) === preset
-                        ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
-                        : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC] hover:text-[#101828]'
+                        ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'
+                        : 'bg-[#F0F9FF] text-[#475467] border-[#E4E7EC] hover:text-[#101828]'
                     }`}
                   >
                     {preset}
@@ -308,7 +308,7 @@ export default function AgentTerminal({
               max="500"
               value={lotQuintals}
               onChange={(e) => onLotQuintalsChange(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
-              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
             />
           </div>
 
@@ -327,7 +327,7 @@ export default function AgentTerminal({
                 onOriginChange(nextOrigin)
                 runAgent(selectedVegId, lotQuintals, nextOrigin)
               }}
-              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
             >
               {DISPATCH_ORIGINS.map((origin) => (
                 <option key={origin.id} value={origin.id}>
@@ -340,7 +340,7 @@ export default function AgentTerminal({
           <div className="md:col-span-2 flex items-center gap-2">
             <button
               type="submit"
-              className="flex-1 min-h-[52px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
+              className="flex-1 min-h-[52px] px-3 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B2A4A] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
             >
               <PlayIcon className="w-3.5 h-3.5" />
               <span>{t('terminal.runAgent')}</span>
@@ -350,7 +350,7 @@ export default function AgentTerminal({
               onClick={handleClear}
               title={t('terminal.clearLog')}
               aria-label={t('terminal.clearLog')}
-              className="min-h-[48px] min-w-[48px] px-2.5 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E]"
+              className="min-h-[48px] min-w-[48px] px-2.5 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F0F9FF] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B2A4A]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
             </button>
@@ -363,7 +363,7 @@ export default function AgentTerminal({
             <span
               role="status"
               aria-live="polite"
-              className="text-xs font-medium text-[#0B3D2E]"
+              className="text-xs font-medium text-[#0B2A4A]"
             >
               {transport.status === 'loading'
                 ? t('transport.loading')
@@ -389,8 +389,8 @@ export default function AgentTerminal({
           {googleKeySaved ? (
             <p role="status" className="text-xs font-medium text-[#15803D]">{t('transport.keySaved')}</p>
           ) : null}
-          <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F7F8F7]">
-            <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
+          <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F0F9FF]">
+            <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2A4A]">
               {t('transport.googleTitle')}
             </summary>
             <div className="px-3 pb-3 space-y-3">
@@ -407,7 +407,7 @@ export default function AgentTerminal({
                     value={googleKeyInput}
                     onChange={(event) => setGoogleKeyInput(event.target.value)}
                     placeholder={googleKey ? t('gov.keySavedPlaceholder') : t('gov.keyPlaceholder')}
-                    className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                    className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B2A4A]"
                   />
                 </div>
                 <button
@@ -419,7 +419,7 @@ export default function AgentTerminal({
                     setGoogleKeyInput('')
                     setGoogleKeySaved(Boolean(saved))
                   }}
-                  className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                  className="min-h-[48px] px-4 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                 >
                   {t('gov.saveKey')}
                 </button>
@@ -431,7 +431,7 @@ export default function AgentTerminal({
                       setGoogleKey('')
                       setGoogleKeySaved(false)
                     }}
-                    className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                   >
                     {t('gov.removeKey')}
                   </button>
@@ -448,7 +448,7 @@ export default function AgentTerminal({
         <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[3px] flex flex-col min-h-[260px] lg:min-h-[380px]">
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <TerminalIcon className="w-4 h-4 text-[#0B3D2E]" />
+              <TerminalIcon className="w-4 h-4 text-[#0B2A4A]" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 {t('terminal.agentLog')}
               </span>
@@ -566,14 +566,14 @@ export default function AgentTerminal({
               <div className="pt-4 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
                       <span>{t('terminal.recommended')}</span>
                     </div>
-                    <h2 className="font-serif text-[22px] sm:text-3xl font-bold tracking-[-0.025em] text-[#0B3D2E] leading-tight">
+                    <h2 className="font-serif text-[22px] sm:text-3xl font-bold tracking-[-0.025em] text-[#0B2A4A] leading-tight">
                       {t('terminal.sellAt', { mandi: analysisSnapshot.best.mandi })}
                     </h2>
                     <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
-                      <MapPinIcon className="w-3.5 h-3.5 text-[#0B3D2E]" />
+                      <MapPinIcon className="w-3.5 h-3.5 text-[#0B2A4A]" />
                       <span>
                         {bestMeta ? `${bestMeta.market} · ${bestMeta.hindi}` : analysisSnapshot.best.mandi}
                       </span>
@@ -593,10 +593,10 @@ export default function AgentTerminal({
 
 
                 {confidence ? (
-                  <div className="rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7] px-4 py-3">
+                  <div className="rounded-[3px] border border-[#E4E7EC] bg-[#F0F9FF] px-4 py-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="section-label">{t('terminal.confidence')}</span>
-                      <span className="font-mono text-xl font-bold tabular-nums text-[#0B3D2E]">
+                      <span className="font-mono text-xl font-bold tabular-nums text-[#0B2A4A]">
                         <Ltr>{confidence.score}%</Ltr>
                       </span>
                     </div>
@@ -657,7 +657,7 @@ export default function AgentTerminal({
                       }))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 min-h-[48px] px-4 rounded-[3px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                      className="mt-3 min-h-[48px] px-4 rounded-[3px] border border-[#0B2A4A] text-[#0B2A4A] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                     >
                       <ShareIcon className="w-4 h-4" />
                       {t('terminal.shareDecision')}
@@ -678,7 +678,7 @@ export default function AgentTerminal({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${t('transport.directions')}: ${row.mandi}`}
-                        className="min-h-[48px] px-3 rounded-[3px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                        className="min-h-[48px] px-3 rounded-[3px] border border-[#0B2A4A] text-[#0B2A4A] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                       >
                         <MapPinIcon className="w-4 h-4" />
                         <span>{row.mandi}</span>
@@ -706,17 +706,17 @@ export default function AgentTerminal({
                           {' '}
                           &middot; {mandiAgent.place} &middot;{' '}
                         </span>
-                        <span className="font-mono font-bold text-[#0B3D2E] tabular-nums">
+                        <span className="font-mono font-bold text-[#0B2A4A] tabular-nums">
                           <Ltr>{mandiAgent.phone}</Ltr>
                         </span>
-                        <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#F7F8F7] text-[#101828] border border-[#E4E7EC] font-mono font-semibold text-[10px]">
+                        <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#F0F9FF] text-[#101828] border border-[#E4E7EC] font-mono font-semibold text-[10px]">
                           DEMO
                         </span>
                       </div>
                       <a
                         href={`tel:+91${phoneDigits(mandiAgent.phone)}`}
                         aria-label={`${t('directory.call')}: ${mandiAgent.name}, ${mandiAgent.phone}`}
-                        className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                        className="min-h-[48px] px-4 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                       >
                         <PhoneIcon className="w-4 h-4" />
                         <span>{t('directory.call')}</span>
@@ -740,7 +740,7 @@ export default function AgentTerminal({
                   <button
                     type="button"
                     onClick={() => onOpenBoardForVeg(analysisSnapshot.vegetable.hindi)}
-                    className="inline-flex items-center gap-1 min-h-[48px] px-2 font-mono text-[11px] font-semibold text-[#0B3D2E] hover:underline cursor-pointer whitespace-normal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
+                    className="inline-flex items-center gap-1 min-h-[48px] px-2 font-mono text-[11px] font-semibold text-[#0B2A4A] hover:underline cursor-pointer whitespace-normal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[4px]"
                   >
                     <span>{t('terminal.inspectBoard', { code: analysisSnapshot.vegetable.code })}</span><span aria-hidden="true" className="shrink-0">&rarr;</span>
                   </button>
@@ -769,7 +769,7 @@ export default function AgentTerminal({
               <div className="overflow-x-auto">
                 <table className="sticky-first-col w-full min-w-[680px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
+                    <tr className="border-b border-[#E4E7EC] bg-[#F0F9FF] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
                       <th className="py-2.5 px-3 font-semibold text-right">{t('compare.rangePerQuintal')}</th>
                       <th className="py-2.5 px-3 font-semibold text-right">{t('compare.modalPerQuintal')}</th>
@@ -789,8 +789,8 @@ export default function AgentTerminal({
                           style={{ animationDelay: `${rowIndex * 70}ms` }}
                           className={`report-row ${
                             row.isBest
-                              ? 'bg-[#FFF1E6] border-s-4 border-s-[#E8590C]'
-                              : 'bg-[#FFFFFF] hover:bg-[#F7F8F7]'
+                              ? 'bg-[#FFF1E6] border-s-4 border-s-[#F97316]'
+                              : 'bg-[#FFFFFF] hover:bg-[#F0F9FF]'
                           }`}
                         >
                           <td className="py-3 px-3 font-sans">
@@ -799,7 +799,7 @@ export default function AgentTerminal({
                                 {row.mandi}
                               </span>
                               {row.isBest ? (
-                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider">
+                                <span className="px-1.5 py-0.5 rounded-[4px] bg-[#F97316] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider">
                                   {t('compare.highestBadge')}
                                 </span>
                               ) : null}
@@ -836,7 +836,7 @@ export default function AgentTerminal({
                           <td className="py-3 px-3 text-right text-[#475467] whitespace-nowrap">
                             <Ltr>-{formatINR(row.totalDeductions)}</Ltr>
                           </td>
-                          <td className="py-3 px-3 text-right font-bold text-[#0B3D2E] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right font-bold text-[#0B2A4A] whitespace-nowrap">
                             <Ltr>{formatINR(row.netRealization)}</Ltr>
                           </td>
                           <td
@@ -867,7 +867,7 @@ export default function AgentTerminal({
               <div className="overflow-x-auto">
                 <table className="sticky-first-col w-full min-w-[820px] border-collapse text-left">
                   <thead>
-                    <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
+                    <tr className="border-b border-[#E4E7EC] bg-[#F0F9FF] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
                       <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.gross')}</th>
                       <th className="py-2.5 px-3 font-semibold text-right">{t('terminal.freight')}</th>
@@ -890,11 +890,11 @@ export default function AgentTerminal({
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.commissionTotal)}</Ltr></td>
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.spoilageTotal)}</Ltr></td>
                         <td className="py-3 px-3 text-right font-sans">
-                          <span className={`inline-flex px-2 py-1 rounded-[4px] border text-[11px] font-semibold ${row.spoilageRisk === 'high' ? 'border-[#B91C1C] text-[#B91C1C] bg-[#F7F8F7]' : row.spoilageRisk === 'medium' ? 'border-[#93370D] text-[#93370D] bg-[#FFFFFF]' : 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'}`}>
+                          <span className={`inline-flex px-2 py-1 rounded-[4px] border text-[11px] font-semibold ${row.spoilageRisk === 'high' ? 'border-[#B91C1C] text-[#B91C1C] bg-[#F0F9FF]' : row.spoilageRisk === 'medium' ? 'border-[#93370D] text-[#93370D] bg-[#FFFFFF]' : 'border-[#15803D] text-[#15803D] bg-[#F0F9FF]'}`}>
                             {t(`risk.${row.spoilageRisk}`)} <Ltr>({row.spoilagePct}%)</Ltr>
                           </span>
                         </td>
-                        <td className="py-3 px-3 text-right font-bold text-[#0B3D2E]"><Ltr>{formatINR(row.netRealization)}</Ltr></td>
+                        <td className="py-3 px-3 text-right font-bold text-[#0B2A4A]"><Ltr>{formatINR(row.netRealization)}</Ltr></td>
                       </tr>
                     ))}
                   </tbody>
@@ -915,7 +915,7 @@ export default function AgentTerminal({
                       id="what-if-mandi"
                       value={whatIfMandi}
                       onChange={(e) => setWhatIfMandi(e.target.value)}
-                      className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                      className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
                     >
                       {mandis.map((mandi) => (
                         <option key={mandi} value={mandi}>{mandi}</option>
@@ -935,7 +935,7 @@ export default function AgentTerminal({
                       value={whatIfDelta}
                       onChange={(e) => setWhatIfDelta(Number(e.target.value))}
                       aria-valuetext={`${whatIfDelta} rupees per quintal`}
-                      className="w-full min-h-[52px] accent-[#0B3D2E] cursor-pointer touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
+                      className="w-full min-h-[52px] accent-[#0B2A4A] cursor-pointer touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[4px]"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -951,19 +951,19 @@ export default function AgentTerminal({
                         step="50"
                         value={whatIfDelta}
                         onChange={(e) => setWhatIfDelta(Math.max(-500, Math.min(500, Number(e.target.value) || 0)))}
-                        className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                        className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => setWhatIfDelta(0)}
-                      className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                      className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F0F9FF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                     >
                       {t('terminal.whatIfReset')}
                     </button>
                   </div>
                 </div>
-                <p role="status" aria-live="polite" className="text-sm font-semibold text-[#0B3D2E]">
+                <p role="status" aria-live="polite" className="text-sm font-semibold text-[#0B2A4A]">
                   {whatIfResult && whatIfResult.best.mandi !== analysisSnapshot.best.mandi
                     ? t('terminal.whatIfChanged', {
                         old: analysisSnapshot.best.mandi,
@@ -987,7 +987,7 @@ export default function AgentTerminal({
                 setDecisionHistory([])
                 saveDecisionHistory([])
               }}
-              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('terminal.historyClear')}
             </button>

@@ -41,16 +41,16 @@ export default function PriceCard({
   const weekUp = history.length >= 2 ? history[history.length - 1] >= history[0] : !isDown
 
   const badgeTone = isUp
-    ? 'bg-[#F7F8F7] text-[#15803D] border-[#15803D]/30'
+    ? 'bg-[#F0F9FF] text-[#15803D] border-[#15803D]/30'
     : isDown
-      ? 'bg-[#F7F8F7] text-[#B91C1C] border-[#B91C1C]/30'
-      : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC]'
+      ? 'bg-[#F0F9FF] text-[#B91C1C] border-[#B91C1C]/30'
+      : 'bg-[#F0F9FF] text-[#475467] border-[#E4E7EC]'
 
   return (
-    <article className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] border-s-[3px] border-s-[#0B3D2E] p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
+    <article className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] border-s-[3px] border-s-[#0B2A4A] p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[4px] border border-[#E4E7EC] bg-[#F7F8F7] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[4px] border border-[#E4E7EC] bg-[#F0F9FF] flex items-center justify-center shrink-0">
             <VegetableIcon vegetable={vegetable} className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
           <div className="min-w-0">
@@ -64,7 +64,7 @@ export default function PriceCard({
                 <Ltr>{vegetable.code}</Ltr>
               </span>
               <span aria-hidden="true">&middot;</span>
-              <span className="inline-flex items-center gap-1 font-medium text-[#0B3D2E]">
+              <span className="inline-flex items-center gap-1 font-medium text-[#0B2A4A]">
                 <MapPinIcon className="w-3 h-3" />
                 {entry.mandi}
               </span>
@@ -80,7 +80,7 @@ export default function PriceCard({
             aria-pressed={isFavourite}
             aria-label={t(isFavourite ? 'fav.remove' : 'fav.add')}
             title={t(isFavourite ? 'fav.remove' : 'fav.add')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-[#0B3D2E] hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-[#0B2A4A] hover:border-[#0B2A4A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             <StarIcon className="w-5 h-5" filled={isFavourite} />
           </button>
@@ -106,7 +106,7 @@ export default function PriceCard({
             {t('price.todayRange')}
           </span>
           <div className="flex items-baseline gap-1.5 mt-1">
-            <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#0B3D2E] tabular-nums whitespace-nowrap">
+            <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#0B2A4A] tabular-nums whitespace-nowrap">
               <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
             </span>
             <span className="text-[11px] font-medium text-[#475467]">{t('common.perQuintal')}</span>
@@ -120,17 +120,17 @@ export default function PriceCard({
           <div className="mt-2.5 w-full" aria-hidden="true">
             <div className="relative h-[6px] rounded-[2px] bg-[#E4E7EC]">
               <div
-                className="absolute inset-y-0 start-0 rounded-[2px] bg-[#0B3D2E]/25"
+                className="absolute inset-y-0 start-0 rounded-[2px] bg-[#0B2A4A]/25"
                 style={{ width: `${modalPct}%` }}
               />
               <div
-                className="absolute top-1/2 w-[10px] h-[10px] bg-[#0B3D2E] border-2 border-white"
+                className="absolute top-1/2 w-[10px] h-[10px] bg-[#0B2A4A] border-2 border-white"
                 style={{ insetInlineStart: `calc(${modalPct}% - 5px)`, transform: 'translateY(-50%) rotate(45deg)' }}
               />
             </div>
             <div className="flex justify-between font-mono text-[10px] text-[#475467] tabular-nums mt-1">
               <Ltr>{formatINR(entry.minPrice)}</Ltr>
-              <span className="font-bold text-[#0B3D2E]"><Ltr>{formatINR(modalPrice)}</Ltr></span>
+              <span className="font-bold text-[#0B2A4A]"><Ltr>{formatINR(modalPrice)}</Ltr></span>
               <Ltr>{formatINR(entry.maxPrice)}</Ltr>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function PriceCard({
         <QuoteSource entry={entry} />
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto">
-          <span className={`px-1.5 py-0.5 rounded-[4px] border font-mono font-semibold text-[10px] ${entry.source === 'govt' ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]' : entry.isDemo ? 'bg-[#FFFFFF] text-[#475467] border-[#E4E7EC]' : 'bg-[#F7F8F7] text-[#0B3D2E] border-[#0B3D2E]/40'}`}>
+          <span className={`px-1.5 py-0.5 rounded-[4px] border font-mono font-semibold text-[10px] ${entry.source === 'govt' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]' : entry.isDemo ? 'bg-[#FFFFFF] text-[#475467] border-[#E4E7EC]' : 'bg-[#F0F9FF] text-[#0B2A4A] border-[#0B2A4A]/40'}`}>
             {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
           </span>
           <span className="inline-flex items-center gap-1 text-[#475467] font-mono tabular-nums">
@@ -174,7 +174,7 @@ export default function PriceCard({
             rel="noopener noreferrer"
             aria-label={t('board.shareWhatsApp')}
             title={t('board.shareWhatsApp')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#0B3D2E] hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#0B2A4A] hover:border-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             <ShareIcon className="w-4 h-4" />
           </a>
@@ -184,7 +184,7 @@ export default function PriceCard({
               onClick={() => onReportPrice(entry)}
               aria-label={t('board.reportPrice')}
               title={t('board.reportPrice')}
-              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#475467] hover:border-[#B91C1C] hover:text-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#475467] hover:border-[#B91C1C] hover:text-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <FlagIcon className="w-4 h-4" />
             </button>
@@ -193,7 +193,7 @@ export default function PriceCard({
             <button
               type="button"
               onClick={() => onAnalyzeInTerminal(vegetable.id)}
-              className="ms-auto sm:ms-0 inline-flex items-center justify-center gap-0.5 min-h-[48px] px-3 border border-[#0B3D2E]/40 sm:border-0 rounded-[4px] font-mono text-[12px] font-semibold text-[#0B3D2E] hover:underline cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="ms-auto sm:ms-0 inline-flex items-center justify-center gap-0.5 min-h-[48px] px-3 border border-[#0B2A4A]/40 sm:border-0 rounded-[4px] font-mono text-[12px] font-semibold text-[#0B2A4A] hover:underline cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               <span>{t('board.analyze')}</span>
               <ArrowRightIcon className="w-3 h-3" />

@@ -95,31 +95,31 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="section-label block">{t('gov.section')}</span>
-          <h3 className="font-serif text-xl font-bold text-[#0B3D2E] mt-1">{t('gov.title')}</h3>
+          <h3 className="font-serif text-xl font-bold text-[#0B2A4A] mt-1">{t('gov.title')}</h3>
           <p className="text-xs text-[#475467] mt-1 max-w-2xl">{t('gov.sub')}</p>
         </div>
-        <span className="px-2 py-1 rounded-[4px] border border-[#0B3D2E] text-[#0B3D2E] bg-[#F7F8F7] font-mono text-[10px] font-semibold">
+        <span className="px-2 py-1 rounded-[4px] border border-[#0B2A4A] text-[#0B2A4A] bg-[#F0F9FF] font-mono text-[10px] font-semibold">
           AGMARKNET
         </span>
       </div>
 
       {govFilter ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#0B3D2E] border-y border-e border-[#E4E7EC] bg-[#EEF4F1] px-3 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#E0F2FE] px-3 py-2">
           <p className="text-sm font-semibold text-[#101828]">
             {t('cgDir.selectedForGov', { market: govFilter.market, district: govFilter.district })}
           </p>
           <button
             type="button"
             onClick={onClearGovFilter}
-            className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             {t('cgDir.clearFilter')}
           </button>
         </div>
       ) : null}
 
-      <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F7F8F7]">
-        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
+      <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F0F9FF]">
+        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2A4A]">
           {t('gov.stepsTitle')}
         </summary>
         <div className="px-3 pb-3 space-y-3">
@@ -128,7 +128,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
             href="https://data.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B3D2E] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B2A4A] bg-[#FFFFFF] text-sm font-semibold text-[#0B2A4A] hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             {t('gov.getKey')}
           </a>
@@ -144,14 +144,14 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
                 value={keyInput}
                 onChange={(event) => setKeyInput(event.target.value)}
                 placeholder={apiKey ? t('gov.keySavedPlaceholder') : t('gov.keyPlaceholder')}
-                className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]"
+                className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B2A4A]"
               />
             </div>
             <button
               type="button"
               onClick={handleSaveKey}
               disabled={!keyInput.trim()}
-              className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-4 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('gov.saveKey')}
             </button>
@@ -159,7 +159,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
               <button
                 type="button"
                 onClick={handleRemoveKey}
-                className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
               >
                 {t('gov.removeKey')}
               </button>
@@ -173,7 +173,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
           type="button"
           onClick={handleFetch}
           disabled={!apiKey || fetching}
-          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
         >
           {fetching ? t('gov.fetching') : t('gov.fetch')}
         </button>
@@ -186,7 +186,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
         <div className="overflow-x-auto border border-[#E4E7EC] rounded-[3px]">
           <table className="sticky-first-col gov-table w-full min-w-[680px] border-collapse text-left">
             <thead>
-              <tr className="bg-[#0B3D2E] text-white text-[11px] font-mono uppercase">
+              <tr className="bg-[#0B2A4A] text-white text-[11px] font-mono uppercase">
                 <th className="px-3 py-2.5">{t('gov.commodity')}</th>
                 <th className="px-3 py-2.5">{t('gov.market')}</th>
                 <th className="px-3 py-2.5">{t('gov.district')}</th>
@@ -208,14 +208,14 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
                   <td className="px-3 py-3 text-right font-mono tabular-nums">
                     <Ltr>{formatINR(record.minPrice)}–{formatINR(record.maxPrice)}</Ltr>
                   </td>
-                  <td className="px-3 py-3 text-right font-mono font-bold text-[#0B3D2E] tabular-nums">
+                  <td className="px-3 py-3 text-right font-mono font-bold text-[#0B2A4A] tabular-nums">
                     <Ltr>{formatINR(record.modalPrice)}</Ltr>
                   </td>
                   <td className="px-3 py-3 font-mono tabular-nums">
                     <Ltr>{formatDisplayDate(record.arrivalDate)}</Ltr>
                   </td>
                   <td className="px-3 py-3">
-                    <span className="px-2 py-1 rounded-[4px] bg-[#0B3D2E] text-white font-mono text-[10px] font-semibold">
+                    <span className="px-2 py-1 rounded-[4px] bg-[#0B2A4A] text-white font-mono text-[10px] font-semibold">
                       {t('board.sourceGovt')}
                     </span>
                     <span className="block text-[11px] text-[#475467] mt-1">{record.sourceLabel}</span>

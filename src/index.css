@@ -5,11 +5,12 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-page: #F7F8F7;
+    --bg-page: #F0F9FF;
     --surface: #FFFFFF;
     --border-hairline: #E4E7EC;
-    --green-primary: #0B3D2E;
-    --marigold-accent: #E8590C;
+    --navy-primary: #0B2A4A;
+    --sky-secondary: #0EA5E9;
+    --orange-accent: #F97316;
     --text-primary: #101828;
     --text-secondary: #475467;
     --price-up: #15803D;
@@ -30,13 +31,13 @@
 
   body {
     margin: 0;
-    background-color: #F7F8F7;
+    background-color: #F0F9FF;
     color: #101828;
     -webkit-tap-highlight-color: transparent;
   }
 
   :focus-visible {
-    outline: 3px solid #0B3D2E;
+    outline: 3px solid #0B2A4A;
     outline-offset: 2px;
   }
 }
@@ -62,7 +63,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: normal;
-  color: #475467;
+  color: #0369A1;
 }
 
 /* Letter-spacing breaks Devanagari and other Indic script joining, so
@@ -83,7 +84,7 @@ html:not([lang='en']) :where(*):not([data-latin]) {
   left: -9999px;
   top: 0;
   z-index: 50;
-  background: #0B3D2E;
+  background: #0B2A4A;
   color: #FFFFFF;
   padding: 12px 16px;
   font-size: 14px;
@@ -197,13 +198,13 @@ html.high-contrast :focus-visible {
 /* Voice agent listening indicators */
 @keyframes voice-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(232, 89, 12, 0.55);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
   }
   70% {
-    box-shadow: 0 0 0 18px rgba(232, 89, 12, 0);
+    box-shadow: 0 0 0 18px rgba(249, 115, 22, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(232, 89, 12, 0);
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
   }
 }
 
@@ -309,31 +310,31 @@ a:active {
 }
 
 
-/* ---- DigiMandi logo: bars rise once on entry, gentle hover replay ---- */
-.logo-mark .logo-bar {
+/* ---- DigiMandi logo (Option 3): awning drops in, crate rises, veg pops ---- */
+.logo-mark .logo-awning,
+.logo-mark .logo-crate,
+.logo-mark .logo-veg {
   transform-box: fill-box;
-  transform-origin: 50% 100%;
 }
-.logo-mark .logo-sprout {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
+.logo-mark .logo-veg { transform-origin: 50% 100%; }
+@keyframes logo-awning-drop {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-@keyframes logo-bar-rise {
-  from { transform: scaleY(0.15); }
-  to { transform: scaleY(1); }
+@keyframes logo-crate-rise {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-@keyframes logo-sprout-grow {
-  from { opacity: 0; transform: scale(0.4); }
+@keyframes logo-veg-pop {
+  from { opacity: 0; transform: scale(0.5); }
   to { opacity: 1; transform: scale(1); }
 }
-.logo-animate .logo-bar-1 { animation: logo-bar-rise 520ms ease-out both; }
-.logo-animate .logo-bar-2 { animation: logo-bar-rise 520ms ease-out 110ms both; }
-.logo-animate .logo-bar-3 { animation: logo-bar-rise 520ms ease-out 220ms both; }
-.logo-animate .logo-sprout { animation: logo-sprout-grow 420ms ease-out 480ms both; }
-.logo-hover:hover .logo-bar-1 { animation: logo-bar-rise 520ms ease-out both; }
-.logo-hover:hover .logo-bar-2 { animation: logo-bar-rise 520ms ease-out 110ms both; }
-.logo-hover:hover .logo-bar-3 { animation: logo-bar-rise 520ms ease-out 220ms both; }
-.logo-hover:hover .logo-sprout { animation: logo-sprout-grow 420ms ease-out 480ms both; }
+.logo-animate .logo-awning { animation: logo-awning-drop 520ms ease-out both; }
+.logo-animate .logo-crate { animation: logo-crate-rise 520ms ease-out 160ms both; }
+.logo-animate .logo-veg { animation: logo-veg-pop 420ms ease-out 380ms both; }
+.logo-hover:hover .logo-awning { animation: logo-awning-drop 520ms ease-out both; }
+.logo-hover:hover .logo-crate { animation: logo-crate-rise 520ms ease-out 160ms both; }
+.logo-hover:hover .logo-veg { animation: logo-veg-pop 420ms ease-out 380ms both; }
 
 @media (prefers-reduced-motion: reduce) {
   .ticker-track,
@@ -346,10 +347,12 @@ a:active {
   .screen-enter,
   .report-row,
   .success-banner,
-  .logo-animate .logo-bar,
-  .logo-animate .logo-sprout,
-  .logo-hover:hover .logo-bar,
-  .logo-hover:hover .logo-sprout {
+  .logo-animate .logo-awning,
+  .logo-animate .logo-crate,
+  .logo-animate .logo-veg,
+  .logo-hover:hover .logo-awning,
+  .logo-hover:hover .logo-crate,
+  .logo-hover:hover .logo-veg {
     animation: none;
   }
 
@@ -457,8 +460,8 @@ select { max-width: 100%; }
   background-color: #FFFFFF;
   box-shadow: 1px 0 0 #E4E7EC;
 }
-.sticky-first-col thead th:first-child { background-color: #F7F8F7; z-index: 2; }
-.sticky-first-col.gov-table thead th:first-child { background-color: #0B3D2E; }
+.sticky-first-col thead th:first-child { background-color: #F0F9FF; z-index: 2; }
+.sticky-first-col.gov-table thead th:first-child { background-color: #0B2A4A; }
 
 /* Big thumb-friendly range slider */
 input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; }
@@ -468,13 +471,13 @@ input[type='range']::-webkit-slider-runnable-track {
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 30px; height: 30px; margin-top: -11px; border-radius: 50%;
-  background: #0B3D2E; border: 3px solid #FFFFFF;
+  background: #0B2A4A; border: 3px solid #FFFFFF;
   box-shadow: 0 1px 4px rgba(16, 24, 40, 0.35);
 }
 input[type='range']::-moz-range-track { height: 8px; border-radius: 4px; background: #E4E7EC; }
 input[type='range']::-moz-range-thumb {
   width: 24px; height: 24px; border-radius: 50%;
-  background: #0B3D2E; border: 3px solid #FFFFFF;
+  background: #0B2A4A; border: 3px solid #FFFFFF;
   box-shadow: 0 1px 4px rgba(16, 24, 40, 0.35);
 }
 

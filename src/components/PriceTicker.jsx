@@ -59,11 +59,11 @@ export default function PriceTicker({ quotes }) {
 
   return (
     <div
-      className="ticker-container bg-[#052118] text-white border-b border-[#E4E7EC] overflow-hidden select-none"
+      className="ticker-container bg-[#05182B] text-white border-b border-[#E4E7EC] overflow-hidden select-none"
       aria-label={t('ticker.featuredRates')}
     >
       <div className="flex items-stretch">
-        <div className="shrink-0 max-w-[40vw] bg-[#0B3D2E] px-2.5 sm:px-3 py-2 flex items-center gap-2 border-r border-white/15 z-10">
+        <div className="shrink-0 max-w-[40vw] bg-[#0B2A4A] px-2.5 sm:px-3 py-2 flex items-center gap-2 border-r border-white/15 z-10">
           <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
           <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white truncate">
             {t('ticker.featuredRates')}

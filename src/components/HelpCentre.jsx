@@ -46,7 +46,7 @@ export default function HelpCentre({ onClose }) {
         aria-label={t('help.title')}
         className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] shadow-none overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#E4E7EC] bg-[#0B3D2E] text-white">
+        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#E4E7EC] bg-[#0B2A4A] text-white">
           <div className="flex items-start gap-3 min-w-0">
             <span className="shrink-0 rounded-[12px] ring-1 ring-white/30"><LogoMark className="w-10 h-10 block" /></span>
             <div>
@@ -60,7 +60,7 @@ export default function HelpCentre({ onClose }) {
             type="button"
             onClick={onClose}
             aria-label={t('common.close')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-white/30 hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-white/30 hover:bg-[#08203A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <CloseIcon className="w-5 h-5" />
           </button>
@@ -70,7 +70,7 @@ export default function HelpCentre({ onClose }) {
           <div className="divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
             {FAQS.map(([questionKey, answerKey]) => (
               <details key={questionKey} className="group bg-[#FFFFFF]">
-                <summary className="min-h-[48px] px-4 py-3 font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
+                <summary className="min-h-[48px] px-4 py-3 font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2A4A]">
                   {t(questionKey)}
                 </summary>
                 <p className="px-4 pb-4 text-sm leading-relaxed text-[#475467]">{t(answerKey)}</p>
@@ -79,7 +79,7 @@ export default function HelpCentre({ onClose }) {
           </div>
 
           <div>
-            <h3 className="font-serif text-lg font-bold text-[#0B3D2E]">{t('help.officialLinks')}</h3>
+            <h3 className="font-serif text-lg font-bold text-[#0B2A4A]">{t('help.officialLinks')}</h3>
             <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
               {OFFICIAL_LINKS.map(([href, labelKey]) => (
                 <li key={href}>
@@ -87,7 +87,7 @@ export default function HelpCentre({ onClose }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] flex items-center px-3 rounded-[4px] border border-[#E4E7EC] bg-[#F7F8F7] text-sm font-medium text-[#0B3D2E] hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="min-h-[48px] flex items-center px-3 rounded-[4px] border border-[#E4E7EC] bg-[#F0F9FF] text-sm font-medium text-[#0B2A4A] hover:border-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
                   >
                     {t(labelKey)}
                   </a>

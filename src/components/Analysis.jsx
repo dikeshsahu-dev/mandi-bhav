@@ -12,7 +12,7 @@ import { formatChangePct, formatINR } from '../utils/format'
 import Ltr from './Ltr'
 import VegetableIcon from './VegetableIcon'
 
-const SERIES_COLORS = ['#0B3D2E', '#175CD3', '#6941C6', '#027A48', '#B42318', '#93370D']
+const SERIES_COLORS = ['#0B2A4A', '#0EA5E9', '#6941C6', '#027A48', '#B42318', '#93370D']
 
 const LOCALES = {
   hi: 'hi-IN', en: 'en-IN', cg: 'hi-IN', mr: 'mr-IN', or: 'or-IN', bn: 'bn-IN',
@@ -146,7 +146,7 @@ function BarChart({ bars, ariaLabel, highestLabel }) {
                 width={barWidth}
                 height={height - pad.bottom - y(bar.modal)}
                 rx="4"
-                fill={isHighest ? '#E8590C' : '#0B3D2E'}
+                fill={isHighest ? '#F97316' : '#0B2A4A'}
                 opacity={isHighest ? 1 : 0.82}
               />
               <text x={cx} y={y(bar.modal) - 8} textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#101828" fontFamily="IBM Plex Mono, monospace">
@@ -192,16 +192,16 @@ function SeasonalChart({ data, currentMonth, language, t, ariaLabel }) {
             </text>
           </g>
         ))}
-        <polygon points={area} fill="#0B3D2E" opacity="0.08" />
-        <polyline points={line} fill="none" stroke="#0B3D2E" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+        <polygon points={area} fill="#0B2A4A" opacity="0.08" />
+        <polyline points={line} fill="none" stroke="#0B2A4A" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         {data.map((d) => (
           <g key={d.month}>
             <circle
               cx={x(d.month)}
               cy={y(d.index)}
               r={d.month === currentMonth ? 6 : 3.5}
-              fill={d.month === currentMonth ? '#0B3D2E' : '#FFFFFF'}
-              stroke={d.month === currentMonth ? '#101828' : '#0B3D2E'}
+              fill={d.month === currentMonth ? '#0B2A4A' : '#FFFFFF'}
+              stroke={d.month === currentMonth ? '#101828' : '#0B2A4A'}
               strokeWidth="2"
             />
             {d.month % 2 === 0 || d.month === currentMonth ? (
@@ -279,17 +279,17 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       : Array.from({ length: 7 }, (_, i) => dayLabel(6 - i))
 
   const selectClass =
-    'min-h-[52px] w-full rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] px-3 text-base sm:text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]'
+    'min-h-[52px] w-full rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] px-3 text-base sm:text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]'
 
   return (
     <section aria-label={t('tab.analysis')} className="space-y-4">
       <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
         <span className="section-label block">{t('tab.analysis')}</span>
-        <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
+        <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B2A4A] mt-1">
           {t('analysis.heading')}
         </h2>
         <p className="text-sm text-[#475467] mt-1">{t('analysis.sub')}</p>
-        <p className="mt-3 rounded-[4px] border-s-4 border-s-[#0B3D2E] border-y border-e border-[#E4E7EC] bg-[#F7F8F7] px-3 py-2 text-xs font-medium text-[#101828]">
+        <p className="mt-3 rounded-[4px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#F0F9FF] px-3 py-2 text-xs font-medium text-[#101828]">
           {t('analysis.demoNote')}
         </p>
 
@@ -344,10 +344,10 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                   type="button"
                   aria-pressed={period === option.id}
                   onClick={() => setPeriod(option.id)}
-                  className={`min-h-[48px] px-2 rounded-[4px] border text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                  className={`min-h-[48px] px-2 rounded-[4px] border text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
                     period === option.id
-                      ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
-                      : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+                      ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'
+                      : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
                   {option.label}
@@ -386,7 +386,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.trendTitle')}</h3>
+            <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.trendTitle')}</h3>
             <p className="text-xs text-[#475467] mt-0.5">
               {period === 'season' ? t('analysis.trendSubSeason') : t('analysis.trendSub7')}
               {' · '}
@@ -397,7 +397,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             type="button"
             aria-expanded={showTable}
             onClick={() => setShowTable((v) => !v)}
-            className="min-h-[48px] px-3.5 rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7] hover:border-[#0B3D2E] text-sm font-semibold text-[#101828] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="min-h-[48px] px-3.5 rounded-[3px] border border-[#E4E7EC] bg-[#F0F9FF] hover:border-[#0B2A4A] text-sm font-semibold text-[#101828] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             {showTable ? t('analysis.hideTable') : t('analysis.showTable')}
           </button>
@@ -427,7 +427,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             />
           </>
         ) : (
-          <div className="mt-4 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] px-4 py-6 text-center">
+          <div className="mt-4 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] px-4 py-6 text-center">
             <p className="text-sm font-semibold text-[#101828]">{t('analysis.noData')}</p>
             <p className="text-xs text-[#475467] mt-1">{t('analysis.noDataSub')}</p>
           </div>
@@ -437,7 +437,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           <div className="mt-4 overflow-x-auto">
             <table className="sticky-first-col w-full min-w-[480px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-xs text-[#475467]">
+                <tr className="border-b border-[#E4E7EC] bg-[#F0F9FF] text-xs text-[#475467]">
                   <th className="py-2.5 px-3 font-semibold">{t('analysis.tablePeriod')}</th>
                   {trend.map((series) => (
                     <th key={series.mandi} className="py-2.5 px-3 font-semibold text-right">
@@ -467,7 +467,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
-          <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.barTitle')}</h3>
+          <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.barTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{vegName}</p>
           {bars.length > 0 ? (
             <BarChart
@@ -481,7 +481,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
         </div>
 
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
-          <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.seasonTitle')}</h3>
+          <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.seasonTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{t('analysis.seasonSub')}</p>
           <SeasonalChart
             data={seasonal}
@@ -498,14 +498,14 @@ export default function Analysis({ quotes, mandis, vegetables }) {
             <div className="mt-3 overflow-x-auto">
               <table className="sticky-first-col w-full min-w-[360px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-xs text-[#475467]">
+                  <tr className="border-b border-[#E4E7EC] bg-[#F0F9FF] text-xs text-[#475467]">
                     <th className="py-2 px-3 font-semibold">{t('analysis.tablePeriod')}</th>
                     <th className="py-2 px-3 font-semibold text-right">{t('analysis.tableIndex')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E4E7EC] font-mono tabular-nums">
                   {seasonal.map((row) => (
-                    <tr key={row.month} className={row.month === currentMonth ? 'bg-[#EEF4F1]' : undefined}>
+                    <tr key={row.month} className={row.month === currentMonth ? 'bg-[#E0F2FE]' : undefined}>
                       <td className="py-1.5 px-3 font-sans font-medium text-[#101828]">
                         {monthName(language, row.month, 'long')}
                       </td>
@@ -523,27 +523,27 @@ export default function Analysis({ quotes, mandis, vegetables }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
-          <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.guidanceTitle')}</h3>
+          <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.guidanceTitle')}</h3>
           <p className="mt-2 text-sm text-[#101828]">
             {t('analysis.guidanceBody', { veg: vegName, sow: sowList, sell: sellList })}
           </p>
           <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] p-3">
+            <div className="rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] p-3">
               <span className="section-label block">{t('analysis.sowMonths')}</span>
               <p className="mt-1 text-sm font-semibold text-[#101828]">{sowList}</p>
             </div>
-            <div className="rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] p-3">
+            <div className="rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] p-3">
               <span className="section-label block">{t('analysis.sellMonths')}</span>
               <p className="mt-1 text-sm font-semibold text-[#101828]">{sellList}</p>
             </div>
           </div>
-          <p className="mt-4 rounded-[4px] border-s-4 border-s-[#0B3D2E] bg-[#F7F8F7] px-3 py-2.5 text-sm font-semibold text-[#101828]">
+          <p className="mt-4 rounded-[4px] border-s-4 border-s-[#0B2A4A] bg-[#F0F9FF] px-3 py-2.5 text-sm font-semibold text-[#101828]">
             {fitText}
           </p>
         </div>
 
         <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
-          <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.recommendTitle')}</h3>
+          <h3 className="font-serif text-xl font-bold text-[#0B2A4A]">{t('analysis.recommendTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{t('analysis.recommendSub')}</p>
           <ol className="mt-4 space-y-3">
             {recommendations.map((row, i) => (
@@ -557,7 +557,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                     <button
                       type="button"
                       onClick={() => setVegId(row.vegetable.id)}
-                      className="text-sm font-semibold text-[#0B3D2E] underline-offset-2 hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[2px]"
+                      className="text-sm font-semibold text-[#0B2A4A] underline-offset-2 hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[2px]"
                     >
                       {row.vegetable.hindi} / {row.vegetable.english}
                     </button>
@@ -573,7 +573,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
                     aria-label={`${t('analysis.score')} ${row.score}`}
                   >
                     <div
-                      className="h-full rounded-[2px] bg-[#0B3D2E]"
+                      className="h-full rounded-[2px] bg-[#0B2A4A]"
                       style={{ width: `${row.score}%` }}
                     />
                   </div>

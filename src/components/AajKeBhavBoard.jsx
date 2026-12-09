@@ -14,6 +14,9 @@ import {
   toggleFavourite,
 } from '../utils/productTools'
 import MarketStrip from './MarketStrip'
+import MandiPicker from './MandiPicker'
+import MissingMandiRequest from './MissingMandiRequest'
+import { buildRegisteredMandiOptions } from '../utils/mandiOptions'
 import PriceCard from './PriceCard'
 
 const GovDataPanel = lazy(() => import('./GovDataPanel'))
@@ -33,6 +36,7 @@ export default function AajKeBhavBoard({
   preferredPlace,
   onPreferredPlaceChange,
   onAddMandi,
+  customMandis = [],
 }) {
   const { t } = useLanguage()
   const [favourites, setFavourites] = useState(() => loadFavourites())
@@ -40,6 +44,7 @@ export default function AajKeBhavBoard({
   const [reports, setReports] = useState(() => loadSuspiciousReports())
   const [reportedQuoteId, setReportedQuoteId] = useState(null)
   const [govFilter, setGovFilter] = useState(null)
+  const [showMandiRequest, setShowMandiRequest] = useState(false)
 
   const handleShowGovPrices = (entry) => {
     setGovFilter({ market: entry.market, district: entry.district, nonce: Date.now() })
@@ -129,6 +134,7 @@ export default function AajKeBhavBoard({
           existingMandis={mandis}
           onAddMandi={onAddMandi}
           onShowGovPrices={handleShowGovPrices}
+          role={role}
         />
       </Suspense>
 
@@ -140,7 +146,7 @@ export default function AajKeBhavBoard({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">{t('tab.board')}</span>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B2A4A] mt-1">
               {t('board.heading')}
             </h2>
             <p className="text-xs text-[#475467] mt-0.5">
@@ -149,7 +155,7 @@ export default function AajKeBhavBoard({
                 : t('board.subMandi', { mandi: selectedMandi })}
             </p>
           </div>
-          <span className="font-mono text-xs font-semibold text-[#0B3D2E] bg-[#F7F8F7] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
+          <span className="font-mono text-xs font-semibold text-[#0B2A4A] bg-[#F0F9FF] border border-[#E4E7EC] px-2.5 py-1 rounded-[4px] tabular-nums self-start md:self-auto">
             <Ltr>{cards.length}/{vegetables.length}</Ltr> {t('board.commodities')}
           </span>
         </div>
@@ -166,7 +172,7 @@ export default function AajKeBhavBoard({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('board.searchPlaceholder')}
-              className="w-full min-h-[52px] pl-9 pr-12 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
+              className="w-full min-h-[52px] pl-9 pr-12 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF] transition-colors"
             />
             {searchQuery ? (
               <button
@@ -195,10 +201,10 @@ export default function AajKeBhavBoard({
                   key={mandi}
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
-                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] ${
                     active
-                      ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
-                      : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
+                      ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]'
+                      : 'bg-[#F0F9FF] text-[#101828] border-[#E4E7EC] hover:border-[#0B2A4A]'
                   }`}
                 >
                   {mandi === 'All' ? t('board.allMandis') : mandi}
@@ -206,6 +212,27 @@ export default function AajKeBhavBoard({
               )
             })}
           </div>
+        </div>
+
+        <div className="pt-3 mt-1 border-t border-[#E4E7EC] space-y-3">
+          <MandiPicker
+            idPrefix="board-mandi"
+            options={buildRegisteredMandiOptions({ customMandis })}
+            value={selectedMandi === 'All' ? '' : selectedMandi}
+            onSelect={(option) => {
+              if (!mandis.some((m) => m.toLowerCase() === option.name.toLowerCase())) {
+                onAddMandi?.({ name: option.name, place: option.district || '' })
+              }
+              onSelectMandi(option.name)
+            }}
+            onMissingMandi={() => setShowMandiRequest((value) => !value)}
+          />
+          {showMandiRequest ? (
+            <MissingMandiRequest
+              defaultRole={role === 'agent' ? 'agent' : role === 'visitor' ? 'visitor' : 'farmer'}
+              idPrefix="board-mandi-request"
+            />
+          ) : null}
         </div>
       </div>
 
@@ -225,7 +252,7 @@ export default function AajKeBhavBoard({
                 onSearchChange('')
                 setFavouritesOnly(false)
               }}
-              className="inline-flex items-center min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="inline-flex items-center min-h-[48px] px-4 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('board.showAll')}
             </button>

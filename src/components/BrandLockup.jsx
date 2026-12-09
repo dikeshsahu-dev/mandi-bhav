@@ -23,7 +23,7 @@ export default function BrandLockup({
 }) {
   const { t } = useLanguage()
   const s = SIZES[size] || SIZES.md
-  const nameColor = dark ? 'text-white' : 'text-[#0B3D2E]'
+  const nameColor = dark ? 'text-white' : 'text-[#0B2A4A]'
   const taglineColor = dark ? 'text-white/80' : 'text-[#475467]'
 
   if (variant === 'mark') {
@@ -41,7 +41,7 @@ export default function BrandLockup({
             {t('brand.name')}
           </span>
           <span className={`block ${s.tagline} ${taglineColor} mt-2 font-medium`}>
-            <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B3D2E]'}`}>
+            <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B2A4A]'}`}>
               {t('brand.tagline')}
             </span>
             {edition ? <span> &middot; {edition}</span> : null}
@@ -65,7 +65,7 @@ export default function BrandLockup({
           {t('brand.name')}
         </span>
         <span className={`block ${s.tagline} ${taglineColor} mt-1.5 font-medium`}>
-          <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B3D2E]'}`}>
+          <span className={`font-semibold ${dark ? 'text-white' : 'text-[#0B2A4A]'}`}>
             {t('brand.tagline')}
           </span>
           {edition ? <span> &middot; {edition}</span> : null}

@@ -392,7 +392,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell-enter min-h-screen bg-[#F7F8F7] text-[#101828] flex flex-col">
+    <div className="app-shell-enter min-h-screen bg-[#F0F9FF] text-[#101828] flex flex-col">
       <a href="#main-content" className="skip-link">
         {t('header.skipToContent')}
       </a>
@@ -426,7 +426,7 @@ export default function App() {
         className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
         {/* Print rate-sheet header (screen-hidden) */}
-        <div className="hidden print:flex items-center justify-between border-b-2 border-[#0B3D2E] pb-2 mb-2">
+        <div className="hidden print:flex items-center justify-between border-b-2 border-[#0B2A4A] pb-2 mb-2">
           <BrandLockup variant="horizontal" size="sm" />
           <span className="font-mono text-[11px] text-[#475467]">Bhilai &middot; Durg &middot; Raipur</span>
         </div>
@@ -444,7 +444,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleOpenNotifications}
-            className="w-full text-left rounded-[3px] border-s-4 border-s-[#0B3D2E] border-y border-e border-[#E4E7EC] bg-[#EEF4F1] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            className="w-full text-left rounded-[3px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#E0F2FE] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
           >
             {t('notif.banner', { count: unreadCount(availabilityRequests) })}
           </button>
@@ -484,6 +484,7 @@ export default function App() {
             preferredPlace={preferredPlace}
             onPreferredPlaceChange={(place) => setPreferredPlace(savePreferredPlace(place))}
             onAddMandi={handleAddMandi}
+            customMandis={customMandis}
           />
         ) : null}
 
@@ -492,6 +493,10 @@ export default function App() {
             quotes={quotes}
             vegetables={allVegetables}
             onAnalyzeInTerminal={role === 'farmer' ? handleAnalyzeInTerminal : undefined}
+            mandis={allMandis}
+            customMandis={customMandis}
+            onAddMandi={handleAddMandi}
+            role={role}
           />
         ) : null}
 
@@ -510,6 +515,8 @@ export default function App() {
             selectedMandi={directoryMandi}
             onSelectMandi={setDirectoryMandi}
             preferredPlace={preferredPlace}
+            customMandis={customMandis}
+            onAddMandi={handleAddMandi}
           />
           </Suspense>
         ) : null}
@@ -562,7 +569,7 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="border-t-[3px] border-t-[#0B3D2E] bg-[#FFFFFF] px-3 sm:px-6 print:hidden">
+      <footer className="border-t-[3px] border-t-[#0B2A4A] bg-[#FFFFFF] px-3 sm:px-6 print:hidden">
         <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-xs text-[#475467] pb-[calc(24px+env(safe-area-inset-bottom,0px))]">
           <div>
             <BrandLockup variant="horizontal" size="sm" />
@@ -582,7 +589,7 @@ export default function App() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center min-h-[48px] font-medium text-[#0B3D2E] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[3px]"
+                className="inline-flex items-center min-h-[48px] font-medium text-[#0B2A4A] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A] rounded-[3px]"
               >
                 {name}
               </a>
@@ -592,7 +599,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setHelpOpen(true)}
-              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B2A4A] hover:border-[#0B2A4A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
             >
               {t('common.help')}
             </button>
