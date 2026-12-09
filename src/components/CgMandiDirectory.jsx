@@ -126,14 +126,14 @@ export default function CgMandiDirectory({
           {t('cgDir.noResults')}
         </p>
       ) : (
-        <ul className="divide-y divide-[#DDDDDD] border border-[#DDDDDD] rounded-lg max-h-[520px] overflow-y-auto">
+        <ul className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-2 max-h-[560px] overflow-y-auto pe-1">
           {results.map((entry) => {
             const alreadyAdded =
               existing.has(entry.market.toLowerCase()) || justAdded === entry.market
             return (
               <li
                 key={`${entry.district}-${entry.market}`}
-                className="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 bg-[#FFFFFF]"
+                className="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2.5 bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg min-w-0"
               >
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold text-[#1A1A1A]">{mandiName(entry.market, language, t)}</p>

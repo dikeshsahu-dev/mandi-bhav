@@ -293,7 +293,7 @@ export default function AajKeBhavBoard({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 print-board">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 min-[1600px]:grid-cols-4 gap-3 sm:gap-4 print-board">
           {cards.map(({ vegetable, entry }) => (
             <PriceCard
               key={entry.id}

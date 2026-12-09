@@ -19,7 +19,7 @@ export default function RoleEntry({
     <div className="app-shell-enter min-h-screen bg-[#FFFFFF] text-[#1A1A1A] flex flex-col">
       <header className="bg-[#FFFFFF] text-[#1A1A1A]">
         <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
-          <div className="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
+          <div className="app-container py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
             <span className="font-mono tabular-nums">
               <Ltr>{formatDateDMY()}</Ltr>
               <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
@@ -33,11 +33,11 @@ export default function RoleEntry({
             </span>
           </div>
         </div>
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 pb-4">
+        <div className="app-container pt-4 sm:pt-5 pb-4">
           <BrandLockup variant="stacked" size="lg" animate edition={t('brand.edition')} />
         </div>
         <div className="bg-[#EAF6FD] border-y border-[#DDDDDD]">
-          <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="app-container py-2 flex flex-wrap items-center justify-between gap-2">
             <LanguageSelect id="entry-language-select" />
             <AccessibilityControls
               textScale={textScale}
@@ -50,7 +50,7 @@ export default function RoleEntry({
         <div className="double-rule" aria-hidden="true" />
       </header>
 
-      <main className="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-12">
+      <main className="flex-1 w-full app-container py-6 sm:py-12">
         <div className="entry-rise mb-6 sm:mb-8">
           <PriceNotice variant="entry" />
         </div>

@@ -75,7 +75,7 @@ export default function Header({
     <header className="bg-[#FFFFFF] text-[#1A1A1A]">
       {/* iGOD top line: date, edition, role/source */}
       <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
+        <div className="app-container py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
           <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
             <span className="font-mono tabular-nums whitespace-nowrap">
               <Ltr>{todayLabel}</Ltr>
@@ -99,7 +99,7 @@ export default function Header({
       </div>
 
       {/* Masthead nameplate */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+      <div className="app-container pt-3 sm:pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
           <h1 className="sr-only">
             {t('brand.name')} — {t('brand.tagline')}
@@ -173,7 +173,7 @@ export default function Header({
 
       {/* Utility row */}
       <div className="bg-[#EAF6FD] border-y border-[#DDDDDD]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="app-container py-2 flex flex-wrap items-center justify-between gap-2">
           <LanguageSelect id="header-language-select" />
           <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-between sm:justify-start">
             <AccessibilityControls
@@ -203,7 +203,7 @@ export default function Header({
 
       {/* Pill navigation tabs */}
       <nav aria-label={t('header.navLabel')} className="bg-[#FFFFFF]">
-        <div ref={tabBarRef} className="tab-scroll scroll-affordance max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto">
+        <div ref={tabBarRef} className="tab-scroll scroll-affordance app-container py-2 flex items-center gap-2 overflow-x-auto">
           {tabs.map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id

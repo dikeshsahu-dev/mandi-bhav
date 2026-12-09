@@ -85,7 +85,7 @@ export default function PolicyModal({ policy, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t(`policy.${policy}`)}
-        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg overflow-hidden"
+        className="w-[min(96vw,64rem)] mx-auto bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg overflow-hidden"
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 bg-[#147CBD] text-white">
           <div className="flex items-start gap-3 min-w-0">

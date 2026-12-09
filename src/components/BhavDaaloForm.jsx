@@ -200,7 +200,7 @@ export default function BhavDaaloForm({
   }
 
   return (
-    <section aria-label={t('post.heading')} className="max-w-2xl mx-auto space-y-4">
+    <section aria-label={t('post.heading')} className="w-full max-w-5xl mx-auto space-y-4">
       <div className="bg-[#FFFFFF] border border-[#DDDDDD] rounded-lg p-3.5 sm:p-5">
         <span className="section-label block">{t('tab.post')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#1A1A1A] mt-1">

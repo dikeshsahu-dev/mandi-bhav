@@ -64,7 +64,7 @@ function LineChart({ series, xLabels, ariaLabel, showBand }) {
     <div dir="ltr" className="w-full">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full max-w-[720px] mx-auto h-auto"
+        className="w-full h-auto"
         role="img"
         aria-label={ariaLabel}
       >
@@ -127,7 +127,7 @@ function BarChart({ bars, ariaLabel, highestLabel, language, t }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => max * ratio)
   return (
     <div dir="ltr" className="w-full">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-[720px] mx-auto h-auto" role="img" aria-label={ariaLabel}>
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label={ariaLabel}>
         {ticks.map((tick) => (
           <g key={tick}>
             <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke="#DDDDDD" />
@@ -184,7 +184,7 @@ function SeasonalChart({ data, currentMonth, language, t, ariaLabel }) {
   const area = `${pad.left},${height - pad.bottom} ${line} ${width - pad.right},${height - pad.bottom}`
   return (
     <div dir="ltr" className="w-full">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-[720px] mx-auto h-auto" role="img" aria-label={ariaLabel}>
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label={ariaLabel}>
         {[0.8, 0.9, 1.0, 1.1, 1.2, 1.3].filter((v) => v >= min && v <= max).map((tick) => (
           <g key={tick}>
             <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke={tick === 1 ? '#98A2B3' : '#DDDDDD'} strokeDasharray={tick === 1 ? '5 4' : undefined} />

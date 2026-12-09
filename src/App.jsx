@@ -430,7 +430,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         key={effectiveTab}
-        className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
+        className={`screen-enter flex-1 w-full app-container py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
         {/* Print rate-sheet header (screen-hidden) */}
         <div className="hidden print:flex items-center justify-between border-b-2 border-[#5B9CC4] pb-2 mb-2">
@@ -577,7 +577,7 @@ export default function App() {
       ) : null}
 
       <footer className="site-footer w-full max-w-full overflow-x-clip bg-[#263645] text-white print:hidden">
-        <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 py-7 sm:py-8 grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 text-[13px] sm:text-sm leading-relaxed [&>*]:min-w-0 [&>*]:max-w-full">
+        <div className="app-container w-full min-w-0 py-7 sm:py-8 grid grid-cols-1 min-[560px]:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 text-[13px] sm:text-sm leading-relaxed [&>*]:min-w-0 [&>*]:max-w-full">
           <div>
             <div className="bg-white rounded-lg px-3 py-2 inline-block max-w-full">
               <BrandLockup variant="horizontal" size="sm" />
@@ -716,7 +716,7 @@ export default function App() {
         </div>
 
         {footerRequestOpen ? (
-          <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 pb-6 [&>*]:min-w-0 [&>*]:max-w-full">
+          <div className="app-container w-full min-w-0 pb-6 [&>*]:min-w-0 [&>*]:max-w-full">
             <MissingMandiRequest
               defaultRole={role === 'agent' ? 'agent' : role === 'visitor' ? 'visitor' : 'farmer'}
               idPrefix="footer-mandi-request"
@@ -725,7 +725,7 @@ export default function App() {
         ) : null}
 
         <div className="border-t border-white/25">
-          <div className="max-w-7xl w-full min-w-0 mx-auto px-4 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs leading-relaxed text-[#D6EEFA] [&>*]:min-w-0 [&>*]:max-w-full [&>*]:[overflow-wrap:anywhere]">
+          <div className="app-container w-full min-w-0 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-x-5 gap-y-1.5 text-[11px] sm:text-xs leading-relaxed text-[#D6EEFA] [&>*]:min-w-0 [&>*]:max-w-full [&>*]:[overflow-wrap:anywhere]">
             <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
             <span>{t('notice.short')}</span>
             <span className="inline-flex flex-wrap items-baseline gap-x-1">
