@@ -16,7 +16,6 @@ export default function CgMandiDirectory({
   preferredPlace,
   existingMandis = [],
   onAddMandi,
-  onShowGovPrices,
   role = 'farmer',
 }) {
   const { t, language } = useLanguage()
@@ -170,13 +169,6 @@ export default function CgMandiDirectory({
                   >
                     {t('transport.directions')}
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => onShowGovPrices?.(entry)}
-                    className="inline-flex flex-1 min-w-[132px] items-center justify-center text-center whitespace-normal min-h-[48px] px-3 py-2 rounded-full bg-[#147CBD] hover:bg-[#0B5F94] text-white border border-[#5B9CC4] text-xs font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147CBD]"
-                  >
-                    {t('cgDir.govPrices')}
-                  </button>
                   {onAddMandi ? (
                     <button
                       type="button"

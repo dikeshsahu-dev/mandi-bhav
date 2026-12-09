@@ -22,7 +22,6 @@ import { mandiName, matchesVegetableSearch, vegName } from '../utils/localizedNa
 import MandiSearchBar from './MandiSearchBar'
 import { getQuoteModal } from '../utils/priceTrust'
 
-const GovDataPanel = lazy(() => import('./GovDataPanel'))
 const CgMandiDirectory = lazy(() => import('./CgMandiDirectory'))
 
 export default function AajKeBhavBoard({
@@ -46,19 +45,10 @@ export default function AajKeBhavBoard({
   const [favouritesOnly, setFavouritesOnly] = useState(false)
   const [reports, setReports] = useState(() => loadSuspiciousReports())
   const [reportedQuoteId, setReportedQuoteId] = useState(null)
-  const [govFilter, setGovFilter] = useState(null)
   const [showMandiRequest, setShowMandiRequest] = useState(false)
   const [vegAcross, setVegAcross] = useState(null)
   const [directResult, setDirectResult] = useState(null)
 
-  const handleShowGovPrices = (entry) => {
-    setGovFilter({ market: entry.market, district: entry.district, nonce: Date.now() })
-    window.setTimeout(() => {
-      document
-        .getElementById('gov-data-panel')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 60)
-  }
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
   const matchingVegetables = vegetables.filter((veg) =>
@@ -185,15 +175,10 @@ export default function AajKeBhavBoard({
       />
 
       <Suspense fallback={null}>
-        <GovDataPanel govFilter={govFilter} onClearGovFilter={() => setGovFilter(null)} />
-      </Suspense>
-
-      <Suspense fallback={null}>
         <CgMandiDirectory
           preferredPlace={preferredPlace}
           existingMandis={mandis}
           onAddMandi={onAddMandi}
-          onShowGovPrices={handleShowGovPrices}
           role={role}
         />
       </Suspense>
