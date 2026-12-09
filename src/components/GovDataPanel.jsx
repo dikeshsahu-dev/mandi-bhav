@@ -92,50 +92,50 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
   }[status]
 
   return (
-    <section id="gov-data-panel" aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4 space-y-3 scroll-mt-24">
+    <section id="gov-data-panel" aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] p-3.5 sm:p-4 space-y-3 scroll-mt-24">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="section-label block">{t('gov.section')}</span>
-          <h3 className="font-serif text-xl font-bold text-[#0B2A4A] mt-1">{t('gov.title')}</h3>
-          <p className="text-xs text-[#475467] mt-1 max-w-2xl">{t('gov.sub')}</p>
+          <h3 className="font-serif text-xl font-bold text-[#111827] mt-1">{t('gov.title')}</h3>
+          <p className="text-xs text-[#57534E] mt-1 max-w-2xl">{t('gov.sub')}</p>
         </div>
-        <span className="px-2 py-1 rounded-[4px] border border-[#0B2A4A] text-[#0B2A4A] bg-[#F0F9FF] font-mono text-[10px] font-semibold">
+        <span className="px-2 py-1 rounded-[4px] border border-[#111827] text-[#111827] bg-[#FFFBEB] font-mono text-[10px] font-semibold">
           AGMARKNET
         </span>
       </div>
 
       {govFilter ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#E0F2FE] px-3 py-2">
-          <p className="text-sm font-semibold text-[#101828]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#111827] border-y border-e border-[#E5E0D5] bg-[#FEF3C7] px-3 py-2">
+          <p className="text-sm font-semibold text-[#111827]">
             {t('cgDir.selectedForGov', { market: mandiName(govFilter.market, language, t), district: districtName(govFilter.district, language) })}
           </p>
           <button
             type="button"
             onClick={onClearGovFilter}
-            className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] text-xs font-semibold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             {t('cgDir.clearFilter')}
           </button>
         </div>
       ) : null}
 
-      <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F0F9FF]">
-        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B2A4A]">
+      <details className="border border-[#E5E0D5] rounded-[3px] bg-[#FFFBEB]">
+        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#111827]">
           {t('gov.stepsTitle')}
         </summary>
         <div className="px-3 pb-3 space-y-3">
-          <p className="text-sm leading-relaxed text-[#475467]">{t('gov.steps')}</p>
+          <p className="text-sm leading-relaxed text-[#57534E]">{t('gov.steps')}</p>
           <a
             href="https://data.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B2A4A] bg-[#FFFFFF] text-sm font-semibold text-[#0B2A4A] hover:bg-[#F0F9FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#111827] bg-[#FFFFFF] text-sm font-semibold text-[#111827] hover:bg-[#FFFBEB] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             {t('gov.getKey')}
           </a>
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-end">
             <div>
-              <label htmlFor="gov-api-key" className="block text-xs font-semibold text-[#101828] mb-1.5">
+              <label htmlFor="gov-api-key" className="block text-xs font-semibold text-[#111827] mb-1.5">
                 {t('gov.keyLabel')}
               </label>
               <input
@@ -145,14 +145,14 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
                 value={keyInput}
                 onChange={(event) => setKeyInput(event.target.value)}
                 placeholder={apiKey ? t('gov.keySavedPlaceholder') : t('gov.keyPlaceholder')}
-                className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B2A4A]"
+                className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E5E0D5] text-sm text-[#111827] focus:outline-none focus:border-[#111827]"
               />
             </div>
             <button
               type="button"
               onClick={handleSaveKey}
               disabled={!keyInput.trim()}
-              className="min-h-[48px] px-4 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="min-h-[48px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               {t('gov.saveKey')}
             </button>
@@ -160,7 +160,7 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
               <button
                 type="button"
                 onClick={handleRemoveKey}
-                className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+                className="min-h-[48px] px-4 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] text-sm font-semibold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 {t('gov.removeKey')}
               </button>
@@ -174,20 +174,20 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
           type="button"
           onClick={handleFetch}
           disabled={!apiKey || fetching}
-          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
         >
           {fetching ? t('gov.fetching') : t('gov.fetch')}
         </button>
-        <p role="status" aria-live="polite" className="text-sm text-[#475467]">
+        <p role="status" aria-live="polite" className="text-sm text-[#57534E]">
           {statusText}
         </p>
       </div>
 
       {targetRecords.length > 0 ? (
-        <div className="overflow-x-auto border border-[#E4E7EC] rounded-[3px]">
+        <div className="overflow-x-auto border border-[#E5E0D5] rounded-[3px]">
           <table className="sticky-first-col gov-table w-full min-w-[680px] border-collapse text-left">
             <thead>
-              <tr className="bg-[#0B2A4A] text-white text-[11px] font-mono uppercase">
+              <tr className="bg-[#111827] text-white text-[11px] font-mono uppercase">
                 <th className="px-3 py-2.5">{t('gov.commodity')}</th>
                 <th className="px-3 py-2.5">{t('gov.market')}</th>
                 <th className="px-3 py-2.5">{t('gov.district')}</th>
@@ -197,40 +197,36 @@ export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
                 <th className="px-3 py-2.5">{t('gov.source')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4E7EC] text-sm">
+            <tbody className="divide-y divide-[#E5E0D5] text-sm">
               {targetRecords.map((record) => (
                 <tr key={record.id} className="bg-[#FFFFFF]">
-                  <td className="px-3 py-3 font-semibold text-[#101828]">
+                  <td className="px-3 py-3 font-semibold text-[#111827]">
                     {vegName(record.vegetableLabel, language)}
-                    {record.variety ? <span className="block text-xs font-normal text-[#475467]">{record.variety}</span> : null}
+                    {record.variety ? <span className="block text-xs font-normal text-[#57534E]">{record.variety}</span> : null}
                   </td>
                   <td className="px-3 py-3">{mandiName(record.market, language, t)}</td>
                   <td className="px-3 py-3">{districtName(record.district, language)}</td>
                   <td className="px-3 py-3 text-right font-mono tabular-nums">
                     <Ltr>{formatINR(record.minPrice)}–{formatINR(record.maxPrice)}</Ltr>
                   </td>
-                  <td className="px-3 py-3 text-right font-mono font-bold text-[#0B2A4A] tabular-nums">
+                  <td className="px-3 py-3 text-right font-mono font-bold text-[#111827] tabular-nums">
                     <Ltr>{formatINR(record.modalPrice)}</Ltr>
                   </td>
                   <td className="px-3 py-3 font-mono tabular-nums">
                     <Ltr>{formatDisplayDate(record.arrivalDate)}</Ltr>
                   </td>
                   <td className="px-3 py-3">
-                    <span className="px-2 py-1 rounded-[4px] bg-[#0B2A4A] text-white font-mono text-[10px] font-semibold">
+                    <span className="px-2 py-1 rounded-[4px] bg-[#111827] text-white font-mono text-[10px] font-semibold">
                       {t('board.sourceGovt')}
                     </span>
-                    <span className="block text-[11px] text-[#475467] mt-1">{record.sourceLabel}</span>
+                    <span className="block text-[11px] text-[#57534E] mt-1">{record.sourceLabel}</span>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      ) : (
-        <p className="text-xs text-[#475467] border border-dashed border-[#E4E7EC] rounded-[3px] px-3 py-3">
-          {t('gov.demoStill')}
-        </p>
-      )}
+      ) : null}
     </section>
   )
 }

@@ -10,8 +10,8 @@ import {
 import Ltr from './Ltr'
 
 const inputClass =
-  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B2A4A]'
-const labelClass = 'block text-xs font-semibold text-[#101828] mb-1.5'
+  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] placeholder:text-[#57534E] focus:outline-none focus:border-[#111827]'
+const labelClass = 'block text-xs font-semibold text-[#111827] mb-1.5'
 
 /**
  * "Kya aapki mandi isme added nahi hai?" request form.
@@ -64,12 +64,12 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
   }
 
   return (
-    <div className="rounded-[3px] border border-[#0B2A4A]/40 bg-[#E0F2FE] p-3.5 sm:p-4 space-y-3">
+    <div className="rounded-[3px] border border-[#111827]/40 bg-[#FEF3C7] p-3.5 sm:p-4 space-y-3">
       <div>
-        <h4 className="font-serif text-lg font-bold text-[#0B2A4A]">
+        <h4 className="font-serif text-lg font-bold text-[#111827]">
           {t('mandiRequest.title')}
         </h4>
-        <p className="text-xs text-[#475467] mt-1">{t('mandiRequest.sub')}</p>
+        <p className="text-xs text-[#57534E] mt-1">{t('mandiRequest.sub')}</p>
       </div>
 
       {lastSent ? (
@@ -79,7 +79,7 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
           className="rounded-[3px] border border-[#15803D] bg-[#FFFFFF] px-3 py-3 space-y-2"
         >
           <p className="text-sm font-bold text-[#15803D]">{t('mandiRequest.successTitle')}</p>
-          <p className="text-sm text-[#101828]">
+          <p className="text-sm text-[#111827]">
             {t('mandiRequest.successBody', { mandi: lastSent.mandiName })}
           </p>
           <div className="flex flex-col sm:flex-row gap-2">
@@ -87,7 +87,7 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
               href={mandiRequestWhatsappUrl(lastSent)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center min-h-[52px] px-3 rounded-[3px] bg-[#0B2A4A] text-white text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="flex-1 inline-flex items-center justify-center min-h-[52px] px-3 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               {t('mandiRequest.sendWhatsApp')}
             </a>
@@ -95,7 +95,7 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
               href={mandiRequestMailtoUrl(lastSent)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center min-h-[52px] px-3 rounded-[3px] border border-[#0B2A4A] bg-[#FFFFFF] text-sm font-bold text-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="flex-1 inline-flex items-center justify-center min-h-[52px] px-3 rounded-[3px] border border-[#111827] bg-[#FFFFFF] text-sm font-bold text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               {t('mandiRequest.sendEmail')}
             </a>
@@ -218,30 +218,28 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
 
         <button
           type="submit"
-          className="sm:col-span-2 w-full min-h-[52px] px-4 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+          className="sm:col-span-2 w-full min-h-[52px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
         >
           {t('mandiRequest.submit')}
         </button>
       </form>
 
-      <p className="text-xs text-[#475467] leading-relaxed">{t('mandiRequest.demoNote')}</p>
-
       <div>
         <span className="section-label block">{t('mandiRequest.myRequests')}</span>
         {requests.length === 0 ? (
-          <p className="text-sm text-[#475467] mt-2">{t('mandiRequest.empty')}</p>
+          <p className="text-sm text-[#57534E] mt-2">{t('mandiRequest.empty')}</p>
         ) : (
-          <ul className="mt-2 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[3px] overflow-hidden bg-[#FFFFFF]">
+          <ul className="mt-2 divide-y divide-[#E5E0D5] border border-[#E5E0D5] rounded-[3px] overflow-hidden bg-[#FFFFFF]">
             {requests.map((request) => (
               <li key={request.id} className="px-3 py-2.5">
-                <p className="text-sm font-bold text-[#101828]">
+                <p className="text-sm font-bold text-[#111827]">
                   {request.mandiName}
-                  <span className="font-medium text-[#475467]">
+                  <span className="font-medium text-[#57534E]">
                     {' · '}
                     {request.place}, {request.district}, {request.state}
                   </span>
                 </p>
-                <p className="text-xs text-[#475467] mt-0.5">
+                <p className="text-xs text-[#57534E] mt-0.5">
                   {t(
                     request.role === 'agent'
                       ? 'mandiRequest.roleAgent'
@@ -252,7 +250,7 @@ export default function MissingMandiRequest({ defaultRole = 'farmer', idPrefix =
                   {' · '}
                   <Ltr>{formatUpdatedAt(request.createdAt)}</Ltr>
                 </p>
-                <span className="inline-flex mt-1.5 px-2 py-1 rounded-[4px] border border-[#15803D] text-[#15803D] bg-[#F0F9FF] font-mono text-[10px] font-semibold">
+                <span className="inline-flex mt-1.5 px-2 py-1 rounded-[4px] border border-[#15803D] text-[#15803D] bg-[#FFFBEB] font-mono text-[10px] font-semibold">
                   {t('mandiRequest.statusSent')}
                 </span>
               </li>

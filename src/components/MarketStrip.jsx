@@ -4,7 +4,7 @@ import { formatChangePct } from '../utils/format'
 import { buildSabjiIndex, getIstMarketStatus } from '../utils/marketIndex'
 import Ltr from './Ltr'
 import Sparkline from './Sparkline'
-import { vegName } from '../utils/localizedNames'
+import { mandiName, vegName } from '../utils/localizedNames'
 
 function Movers({ title, items, tone }) {
   const { t, language } = useLanguage()
@@ -15,7 +15,7 @@ function Movers({ title, items, tone }) {
       <ul className="mt-1 space-y-0.5">
         {items.map(({ vegetable, changePct }) => (
           <li key={vegetable.id} className="flex items-center justify-between gap-2 text-xs">
-            <span className="truncate font-medium text-[#101828]">
+            <span className="truncate font-medium text-[#111827]">
               {vegName(vegetable, language)}
             </span>
             <span className={`font-mono font-semibold tabular-nums ${tone}`}>
@@ -29,10 +29,11 @@ function Movers({ title, items, tone }) {
   )
 }
 
-export default function MarketStrip({ quotes }) {
-  const { t } = useLanguage()
+export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
+  const { t, language } = useLanguage()
   const [status, setStatus] = useState(() => getIstMarketStatus())
-  const index = useMemo(() => buildSabjiIndex(quotes), [quotes])
+  const index = useMemo(() => buildSabjiIndex(quotes, selectedMandi), [quotes, selectedMandi])
+  const scopeLabel = selectedMandi === 'All' ? t('market.allChhattisgarh') : mandiName(selectedMandi, language, t)
   const isUp = index.changePct >= 0
 
   useEffect(() => {
@@ -43,13 +44,13 @@ export default function MarketStrip({ quotes }) {
   return (
     <section
       aria-label={t('market.index')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B2A4A] rounded-[3px] px-3.5 sm:px-4 py-4"
+      className="bg-[#FACC15] border border-[#111827] border-t-[3px] border-t-[#111827] rounded-[3px] px-3.5 sm:px-4 py-4"
     >
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 sm:gap-4 items-center">
         <div className="min-w-0">
-          <span className="section-label block">{t('market.index')}</span>
+          <span className="section-label block">{t('market.index')} · {scopeLabel}</span>
           <div className="mt-1 flex flex-wrap items-baseline gap-2">
-            <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-[#101828] leading-none">
+            <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-[#111827] leading-none">
               <Ltr>{index.value.toLocaleString('en-IN')}</Ltr>
             </span>
             <span
@@ -62,14 +63,17 @@ export default function MarketStrip({ quotes }) {
               </Ltr>
             </span>
           </div>
-          <p className="text-[11px] text-[#475467] mt-0.5">{t('market.indexNote')}</p>
+          <p className="text-[11px] font-semibold text-[#111827] mt-1">
+            {t('market.overallGrowth')} · <span className="text-[#15803D]">▲ {t('market.gainersCount', { count: index.gainersCount })}</span>
+            {' · '}<span className="text-[#B91C1C]">▼ {t('market.losersCount', { count: index.losersCount })}</span>
+          </p>
         </div>
 
         <div className="justify-self-end sm:justify-self-center" aria-hidden="true">
           <Sparkline data={index.history} isPositive={isUp} formatValue={(value) => Math.round(value).toLocaleString('en-IN')} />
         </div>
 
-        <div className="col-span-2 lg:col-span-1 grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#E4E7EC] [&>*]:px-3 [&>*:first-child]:ps-0">
+        <div className="col-span-2 lg:col-span-1 grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#111827]/30 [&>*]:px-3 [&>*:first-child]:ps-0">
           <Movers title={t('market.gainers')} items={index.gainers} tone="text-[#15803D]" />
           <Movers title={t('market.losers')} items={index.losers} tone="text-[#B91C1C]" />
         </div>
@@ -88,10 +92,9 @@ export default function MarketStrip({ quotes }) {
             />
             {t(status.isOpen ? 'market.open' : 'market.closed')}
           </span>
-          <p className="font-mono text-xs tabular-nums text-[#101828] mt-1.5">
+          <p className="font-mono text-xs tabular-nums text-[#111827] mt-1.5">
             <Ltr>{t('market.istTime', { time: status.timeLabel })}</Ltr>
           </p>
-          <p className="text-[11px] text-[#475467] mt-0.5">{t('market.demoTiming')}</p>
         </div>
       </div>
     </section>

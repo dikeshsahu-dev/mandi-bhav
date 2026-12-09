@@ -26,7 +26,6 @@ export default function PriceCard({
   isFavourite = false,
   onToggleFavourite,
   onReportPrice,
-  reportCount = 0,
   reportThanks = false,
 }) {
   const { t, language } = useLanguage()
@@ -42,28 +41,28 @@ export default function PriceCard({
   const weekUp = history.length >= 2 ? history[history.length - 1] >= history[0] : !isDown
 
   const badgeTone = isUp
-    ? 'bg-[#F0F9FF] text-[#15803D] border-[#15803D]/30'
+    ? 'bg-[#FFFBEB] text-[#15803D] border-[#15803D]/30'
     : isDown
-      ? 'bg-[#F0F9FF] text-[#B91C1C] border-[#B91C1C]/30'
-      : 'bg-[#F0F9FF] text-[#475467] border-[#E4E7EC]'
+      ? 'bg-[#FFFBEB] text-[#B91C1C] border-[#B91C1C]/30'
+      : 'bg-[#FFFBEB] text-[#57534E] border-[#E5E0D5]'
 
   return (
-    <article className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] border-s-[3px] border-s-[#0B2A4A] p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
+    <article className="bg-[#FFFFFF] rounded-[3px] border border-[#E5E0D5] border-s-[3px] border-s-[#111827] p-3.5 sm:p-4 flex flex-col justify-between transition-colors hover:bg-[#FDFDFD]">
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2.5 sm:gap-3 min-w-0 flex-1">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[4px] border border-[#E4E7EC] bg-[#F0F9FF] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-[4px] border border-[#E5E0D5] bg-[#FFFBEB] flex items-center justify-center shrink-0">
             <VegetableIcon vegetable={vegetable} className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#101828] leading-tight">
+            <h3 className="font-serif text-base font-bold tracking-[-0.015em] text-[#111827] leading-tight">
               {vegName(vegetable, language)}
             </h3>
-            <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
-              <span data-latin className="font-mono font-semibold tracking-wider text-[#475467]">
+            <p className="text-xs text-[#57534E] mt-1 flex items-center gap-1.5 flex-wrap">
+              <span data-latin className="font-mono font-semibold tracking-wider text-[#57534E]">
                 <Ltr>{vegetable.code}</Ltr>
               </span>
               <span aria-hidden="true">&middot;</span>
-              <span className="inline-flex items-center gap-1 font-medium text-[#0B2A4A]">
+              <span className="inline-flex items-center gap-1 font-medium text-[#111827]">
                 <MapPinIcon className="w-3 h-3" />
                 {mandiName(entry.mandi, language, t)}
               </span>
@@ -79,7 +78,7 @@ export default function PriceCard({
             aria-pressed={isFavourite}
             aria-label={t(isFavourite ? 'fav.remove' : 'fav.add')}
             title={t(isFavourite ? 'fav.remove' : 'fav.add')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-[#0B2A4A] hover:border-[#0B2A4A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E5E0D5] bg-[#FFFFFF] text-[#111827] hover:border-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             <StarIcon className="w-5 h-5" filled={isFavourite} />
           </button>
@@ -99,37 +98,37 @@ export default function PriceCard({
         </div>
       </div>
 
-      <div className="mt-3 pt-3 border-t border-[#E4E7EC] grid grid-cols-1 min-[430px]:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+      <div className="mt-3 pt-3 border-t border-[#E5E0D5] grid grid-cols-1 min-[430px]:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="min-w-0">
           <span className="section-label block text-[10px]">
             {t('price.todayRange')}
           </span>
           <div className="flex items-baseline gap-1.5 mt-1">
-            <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#0B2A4A] tabular-nums whitespace-nowrap">
+            <span className="font-mono text-lg sm:text-xl font-bold tracking-tight text-[#111827] tabular-nums whitespace-nowrap">
               <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
             </span>
-            <span className="text-[11px] font-medium text-[#475467]">{t('common.perQuintal')}</span>
+            <span className="text-[11px] font-medium text-[#57534E]">{t('common.perQuintal')}</span>
           </div>
-          <span className="block text-[11px] text-[#475467] font-mono tabular-nums mt-1">
+          <span className="block text-[11px] text-[#57534E] font-mono tabular-nums mt-1">
             {t('price.prevModal')}:{' '}
-            <strong className="text-[#101828]">
+            <strong className="text-[#111827]">
               {history.length >= 2 ? <><Ltr>{formatINR(history[history.length - 2])}</Ltr> {t('common.perQuintal')}</> : '—'}
             </strong>
           </span>
           <div className="mt-2.5 w-full" aria-hidden="true">
-            <div className="relative h-[6px] rounded-[2px] bg-[#E4E7EC]">
+            <div className="relative h-[6px] rounded-[2px] bg-[#E5E0D5]">
               <div
-                className="absolute inset-y-0 start-0 rounded-[2px] bg-[#0B2A4A]/25"
+                className="absolute inset-y-0 start-0 rounded-[2px] bg-[#111827]/25"
                 style={{ width: `${modalPct}%` }}
               />
               <div
-                className="absolute top-1/2 w-[10px] h-[10px] bg-[#0B2A4A] border-2 border-white"
+                className="absolute top-1/2 w-[10px] h-[10px] bg-[#111827] border-2 border-white"
                 style={{ insetInlineStart: `calc(${modalPct}% - 5px)`, transform: 'translateY(-50%) rotate(45deg)' }}
               />
             </div>
-            <div className="flex justify-between font-mono text-[10px] text-[#475467] tabular-nums mt-1">
+            <div className="flex justify-between font-mono text-[10px] text-[#57534E] tabular-nums mt-1">
               <Ltr>{formatINR(entry.minPrice)}</Ltr>
-              <span className="font-bold text-[#0B2A4A]"><Ltr>{formatINR(modalPrice)}</Ltr></span>
+              <span className="font-bold text-[#111827]"><Ltr>{formatINR(modalPrice)}</Ltr></span>
               <Ltr>{formatINR(entry.maxPrice)}</Ltr>
             </div>
           </div>
@@ -148,7 +147,7 @@ export default function PriceCard({
       </div>
 
       {entry.sourceUnit ? (
-        <p className="mt-2 text-[11px] font-medium text-[#475467]">
+        <p className="mt-2 text-[11px] font-medium text-[#57534E]">
           {t('price.postedInUnit', {
             amount: `\u2066${formatINR(entry.sourceUnit.enteredModal)}\u2069`,
             unit: t(`unit.${entry.sourceUnit.unit}`),
@@ -156,14 +155,14 @@ export default function PriceCard({
         </p>
       ) : null}
 
-      <div className="mt-3 pt-2.5 border-t border-[#E4E7EC] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 text-[11px]">
+      <div className="mt-3 pt-2.5 border-t border-[#E5E0D5] flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 text-[11px]">
         <QuoteSource entry={entry} />
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto">
-          <span className={`px-1.5 py-0.5 rounded-[4px] border font-mono font-semibold text-[10px] ${entry.source === 'govt' ? 'bg-[#0B2A4A] text-white border-[#0B2A4A]' : entry.isDemo ? 'bg-[#FFFFFF] text-[#475467] border-[#E4E7EC]' : 'bg-[#F0F9FF] text-[#0B2A4A] border-[#0B2A4A]/40'}`}>
+          <span className={`px-1.5 py-0.5 rounded-[4px] border font-mono font-semibold text-[10px] ${entry.source === 'govt' ? 'bg-[#111827] text-[#FACC15] border-[#111827]' : entry.isDemo ? 'bg-[#FFFFFF] text-[#57534E] border-[#E5E0D5]' : 'bg-[#FFFBEB] text-[#111827] border-[#111827]/40'}`}>
             {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
           </span>
-          <span className="inline-flex items-center gap-1 text-[#475467] font-mono tabular-nums">
+          <span className="inline-flex items-center gap-1 text-[#57534E] font-mono tabular-nums">
             <CalendarIcon className="w-3 h-3" />
             <Ltr>{formatDisplayDate(entry.date)}</Ltr>
           </span>
@@ -173,7 +172,7 @@ export default function PriceCard({
             rel="noopener noreferrer"
             aria-label={t('board.shareWhatsApp')}
             title={t('board.shareWhatsApp')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#0B2A4A] hover:border-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E5E0D5] text-[#111827] hover:border-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             <ShareIcon className="w-4 h-4" />
           </a>
@@ -183,7 +182,7 @@ export default function PriceCard({
               onClick={() => onReportPrice(entry)}
               aria-label={t('board.reportPrice')}
               title={t('board.reportPrice')}
-              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E4E7EC] text-[#475467] hover:border-[#B91C1C] hover:text-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] border border-[#E5E0D5] text-[#57534E] hover:border-[#B91C1C] hover:text-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               <FlagIcon className="w-4 h-4" />
             </button>
@@ -192,7 +191,7 @@ export default function PriceCard({
             <button
               type="button"
               onClick={() => onAnalyzeInTerminal(vegetable.id)}
-              className="ms-auto sm:ms-0 inline-flex items-center justify-center gap-0.5 min-h-[48px] px-3 border border-[#0B2A4A]/40 sm:border-0 rounded-[4px] font-mono text-[12px] font-semibold text-[#0B2A4A] hover:underline cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="ms-auto sm:ms-0 inline-flex items-center justify-center gap-0.5 min-h-[48px] px-3 border border-[#111827]/40 sm:border-0 rounded-[4px] font-mono text-[12px] font-semibold text-[#111827] hover:underline cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               <span>{t('board.analyze')}</span>
               <ArrowRightIcon className="w-3 h-3" />
@@ -200,9 +199,9 @@ export default function PriceCard({
           ) : null}
         </div>
       </div>
-      {reportThanks || reportCount > 0 ? (
-        <p role="status" aria-live="polite" className="mt-2 text-[11px] font-medium text-[#475467]">
-          {reportThanks ? t('board.reportThanks') : ''}{reportCount > 0 ? ` ${t('board.reportCount', { count: reportCount })}` : ''}
+      {reportThanks ? (
+        <p role="status" aria-live="polite" className="mt-2 text-[11px] font-medium text-[#57534E]">
+          {t('board.reportThanks')}
         </p>
       ) : null}
     </article>

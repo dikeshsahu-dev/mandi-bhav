@@ -6,7 +6,7 @@ import { SearchIcon } from './Icons'
 import Ltr from './Ltr'
 
 const inputClass =
-  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B2A4A]'
+  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] placeholder:text-[#57534E] focus:outline-none focus:border-[#111827]'
 
 /**
  * Accessible combobox: the field itself accepts typed input to filter
@@ -64,11 +64,11 @@ export function Combobox({
 
   return (
     <div>
-      <label htmlFor={`${id}-input`} className="block text-xs font-semibold text-[#101828] mb-1.5">
+      <label htmlFor={`${id}-input`} className="block text-xs font-semibold text-[#111827] mb-1.5">
         {label}
       </label>
       <div className="relative">
-        <SearchIcon className="w-4 h-4 text-[#475467] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <SearchIcon className="w-4 h-4 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           id={`${id}-input`}
           type="text"
@@ -98,7 +98,7 @@ export function Combobox({
           tabIndex={-1}
           aria-hidden="true"
           onClick={() => (open ? setOpen(false) : openList())}
-          className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center text-[#475467] cursor-pointer"
+          className="absolute right-0 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center text-[#57534E] cursor-pointer"
         >
           <svg viewBox="0 0 24 24" className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 9 6 6 6-6" />
@@ -107,17 +107,17 @@ export function Combobox({
       </div>
 
       {open ? (
-        <div className="mt-2 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] overflow-hidden">
+        <div className="mt-2 rounded-[3px] border border-[#E5E0D5] bg-[#FFFFFF] overflow-hidden">
           {footer}
           {options.length === 0 ? (
-            <p className="px-3 py-4 text-sm text-[#475467] text-center">{emptyText}</p>
+            <p className="px-3 py-4 text-sm text-[#57534E] text-center">{emptyText}</p>
           ) : (
             <ul
               ref={listRef}
               id={`${id}-listbox`}
               role="listbox"
               aria-label={label}
-              className="max-h-60 overflow-y-auto divide-y divide-[#E4E7EC]"
+              className="max-h-60 overflow-y-auto divide-y divide-[#E5E0D5]"
             >
               {options.map((option, index) => (
                 <li key={option.key}>
@@ -129,7 +129,7 @@ export function Combobox({
                     onMouseEnter={() => setHighlight(index)}
                     onClick={() => pick(option)}
                     className={`w-full min-h-[52px] px-3 py-2 flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none ${
-                      index === highlight ? 'bg-[#E0F2FE]' : 'bg-[#FFFFFF]'
+                      index === highlight ? 'bg-[#FEF3C7]' : 'bg-[#FFFFFF]'
                     }`}
                   >
                     {renderOption(option, index === highlight)}
@@ -214,8 +214,8 @@ export default function MandiPicker({
         }}
         renderOption={(option) => (
           <>
-            <span className="text-sm font-bold text-[#101828] truncate">{option.label}</span>
-            <span className="shrink-0 font-mono text-xs font-semibold text-[#0B2A4A] tabular-nums">
+            <span className="text-sm font-bold text-[#111827] truncate">{option.label}</span>
+            <span className="shrink-0 font-mono text-xs font-semibold text-[#111827] tabular-nums">
               <Ltr>{t('mandiPicker.count', { count: option.count })}</Ltr>
             </span>
           </>
@@ -235,7 +235,7 @@ export default function MandiPicker({
           setQuery('')
         }}
         footer={
-          <p className="px-3 py-2 font-mono text-[11px] font-semibold text-[#0B2A4A] border-b border-[#E4E7EC] tabular-nums">
+          <p className="px-3 py-2 font-mono text-[11px] font-semibold text-[#111827] border-b border-[#E5E0D5] tabular-nums">
             <Ltr>{t('mandiPicker.count', { count: mandiOptions.length })}</Ltr>
             {district !== 'All' ? ` · ${districtName(district, language)}` : ''}
           </p>
@@ -245,15 +245,15 @@ export default function MandiPicker({
           return (
             <>
               <span className="min-w-0">
-                <span className="block text-sm font-bold text-[#101828] truncate">
+                <span className="block text-sm font-bold text-[#111827] truncate">
                   {mandiName(option.name, language, t)}
                   {active ? ' ✓' : ''}
                 </span>
                 {option.district ? (
-                  <span className="block text-xs text-[#475467]">{districtName(option.district, language)}</span>
+                  <span className="block text-xs text-[#57534E]">{districtName(option.district, language)}</span>
                 ) : null}
               </span>
-              <span className="shrink-0 px-2 py-1 rounded-[4px] border border-[#E4E7EC] text-[#475467] bg-[#F0F9FF] font-mono text-[10px] font-semibold">
+              <span className="shrink-0 px-2 py-1 rounded-[4px] border border-[#E5E0D5] text-[#57534E] bg-[#FFFBEB] font-mono text-[10px] font-semibold">
                 {option.source === 'user'
                   ? t('mandiPicker.userTag')
                   : t('mandiPicker.registeredTag')}
@@ -267,7 +267,7 @@ export default function MandiPicker({
         <button
           type="button"
           onClick={onMissingMandi}
-          className="w-full min-h-[52px] px-3 rounded-[3px] border border-dashed border-[#0B2A4A] bg-[#E0F2FE] text-sm font-bold text-[#0B2A4A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+          className="w-full min-h-[52px] px-3 rounded-[3px] border border-dashed border-[#111827] bg-[#FEF3C7] text-sm font-bold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
         >
           {t('mandiPicker.missing')}
         </button>

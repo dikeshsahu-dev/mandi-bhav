@@ -12,13 +12,13 @@ export default function PriceNotice({ variant = 'banner', onDismiss }) {
     <div
       role="note"
       aria-label={t('notice.label')}
-      className={`rounded-[3px] border border-[#E4E7EC] border-s-4 border-s-[#0B2A4A] bg-[#E0F2FE] text-[#101828] ${
+      className={`rounded-[3px] border border-[#E5E0D5] border-s-4 border-s-[#111827] bg-[#FEF3C7] text-[#111827] ${
         variant === 'entry' ? 'px-4 py-4 sm:px-5' : 'px-4 py-3'
       }`}
     >
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-wide text-[#0B2A4A]">
+          <p className="text-xs font-bold uppercase tracking-wide text-[#111827]">
             {t('notice.label')}
           </p>
           <p
@@ -34,7 +34,7 @@ export default function PriceNotice({ variant = 'banner', onDismiss }) {
             type="button"
             onClick={onDismiss}
             aria-label={t('notice.dismiss')}
-            className="shrink-0 inline-flex items-center justify-center w-12 h-12 -m-1 rounded-[3px] text-xl leading-none text-[#475467] hover:text-[#0B2A4A] hover:bg-[#FFFFFF] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="shrink-0 inline-flex items-center justify-center w-12 h-12 -m-1 rounded-[3px] text-xl leading-none text-[#57534E] hover:text-[#111827] hover:bg-[#FFFFFF] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             <span aria-hidden="true">&times;</span>
           </button>

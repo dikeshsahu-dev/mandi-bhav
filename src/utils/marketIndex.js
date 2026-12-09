@@ -11,10 +11,11 @@ export function latestQuotePerVegetable(quotes = []) {
   }).filter(Boolean)
 }
 
-export function buildSabjiIndex(quotes = []) {
-  const latest = latestQuotePerVegetable(quotes)
+export function buildSabjiIndex(quotes = [], mandi = 'All') {
+  const scoped = mandi && mandi !== 'All' ? quotes.filter((quote) => quote.mandi === mandi) : quotes
+  const latest = latestQuotePerVegetable(scoped)
   if (latest.length === 0) {
-    return { value: 1000, changePct: 0, history: [1000, 1000], gainers: [], losers: [] }
+    return { value: 1000, changePct: 0, history: [1000, 1000], gainers: [], losers: [], gainersCount: 0, losersCount: 0, vegetableCount: 0, mandi: mandi || 'All' }
   }
 
   const changePct = Number(
@@ -42,6 +43,10 @@ export function buildSabjiIndex(quotes = []) {
     history,
     gainers: ranked.filter((item) => item.changePct > 0).slice(0, 2),
     losers: ranked.filter((item) => item.changePct < 0).slice(-2).reverse(),
+    gainersCount: ranked.filter((item) => item.changePct > 0).length,
+    losersCount: ranked.filter((item) => item.changePct < 0).length,
+    vegetableCount: latest.length,
+    mandi: mandi || 'All',
   }
 }
 

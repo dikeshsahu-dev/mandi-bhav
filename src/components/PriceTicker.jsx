@@ -31,17 +31,17 @@ export default function PriceTicker({ quotes }) {
           className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 border-r border-white/15 shrink-0 font-mono"
         >
           <VegetableIcon vegetable={veg} className="w-4 h-4 shrink-0" />
-          <span className="text-[11px] font-semibold tracking-wider text-white">
+          <span className="text-[11px] font-semibold tracking-wider text-[#FACC15]">
             <Ltr>{veg.code}</Ltr>
           </span>
           <span className="text-[12px] text-white/80 font-sans">
             {vegName(veg, language)} · {mandiName(entry.mandi, language, t)}
           </span>
-          <span className="text-[13px] font-medium text-white tabular-nums">
+          <span className="text-[13px] font-medium text-[#FACC15] tabular-nums">
             <Ltr>
               {formatINR(entry.minPrice)}–{formatINR(entry.maxPrice)}
             </Ltr>
-            <span className="text-white/70 text-[10px] ms-1">{t('common.perQuintal')}</span>
+            <span className="text-[#FACC15]/80 text-[10px] ms-1">{t('common.perQuintal')}</span>
           </span>
           <span
             className={`text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-[4px] ${
@@ -60,13 +60,13 @@ export default function PriceTicker({ quotes }) {
 
   return (
     <div
-      className="ticker-container bg-[#05182B] text-white border-b border-[#E4E7EC] overflow-hidden select-none"
+      className="ticker-container bg-[#111827] text-[#FACC15] border-b-2 border-[#FACC15] overflow-hidden select-none"
       aria-label={t('ticker.featuredRates')}
     >
       <div className="flex items-stretch">
-        <div className="shrink-0 max-w-[40vw] bg-[#0B2A4A] px-2.5 sm:px-3 py-2 flex items-center gap-2 border-r border-white/15 z-10">
-          <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white truncate">
+        <div className="shrink-0 max-w-[40vw] bg-[#FACC15] px-2.5 sm:px-3 py-2 flex items-center gap-2 border-r border-[#111827] z-10">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" aria-hidden="true" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111827] truncate">
             {t('ticker.featuredRates')}
           </span>
         </div>

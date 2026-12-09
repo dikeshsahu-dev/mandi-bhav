@@ -381,11 +381,11 @@ export default function VoiceAgent({
         <div
           role="dialog"
           aria-label={t('voice.title')}
-          className="voice-sheet fixed z-40 sm:left-auto sm:right-5 sm:w-[384px] bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden shadow-[0_8px_30px_rgba(16,24,40,0.18)]"
+          className="voice-sheet fixed z-40 sm:left-auto sm:right-5 sm:w-[384px] bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] overflow-hidden shadow-[0_8px_30px_rgba(16,24,40,0.18)]"
         >
-          <div className="bg-[#0B2A4A] text-white px-4 py-3 flex items-center justify-between gap-2">
+          <div className="bg-[#111827] text-white px-4 py-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 font-semibold text-sm">
-              <VolumeIcon className="w-4 h-4 text-[#0B2A4A]" />
+              <VolumeIcon className="w-4 h-4 text-[#111827]" />
               {t('voice.title')}
             </span>
             <button
@@ -396,7 +396,7 @@ export default function VoiceAgent({
                 window.requestAnimationFrame(() => micButtonRef.current?.focus())
               }}
               aria-label={t('voice.closePanel')}
-              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#08203A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#1F2937] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
             >
               <CloseIcon className="w-4 h-4" />
             </button>
@@ -406,10 +406,10 @@ export default function VoiceAgent({
             {listening ? (
               <p
                 role="status"
-                className="inline-flex items-center gap-2 text-base font-semibold text-[#0B2A4A]"
+                className="inline-flex items-center gap-2 text-base font-semibold text-[#111827]"
               >
                 <span
-                  className="voice-listening-dot w-3 h-3 rounded-full bg-[#F97316] shrink-0"
+                  className="voice-listening-dot w-3 h-3 rounded-full bg-[#FACC15] shrink-0"
                   aria-hidden="true"
                 />
                 {t('voice.listening')}
@@ -425,7 +425,7 @@ export default function VoiceAgent({
             {transcript ? (
               <div>
                 <span className="section-label block">{t('voice.youSaid')}</span>
-                <p className="text-lg font-medium text-[#101828] leading-snug mt-1">
+                <p className="text-lg font-medium text-[#111827] leading-snug mt-1">
                   {transcript}
                 </p>
               </div>
@@ -434,7 +434,7 @@ export default function VoiceAgent({
             {reply ? (
               <div aria-live="polite" aria-atomic="true">
                 <span className="section-label block">{t('voice.agentSays')}</span>
-                <p className="text-lg text-[#101828] leading-relaxed mt-1">{renderBidiText(reply)}</p>
+                <p className="text-lg text-[#111827] leading-relaxed mt-1">{renderBidiText(reply)}</p>
               </div>
             ) : null}
 
@@ -442,7 +442,7 @@ export default function VoiceAgent({
               <a
                 href={`tel:+91${phoneDigits(callAgent.phone)}`}
                 aria-label={`${t('voice.callNow')}: ${callAgent.name}, ${callAgent.phone}`}
-                className="min-h-[56px] px-4 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+                className="min-h-[56px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-base font-semibold flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 <PhoneIcon className="w-5 h-5" />
                 <span>
@@ -451,7 +451,7 @@ export default function VoiceAgent({
               </a>
             ) : null}
 
-            <div className="bg-[#F0F9FF] border border-[#E4E7EC] rounded-[4px] p-2 space-y-1">
+            <div className="bg-[#FFFBEB] border border-[#E5E0D5] rounded-[4px] p-2 space-y-1">
               {[
                 ['voice.example1', 'tamatar ka bhav kya hai'],
                 ['voice.example2', '50 quintal pyaaz kahan bechun'],
@@ -461,14 +461,14 @@ export default function VoiceAgent({
                   key={labelKey}
                   type="button"
                   onClick={() => askQuestion(t(labelKey), fallbackQuery)}
-                  className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#0B2A4A] hover:bg-[#FFFFFF] hover:border-[#0B2A4A] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+                  className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#111827] hover:bg-[#FFFFFF] hover:border-[#111827] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
                 >
                   {t(labelKey)}
                 </button>
               ))}
             </div>
 
-            <p className="text-sm text-[#475467] leading-relaxed">
+            <p className="text-sm text-[#57534E] leading-relaxed">
               {t('voice.anyLanguageHint')}
             </p>
 
@@ -482,11 +482,11 @@ export default function VoiceAgent({
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
                 placeholder={t('voice.typePlaceholder')}
-                className="flex-1 min-w-0 min-h-[52px] px-3 rounded-[4px] bg-[#F0F9FF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B2A4A] focus:bg-[#FFFFFF]"
+                className="flex-1 min-w-0 min-h-[52px] px-3 rounded-[4px] bg-[#FFFBEB] border border-[#E5E0D5] text-base sm:text-sm text-[#111827] placeholder:text-[#57534E] focus:outline-none focus:border-[#111827] focus:bg-[#FFFFFF]"
               />
               <button
                 type="submit"
-                className="shrink-0 min-h-[52px] px-4 rounded-[3px] bg-[#0B2A4A] hover:bg-[#08203A] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+                className="shrink-0 min-h-[52px] px-4 rounded-[3px] bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] border border-[#111827] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 {t('voice.ask')}
               </button>
@@ -496,7 +496,7 @@ export default function VoiceAgent({
               <button
                 type="button"
                 onClick={stopConversation}
-                className="w-full min-h-[48px] px-4 rounded-[3px] border border-[#B91C1C] bg-[#FFFFFF] hover:bg-[#F0F9FF] text-[#B91C1C] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+                className="w-full min-h-[48px] px-4 rounded-[3px] border border-[#B91C1C] bg-[#FFFFFF] hover:bg-[#FFFBEB] text-[#B91C1C] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
               >
                 {t('voice.stop')}
               </button>
@@ -512,7 +512,7 @@ export default function VoiceAgent({
         aria-label={`${t('voice.title')}: ${t('voice.tapToTalk')}`}
         aria-expanded={open}
         title={`${t('voice.title')}: ${t('voice.tapToTalk')}`}
-        className={`mic-fab fixed z-40 w-16 h-16 min-w-[64px] min-h-[64px] rounded-full bg-[#F97316] hover:bg-[#FB923C] text-[#101828] flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0B2A4A] ${
+        className={`mic-fab fixed z-40 w-16 h-16 min-w-[64px] min-h-[64px] rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#111827] flex items-center justify-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-[#111827] ${
           listening ? 'voice-listening-pulse' : ''
         }`}
       >

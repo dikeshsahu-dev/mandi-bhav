@@ -71,7 +71,7 @@ function ScreenFallback({ label }) {
     <div
       role="status"
       aria-live="polite"
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-8 text-center text-sm font-medium text-[#475467] flex flex-col items-center gap-3"
+      className="bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] px-4 py-8 text-center text-sm font-medium text-[#57534E] flex flex-col items-center gap-3"
     >
       <LogoMark className="w-12 h-12" animate />
       <span>{label}</span>
@@ -399,7 +399,7 @@ export default function App() {
   }
 
   return (
-    <div className="app-shell-enter min-h-screen bg-[#F0F9FF] text-[#101828] flex flex-col">
+    <div className="app-shell-enter min-h-screen bg-[#FFFBEB] text-[#111827] flex flex-col">
       <a href="#main-content" className="skip-link">
         {t('header.skipToContent')}
       </a>
@@ -433,9 +433,9 @@ export default function App() {
         className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
         {/* Print rate-sheet header (screen-hidden) */}
-        <div className="hidden print:flex items-center justify-between border-b-2 border-[#0B2A4A] pb-2 mb-2">
+        <div className="hidden print:flex items-center justify-between border-b-2 border-[#111827] pb-2 mb-2">
           <BrandLockup variant="horizontal" size="sm" />
-          <span className="font-mono text-[11px] text-[#475467]">{t('brand.edition')}</span>
+          <span className="font-mono text-[11px] text-[#57534E]">{t('brand.edition')}</span>
         </div>
 
         {role !== 'agent' &&
@@ -451,7 +451,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleOpenNotifications}
-            className="w-full text-left rounded-[3px] border-s-4 border-s-[#0B2A4A] border-y border-e border-[#E4E7EC] bg-[#E0F2FE] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B2A4A]"
+            className="w-full text-left rounded-[3px] border-s-4 border-s-[#111827] border-y border-e border-[#E5E0D5] bg-[#FEF3C7] px-4 py-3 text-sm font-semibold text-[#111827] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111827]"
           >
             {t('notif.banner', { count: unreadCount(availabilityRequests) })}
           </button>
@@ -576,19 +576,18 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="bg-[#0B2A4A] text-white print:hidden">
+      <footer className="bg-[#111827] text-white print:hidden">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 text-sm">
           <div>
             <div className="bg-white rounded-[3px] px-3 py-2 inline-block">
               <BrandLockup variant="horizontal" size="sm" />
             </div>
-            <p className="mt-3 leading-relaxed text-[#E0F2FE]">{t('footer.purpose')}</p>
-            <p className="mt-2 leading-relaxed text-[#BAE6FD]">{t('footer.coverage')}</p>
-            <p className="font-mono text-[11px] mt-3 text-[#BAE6FD]">{t('footer.rates')}</p>
+            <p className="mt-3 leading-relaxed text-[#FEF3C7]">{t('footer.purpose')}</p>
+            <p className="mt-2 leading-relaxed text-[#FDE68A]">{t('footer.coverage')}</p>
           </div>
 
           <nav aria-label={t('footer.sitemap')}>
-            <h3 className="font-serif text-base font-bold">{t('footer.sitemap')}</h3>
+            <h3 className="font-serif text-base font-bold text-[#FACC15]">{t('footer.sitemap')}</h3>
             <ul className="mt-2 flex flex-col">
               {[
                 ...(role !== 'agent'
@@ -614,7 +613,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateTab(tabId)}
-                    className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                    className="inline-flex items-center min-h-[48px] text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                   >
                     {t(labelKey)}
                   </button>
@@ -624,7 +623,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}
-                  className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  className="inline-flex items-center min-h-[48px] text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                 >
                   {t('common.help')}
                 </button>
@@ -634,7 +633,7 @@ export default function App() {
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Feedback&body=Namaste%20DigiMandi%20Team%2C%0A%0AMeri%20pratikriya%3A%0A"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  className="inline-flex items-center min-h-[48px] text-left text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                 >
                   {t('footer.feedback')}
                 </a>
@@ -643,7 +642,7 @@ export default function App() {
           </nav>
 
           <nav aria-label={t('footer.govLinks')}>
-            <h3 className="font-serif text-base font-bold">{t('footer.govLinks')}</h3>
+            <h3 className="font-serif text-base font-bold text-[#FACC15]">{t('footer.govLinks')}</h3>
             <ul className="mt-2 flex flex-col">
               {[
                 ['AGMARKNET', 'https://agmarknet.gov.in', 'help.linkAgmarknet'],
@@ -656,7 +655,7 @@ export default function App() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[48px] text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                    className="inline-flex items-center min-h-[48px] text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                   >
                     {t(labelKey)}
                   </a>
@@ -666,14 +665,14 @@ export default function App() {
           </nav>
 
           <div>
-            <h3 className="font-serif text-base font-bold">{t('footer.helpTitle')}</h3>
+            <h3 className="font-serif text-base font-bold text-[#FACC15]">{t('footer.helpTitle')}</h3>
             <ul className="mt-2 flex flex-col">
               <li>
                 <button
                   type="button"
                   onClick={() => setFooterRequestOpen((value) => !value)}
                   aria-expanded={footerRequestOpen}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  className="inline-flex items-center min-h-[48px] text-left text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                 >
                   {t('footer.missingMandi')}
                 </button>
@@ -685,7 +684,7 @@ export default function App() {
                     if (role !== 'agent') navigateTab('board')
                     else setHelpOpen(true)
                   }}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  className="inline-flex items-center min-h-[48px] text-left text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                 >
                   {t('footer.reportPrice')}
                 </button>
@@ -694,13 +693,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}
-                  className="inline-flex items-center min-h-[48px] text-left text-[#E0F2FE] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
+                  className="inline-flex items-center min-h-[48px] text-left text-[#FEF3C7] hover:text-white hover:underline underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-[3px]"
                 >
                   {t('common.help')}
                 </button>
               </li>
             </ul>
-            <p className="mt-3 text-[#BAE6FD]">
+            <p className="mt-3 text-[#FDE68A]">
               {t('footer.contactUs')}:{' '}
               <a
                 href="https://mail.google.com/mail/?view=cm&fs=1&to=support@digimandi.in&su=DigiMandi%20Support&body=Namaste%20DigiMandi%20Team%2C%0A%0A"
@@ -711,8 +710,8 @@ export default function App() {
                 support@digimandi.in
               </a>
             </p>
-            <p className="mt-3 text-[#BAE6FD]">{t('footer.credit')}</p>
-            <p className="text-[#BAE6FD]">{t('footer.event')}</p>
+            <p className="mt-3 text-[#FDE68A]">{t('footer.credit')}</p>
+            <p className="text-[#FDE68A]">{t('footer.event')}</p>
           </div>
         </div>
 
@@ -726,9 +725,8 @@ export default function App() {
         ) : null}
 
         <div className="border-t border-white/25">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap gap-x-5 gap-y-1 text-xs text-[#BAE6FD]">
+          <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))] flex flex-col sm:flex-row flex-wrap gap-x-5 gap-y-1 text-xs text-[#FDE68A]">
             <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
-            <span>{t('footer.demo')}</span>
             <span>{t('notice.short')}</span>
             <span>
               {t('footer.lastUpdated')}: <Ltr>{formatDateDMY()}</Ltr>
@@ -743,7 +741,6 @@ export default function App() {
                 {t(`policy.${policy}`)}
               </button>
             ))}
-            <span>{t('footer.languageNote')}</span>
             <span className="font-mono text-[11px]">{t('brand.edition')}</span>
           </div>
         </div>

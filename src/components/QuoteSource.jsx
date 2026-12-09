@@ -10,23 +10,23 @@ export default function QuoteSource({ entry, compact = false }) {
 
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5 text-[11px] leading-relaxed">
-      <span className="text-[#475467]">{t('price.source')}:</span>
-      <span className="inline-flex items-center font-mono text-[10px] font-semibold text-[#0B2A4A] bg-[#F0F9FF] border border-[#0B2A4A]/30 px-1.5 py-0.5 rounded-[4px]">
+      <span className="text-[#57534E]">{t('price.source')}:</span>
+      <span className="inline-flex items-center font-mono text-[10px] font-semibold text-[#111827] bg-[#FFFBEB] border border-[#111827]/30 px-1.5 py-0.5 rounded-[4px]">
         {t(entry.source === 'govt' ? 'board.sourceGovt' : entry.isDemo ? 'board.sourceDemo' : 'board.sourceAgent')}
       </span>
       {entry.isVerified ? (
-        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#F0F9FF] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px]">
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#15803D] bg-[#FFFBEB] border border-[#15803D]/30 px-1.5 py-0.5 rounded-[4px]">
           <ShieldCheckIcon className="w-3 h-3" aria-hidden="true" />
           {t('price.verified')}
         </span>
       ) : (
-        <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#475467] bg-[#F0F9FF] border border-[#E4E7EC] px-1.5 py-0.5 rounded-[4px]">
+        <span className="inline-flex items-center font-mono text-[10px] font-medium text-[#57534E] bg-[#FFFBEB] border border-[#E5E0D5] px-1.5 py-0.5 rounded-[4px]">
           {t('price.agentPost')}
         </span>
       )}
-      <span className="font-medium text-[#101828]">{entry.agentName}</span>
+      <span className="font-medium text-[#111827]">{entry.agentName}</span>
       {!compact && updatedLabel ? (
-        <span className="text-[#475467]">
+        <span className="text-[#57534E]">
           {t('price.updated')}{' '}
           <time dateTime={new Date(entry.updatedAt).toISOString()}>
             <Ltr>{updatedLabel}</Ltr>

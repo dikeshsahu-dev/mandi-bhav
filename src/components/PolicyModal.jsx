@@ -75,7 +75,7 @@ export default function PolicyModal({ policy, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-40 bg-[#101828]/60 p-2 sm:p-6 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-40 bg-[#111827]/60 p-2 sm:p-6 overflow-y-auto overscroll-contain"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()
@@ -85,9 +85,9 @@ export default function PolicyModal({ policy, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t(`policy.${policy}`)}
-        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden"
+        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E5E0D5] rounded-[3px] overflow-hidden"
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 bg-[#0B2A4A] text-white">
+        <div className="flex items-start justify-between gap-3 px-5 py-4 bg-[#111827] text-white">
           <div className="flex items-start gap-3 min-w-0">
             <span className="shrink-0 rounded-[12px] ring-1 ring-white/30">
               <LogoMark className="w-10 h-10 block" />
