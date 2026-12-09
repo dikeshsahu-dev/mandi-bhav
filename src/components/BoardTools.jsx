@@ -13,8 +13,8 @@ import { BellIcon, DownloadIcon, MapPinIcon, StarIcon } from './Icons'
 import Ltr from './Ltr'
 
 const inputClass =
-  'w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]'
-const labelClass = 'block text-xs font-semibold text-[#101828] mb-1.5'
+  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]'
+const labelClass = 'block text-sm font-semibold text-[#101828] mb-1.5'
 
 export default function BoardTools({
   role,
@@ -91,7 +91,7 @@ export default function BoardTools({
           type="button"
           onClick={onToggleFavouritesOnly}
           aria-pressed={favouritesOnly}
-          className={`min-h-[48px] px-3 rounded-[3px] border text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${favouritesOnly ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]' : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'}`}
+          className={`flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-[3px] border text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${favouritesOnly ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]' : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'}`}
         >
           <StarIcon className="w-4 h-4" filled={favouritesOnly} />
           {t('board.favouritesOnly')}
@@ -99,7 +99,7 @@ export default function BoardTools({
         <button
           type="button"
           onClick={handleDownload}
-          className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] inline-flex items-center gap-1.5 hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="flex-1 sm:flex-none justify-center min-h-[52px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] inline-flex items-center gap-1.5 hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
         >
           <DownloadIcon className="w-4 h-4" />
           {t('board.downloadCsv')}
@@ -108,7 +108,7 @@ export default function BoardTools({
 
       {role === 'farmer' ? (
         <>
-          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4">
             <div className="flex items-start gap-2">
               <MapPinIcon className="w-5 h-5 text-[#0B3D2E] shrink-0" />
               <div className="min-w-0 flex-1">
@@ -135,7 +135,7 @@ export default function BoardTools({
                   <button
                     type="button"
                     onClick={handleSavePlace}
-                    className="sm:self-end min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     {t('place.save')}
                   </button>
@@ -147,7 +147,7 @@ export default function BoardTools({
                         onPreferredPlaceChange('')
                         setPlaceSaved(false)
                       }}
-                      className="sm:self-end min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                      className="sm:self-end w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                     >
                       {t('place.clear')}
                     </button>
@@ -162,7 +162,7 @@ export default function BoardTools({
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4">
             <div className="flex items-start gap-2">
               <BellIcon className="w-5 h-5 text-[#0B3D2E] shrink-0" />
               <div className="min-w-0 flex-1">
@@ -224,7 +224,7 @@ export default function BoardTools({
                       className={`${inputClass} font-mono tabular-nums`}
                     />
                   </div>
-                  <button type="submit" className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
+                  <button type="submit" className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
                     {t('alert.add')}
                   </button>
                 </form>

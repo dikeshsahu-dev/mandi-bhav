@@ -395,3 +395,91 @@ h1, h2, h3 {
     transition: none !important;
   }
 }
+
+
+/* ---- Round 11 mobile responsiveness ---- */
+/* Grid/flex children must be allowed to shrink instead of forcing overflow */
+.grid > * { min-width: 0; }
+img, svg, video { max-width: 100%; }
+select { max-width: 100%; }
+
+/* Smooth, contained horizontal scrolling for tables/chips/tabs */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #98A2B3 transparent;
+}
+.scroll-affordance {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.scroll-affordance::-webkit-scrollbar { display: none; }
+
+/* Sticky first column keeps the mandi/commodity name visible while scrolling */
+.sticky-first-col th:first-child,
+.sticky-first-col td:first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: #FFFFFF;
+  box-shadow: 1px 0 0 #E4E7EC;
+}
+.sticky-first-col thead th:first-child { background-color: #F7F8F7; z-index: 2; }
+.sticky-first-col.gov-table thead th:first-child { background-color: #0B3D2E; }
+
+/* Big thumb-friendly range slider */
+input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; }
+input[type='range']::-webkit-slider-runnable-track {
+  height: 8px; border-radius: 4px; background: #E4E7EC;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 30px; height: 30px; margin-top: -11px; border-radius: 50%;
+  background: #0B3D2E; border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.35);
+}
+input[type='range']::-moz-range-track { height: 8px; border-radius: 4px; background: #E4E7EC; }
+input[type='range']::-moz-range-thumb {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #0B3D2E; border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.35);
+}
+
+/* Voice mic + panel respect notched-phone safe areas */
+.mic-fab {
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  inset-inline-end: calc(16px + env(safe-area-inset-right, 0px));
+}
+.voice-sheet {
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 639px) {
+  body { font-size: 16px; line-height: 1.5; }
+  /* 16px form text stops iOS Safari auto-zoom on focus */
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  select, textarea { font-size: 16px !important; }
+  /* Lift the smallest descriptive text to readable sizes on phones */
+  .text-xs { font-size: 13px; line-height: 1.45; }
+  .text-\[11px\] { font-size: 12.5px; line-height: 1.45; }
+  .text-\[10px\] { font-size: 11.5px; }
+  .section-label { font-size: 12px; }
+  /* Fade at the trailing edge hints the tab/chip row scrolls sideways */
+  .tab-scroll {
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  [dir='rtl'] .tab-scroll {
+    mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+  }
+  .voice-sheet {
+    inset-inline: 12px;
+    width: auto;
+    max-height: calc(100dvh - 120px);
+  }
+  /* Long unbroken strings (keys, URLs) wrap instead of overflowing */
+  main a, main p, main li, main dd { overflow-wrap: anywhere; }
+}

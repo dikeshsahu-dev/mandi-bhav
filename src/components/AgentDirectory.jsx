@@ -56,12 +56,12 @@ export default function AgentDirectory({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('directory.searchPlaceholder')}
-              className="w-full min-h-[48px] pl-9 pr-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
+              className="w-full min-h-[52px] pl-9 pr-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
             />
           </div>
 
-          <div className="md:col-span-6 flex flex-wrap items-center gap-2 md:justify-end">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
+          <div className="md:col-span-6 tab-scroll scroll-affordance flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible md:justify-end pb-1 md:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <span className="shrink-0 text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
               {t('board.mandiFilter')}
             </span>
             {['All', ...mandis].map((mandi) => {
@@ -72,7 +72,7 @@ export default function AgentDirectory({
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
                   aria-pressed={active}
-                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -177,7 +177,7 @@ export default function AgentDirectory({
                   <a
                     href={`tel:+91${digits}`}
                     aria-label={`${t('directory.call')}: ${agent.name}, ${agent.phone}`}
-                    className="min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="min-h-[52px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     <PhoneIcon className="w-4 h-4" />
                     <span>{t('directory.call')}</span>
@@ -187,7 +187,7 @@ export default function AgentDirectory({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp: ${agent.name}, ${agent.phone}`}
-                    className="min-h-[48px] px-3 rounded-[3px] border border-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                    className="min-h-[52px] px-3 rounded-[3px] border border-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     <MessageCircleIcon className="w-4 h-4" />
                     <span>{t('directory.whatsapp')}</span>
@@ -202,7 +202,7 @@ export default function AgentDirectory({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${t('transport.directions')}: ${agent.mandi}`}
-                  className="mt-3 min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+                  className="mt-3 min-h-[52px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold flex flex-wrap items-center justify-center gap-1.5 text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                 >
                   <MapPinIcon className="w-4 h-4" />
                   <span>{t('transport.directions')}</span>

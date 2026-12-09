@@ -24,7 +24,7 @@ export default function NotificationsPanel({ requests, onClose, onPostPrice, onM
     <div
       role="dialog"
       aria-label={t('notif.title')}
-      className="fixed inset-x-4 top-20 sm:left-auto sm:right-5 sm:w-[420px] z-50 bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden"
+      className="fixed inset-x-3 top-[calc(12px+env(safe-area-inset-top,0px))] sm:inset-x-auto sm:top-20 sm:right-5 sm:w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain z-50 bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] shadow-[0_8px_30px_rgba(16,24,40,0.18)]"
     >
       <div className="bg-[#0B3D2E] text-white px-4 py-3 flex items-center justify-between gap-2">
         <span className="font-semibold text-sm">{t('notif.title')}</span>

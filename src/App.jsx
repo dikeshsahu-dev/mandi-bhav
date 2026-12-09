@@ -411,7 +411,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         key={effectiveTab}
-        className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-28' : ''}`}
+        className={`screen-enter flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-6 focus:outline-none ${role === 'farmer' ? 'pb-32' : ''}`}
       >
         {role === 'agent' && unseenRequests.length > 0 ? (
           <button
@@ -534,8 +534,8 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="border-t-[3px] border-t-[#0B3D2E] bg-[#FFFFFF] px-4 sm:px-6 print:hidden">
-        <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-[#475467]">
+      <footer className="border-t-[3px] border-t-[#0B3D2E] bg-[#FFFFFF] px-3 sm:px-6 print:hidden">
+        <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-xs text-[#475467] pb-[calc(24px+env(safe-area-inset-bottom,0px))]">
           <div>
             <p className="font-serif text-lg font-bold text-[#0B3D2E] leading-none">Sabji ka Sensex</p>
             <p className="mt-2 leading-relaxed">{t('footer.demo')}</p>

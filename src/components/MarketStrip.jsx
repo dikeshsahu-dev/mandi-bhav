@@ -42,13 +42,13 @@ export default function MarketStrip({ quotes }) {
   return (
     <section
       aria-label={t('market.index')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] px-4 py-4"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] px-3.5 sm:px-4 py-4"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 sm:gap-4 items-center">
         <div className="min-w-0">
           <span className="section-label block">{t('market.index')}</span>
           <div className="mt-1 flex flex-wrap items-baseline gap-2">
-            <span className="font-mono text-4xl font-bold tabular-nums text-[#101828] leading-none">
+            <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-[#101828] leading-none">
               <Ltr>{index.value.toLocaleString('en-IN')}</Ltr>
             </span>
             <span
@@ -64,16 +64,16 @@ export default function MarketStrip({ quotes }) {
           <p className="text-[11px] text-[#475467] mt-0.5">{t('market.indexNote')}</p>
         </div>
 
-        <div className="justify-self-start sm:justify-self-center" aria-hidden="true">
+        <div className="justify-self-end sm:justify-self-center" aria-hidden="true">
           <Sparkline data={index.history} isPositive={isUp} formatValue={(value) => Math.round(value).toLocaleString('en-IN')} />
         </div>
 
-        <div className="grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#E4E7EC] [&>*]:px-3 [&>*:first-child]:ps-0">
+        <div className="col-span-2 lg:col-span-1 grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#E4E7EC] [&>*]:px-3 [&>*:first-child]:ps-0">
           <Movers title={t('market.gainers')} items={index.gainers} tone="text-[#15803D]" />
           <Movers title={t('market.losers')} items={index.losers} tone="text-[#B91C1C]" />
         </div>
 
-        <div className="min-w-0 lg:text-right">
+        <div className="col-span-2 lg:col-span-1 min-w-0 lg:text-right flex flex-wrap items-center gap-x-3 gap-y-1 lg:block">
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border text-xs font-semibold ${
               status.isOpen

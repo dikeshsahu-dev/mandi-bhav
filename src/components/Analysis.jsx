@@ -42,9 +42,9 @@ function scale(value, min, max, start, end) {
 }
 
 function LineChart({ series, xLabels, ariaLabel, showBand }) {
-  const width = 720
-  const height = 300
-  const pad = { top: 18, right: 16, bottom: 38, left: 64 }
+  const width = 440
+  const height = 280
+  const pad = { top: 16, right: 10, bottom: 36, left: 58 }
   const allValues = series.flatMap((s) =>
     s.points.flatMap((p) => (showBand ? [p.min, p.max, p.value] : [p.value])),
   )
@@ -60,32 +60,34 @@ function LineChart({ series, xLabels, ariaLabel, showBand }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => min + (max - min) * ratio)
 
   return (
-    <div dir="ltr" className="w-full overflow-x-auto">
+    <div dir="ltr" className="w-full">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full min-w-[520px] h-auto"
+        className="w-full max-w-[720px] mx-auto h-auto"
         role="img"
         aria-label={ariaLabel}
       >
         {ticks.map((tick) => (
           <g key={tick}>
             <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke="#E4E7EC" strokeWidth="1" />
-            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="11" fill="#475467" fontFamily="IBM Plex Mono, monospace">
+            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="12.5" fill="#475467" fontFamily="IBM Plex Mono, monospace">
               {formatINR(Math.round(tick))}
             </text>
           </g>
         ))}
         {xLabels.map((label, i) => (
+          xLabels.length > 7 && i % 2 === 1 ? null : (
           <text
             key={`${label}-${i}`}
             x={x(i)}
             y={height - 12}
             textAnchor="middle"
-            fontSize="11"
+            fontSize="12.5"
             fill="#475467"
           >
             {label}
           </text>
+          )
         ))}
         {series.map((s, seriesIndex) => {
           const color = SERIES_COLORS[seriesIndex % SERIES_COLORS.length]
@@ -100,7 +102,7 @@ function LineChart({ series, xLabels, ariaLabel, showBand }) {
           return (
             <g key={s.mandi}>
               {band ? <polygon points={band} fill={color} opacity="0.12" /> : null}
-              <polyline points={line} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+              <polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
               {s.points.map((p) => (
                 <circle key={p.x} cx={x(p.x)} cy={y(p.value)} r="3.5" fill="#FFFFFF" stroke={color} strokeWidth="2" />
               ))}
@@ -113,9 +115,9 @@ function LineChart({ series, xLabels, ariaLabel, showBand }) {
 }
 
 function BarChart({ bars, ariaLabel, highestLabel }) {
-  const width = 720
-  const height = 280
-  const pad = { top: 30, right: 16, bottom: 42, left: 64 }
+  const width = 440
+  const height = 270
+  const pad = { top: 34, right: 10, bottom: 40, left: 58 }
   if (bars.length === 0) return null
   const max = Math.max(...bars.map((bar) => bar.modal)) * 1.15
   const slot = (width - pad.left - pad.right) / bars.length
@@ -123,12 +125,12 @@ function BarChart({ bars, ariaLabel, highestLabel }) {
   const y = (value) => scale(value, 0, max, height - pad.bottom, pad.top)
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((ratio) => max * ratio)
   return (
-    <div dir="ltr" className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full min-w-[520px] h-auto" role="img" aria-label={ariaLabel}>
+    <div dir="ltr" className="w-full">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-[720px] mx-auto h-auto" role="img" aria-label={ariaLabel}>
         {ticks.map((tick) => (
           <g key={tick}>
             <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke="#E4E7EC" />
-            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="11" fill="#475467" fontFamily="IBM Plex Mono, monospace">
+            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="12.5" fill="#475467" fontFamily="IBM Plex Mono, monospace">
               {formatINR(Math.round(tick))}
             </text>
           </g>
@@ -147,15 +149,15 @@ function BarChart({ bars, ariaLabel, highestLabel }) {
                 fill={isHighest ? '#E8590C' : '#0B3D2E'}
                 opacity={isHighest ? 1 : 0.82}
               />
-              <text x={cx} y={y(bar.modal) - 8} textAnchor="middle" fontSize="12" fontWeight="700" fill="#101828" fontFamily="IBM Plex Mono, monospace">
+              <text x={cx} y={y(bar.modal) - 8} textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#101828" fontFamily="IBM Plex Mono, monospace">
                 {formatINR(bar.modal)}
               </text>
               {isHighest ? (
-                <text x={cx} y={y(bar.modal) - 24} textAnchor="middle" fontSize="10" fontWeight="700" fill="#B54708">
+                <text x={cx} y={y(bar.modal) - 24} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#B54708">
                   {highestLabel}
                 </text>
               ) : null}
-              <text x={cx} y={height - 14} textAnchor="middle" fontSize="12" fill="#101828">
+              <text x={cx} y={height - 14} textAnchor="middle" fontSize="13" fill="#101828">
                 {bar.mandi}
               </text>
             </g>
@@ -167,9 +169,9 @@ function BarChart({ bars, ariaLabel, highestLabel }) {
 }
 
 function SeasonalChart({ data, currentMonth, language, t, ariaLabel }) {
-  const width = 720
-  const height = 280
-  const pad = { top: 34, right: 16, bottom: 38, left: 52 }
+  const width = 440
+  const height = 270
+  const pad = { top: 36, right: 10, bottom: 36, left: 44 }
   const values = data.map((d) => d.index)
   const min = Math.min(0.75, ...values) - 0.03
   const max = Math.max(1.3, ...values) + 0.03
@@ -180,18 +182,18 @@ function SeasonalChart({ data, currentMonth, language, t, ariaLabel }) {
   const line = data.map((d) => `${x(d.month)},${y(d.index)}`).join(' ')
   const area = `${pad.left},${height - pad.bottom} ${line} ${width - pad.right},${height - pad.bottom}`
   return (
-    <div dir="ltr" className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full min-w-[520px] h-auto" role="img" aria-label={ariaLabel}>
+    <div dir="ltr" className="w-full">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-[720px] mx-auto h-auto" role="img" aria-label={ariaLabel}>
         {[0.8, 0.9, 1.0, 1.1, 1.2, 1.3].filter((v) => v >= min && v <= max).map((tick) => (
           <g key={tick}>
             <line x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} stroke={tick === 1 ? '#98A2B3' : '#E4E7EC'} strokeDasharray={tick === 1 ? '5 4' : undefined} />
-            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="11" fill="#475467" fontFamily="IBM Plex Mono, monospace">
+            <text x={pad.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="12.5" fill="#475467" fontFamily="IBM Plex Mono, monospace">
               {tick.toFixed(2)}
             </text>
           </g>
         ))}
         <polygon points={area} fill="#0B3D2E" opacity="0.08" />
-        <polyline points={line} fill="none" stroke="#0B3D2E" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        <polyline points={line} fill="none" stroke="#0B3D2E" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
         {data.map((d) => (
           <g key={d.month}>
             <circle
@@ -202,18 +204,20 @@ function SeasonalChart({ data, currentMonth, language, t, ariaLabel }) {
               stroke={d.month === currentMonth ? '#101828' : '#0B3D2E'}
               strokeWidth="2"
             />
-            <text x={x(d.month)} y={height - 12} textAnchor="middle" fontSize="11" fill={d.month === currentMonth ? '#101828' : '#475467'} fontWeight={d.month === currentMonth ? '700' : '400'}>
-              {monthName(language, d.month)}
-            </text>
+            {d.month % 2 === 0 || d.month === currentMonth ? (
+              <text x={x(d.month)} y={height - 10} textAnchor="middle" fontSize="12.5" fill={d.month === currentMonth ? '#101828' : '#475467'} fontWeight={d.month === currentMonth ? '700' : '400'}>
+                {monthName(language, d.month)}
+              </text>
+            ) : null}
           </g>
         ))}
-        <text x={x(peak.month)} y={y(peak.index) - 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="#B54708">
+        <text x={x(peak.month)} y={y(peak.index) - 12} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#B54708">
           {t('analysis.peak')} {peak.index.toFixed(2)}
         </text>
-        <text x={x(trough.month)} y={y(trough.index) + 20} textAnchor="middle" fontSize="11" fontWeight="700" fill="#175CD3">
+        <text x={x(trough.month)} y={y(trough.index) + 20} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#175CD3">
           {t('analysis.trough')} {trough.index.toFixed(2)}
         </text>
-        <text x={x(currentMonth)} y={Math.max(14, y(data[currentMonth].index) - 16)} textAnchor="middle" fontSize="11" fontWeight="700" fill="#101828">
+        <text x={x(currentMonth)} y={Math.max(14, y(data[currentMonth].index) - 16)} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#101828">
           {t('analysis.currentMonth')}
         </text>
       </svg>
@@ -275,11 +279,11 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       : Array.from({ length: 7 }, (_, i) => dayLabel(6 - i))
 
   const selectClass =
-    'min-h-[48px] w-full rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] px-3 text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]'
+    'min-h-[52px] w-full rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] px-3 text-base sm:text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]'
 
   return (
     <section aria-label={t('tab.analysis')} className="space-y-4">
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
         <span className="section-label block">{t('tab.analysis')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
           {t('analysis.heading')}
@@ -371,7 +375,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           ].map((item) => (
             <div key={item.label} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4">
               <span className="section-label block">{item.label}</span>
-              <div className={`mt-1.5 font-mono text-lg font-bold tabular-nums ${item.tone || 'text-[#101828]'}`}>
+              <div className={`mt-1.5 font-mono text-base sm:text-lg font-bold tabular-nums break-words ${item.tone || 'text-[#101828]'}`}>
                 <Ltr>{item.value}</Ltr>
               </div>
             </div>
@@ -379,7 +383,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
         </div>
       ) : null}
 
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.trendTitle')}</h3>
@@ -431,7 +435,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
 
         {showTable && trend.length > 0 ? (
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+            <table className="sticky-first-col w-full min-w-[480px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-xs text-[#475467]">
                   <th className="py-2.5 px-3 font-semibold">{t('analysis.tablePeriod')}</th>
@@ -462,7 +466,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.barTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{vegName}</p>
           {bars.length > 0 ? (
@@ -476,7 +480,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           )}
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.seasonTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{t('analysis.seasonSub')}</p>
           <SeasonalChart
@@ -492,7 +496,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           </p>
           {showTable ? (
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+              <table className="sticky-first-col w-full min-w-[360px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-xs text-[#475467]">
                     <th className="py-2 px-3 font-semibold">{t('analysis.tablePeriod')}</th>
@@ -518,7 +522,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.guidanceTitle')}</h3>
           <p className="mt-2 text-sm text-[#101828]">
             {t('analysis.guidanceBody', { veg: vegName, sow: sowList, sell: sellList })}
@@ -538,7 +542,7 @@ export default function Analysis({ quotes, mandis, vegetables }) {
           </p>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
           <h3 className="font-serif text-xl font-bold text-[#0B3D2E]">{t('analysis.recommendTitle')}</h3>
           <p className="text-xs text-[#475467] mt-0.5">{t('analysis.recommendSub')}</p>
           <ol className="mt-4 space-y-3">

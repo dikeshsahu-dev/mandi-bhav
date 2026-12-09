@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { formatChangePct, formatDateDMY } from '../utils/format'
 import Ltr from './Ltr'
@@ -56,6 +57,15 @@ export default function Header({
   onOpenHelp,
 }) {
   const { t } = useLanguage()
+  const tabBarRef = useRef(null)
+  // Keep the active tab visible inside the horizontally scrolling tab bar
+  useEffect(() => {
+    const bar = tabBarRef.current
+    const active = bar?.querySelector('[aria-current="page"]')
+    if (!bar || !active) return
+    const target = active.offsetLeft - (bar.clientWidth - active.clientWidth) / 2
+    bar.scrollTo({ left: Math.max(0, target), behavior: 'smooth' })
+  }, [activeTab, role])
   const isUp = marketAvgChange >= 0
   const tabs =
     role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
@@ -65,12 +75,12 @@ export default function Header({
     <header className="bg-[#FFFFFF] text-[#101828]">
       {/* Gazette top line: date, edition, role/source */}
       <div className="border-b border-[#E4E7EC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#475467]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#475467]">
           <span className="font-mono tabular-nums">
             <Ltr>{todayLabel}</Ltr>
             <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
           </span>
-          <span className="font-medium">Bhilai &middot; Durg &middot; Raipur</span>
+          <span className="font-medium hidden min-[480px]:inline">Bhilai &middot; Durg &middot; Raipur</span>
           <span className="inline-flex items-center gap-2">
             <span className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-[#101828] text-[#101828] font-mono text-[10px] font-semibold leading-none">
               {t(hasDemoEntries ? 'board.sourceDemo' : 'board.sourceAgent')}
@@ -87,11 +97,11 @@ export default function Header({
       </div>
 
       {/* Masthead nameplate */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-3 flex flex-wrap items-end justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <div className="flex items-center gap-3 min-w-0">
-          <LogoMark className="w-11 h-11 sm:w-14 sm:h-14 shrink-0" />
+          <LogoMark className="w-10 h-10 sm:w-14 sm:h-14 shrink-0" />
           <div className="min-w-0">
-            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-none text-[#0B3D2E]">
+            <h1 className="font-serif text-[26px] min-[400px]:text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-none text-[#0B3D2E] whitespace-nowrap">
               Sabji ka Sensex
             </h1>
             <p className="text-[11px] sm:text-xs text-[#475467] mt-1.5 font-medium">
@@ -115,7 +125,7 @@ export default function Header({
           </div>
 
           <span
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[3px] border border-[#E4E7EC] text-[11px] font-mono text-[#475467]"
+            className="hidden min-[480px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[3px] border border-[#E4E7EC] text-[11px] font-mono text-[#475467]"
             title={t('header.offlineReady')}
           >
             {isOnline ? (
@@ -169,9 +179,9 @@ export default function Header({
 
       {/* Utility row */}
       <div className="bg-[#F7F8F7] border-y border-[#E4E7EC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
           <LanguageSelect id="header-language-select" />
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto justify-between sm:justify-start">
             <AccessibilityControls
               textScale={textScale}
               onTextScale={onTextScale}
@@ -181,7 +191,7 @@ export default function Header({
             <button
               type="button"
               onClick={onOpenHelp}
-              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <HelpIcon className="w-4 h-4" />
               {t('common.help')}
@@ -189,7 +199,7 @@ export default function Header({
             <button
               type="button"
               onClick={onChangeRole}
-              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="min-h-[48px] px-2.5 sm:px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:border-[#0B3D2E] text-[#101828] text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('header.changeRole')}
             </button>
@@ -199,7 +209,7 @@ export default function Header({
 
       {/* Newspaper section tabs */}
       <nav aria-label={t('header.navLabel')} className="bg-[#FFFFFF]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-stretch overflow-x-auto">
+        <div ref={tabBarRef} className="tab-scroll scroll-affordance max-w-7xl mx-auto px-3 sm:px-6 flex items-stretch overflow-x-auto">
           {tabs.map((tab) => {
             const Icon = tab.icon
             const active = activeTab === tab.id
@@ -209,10 +219,10 @@ export default function Header({
                 type="button"
                 onClick={() => onChangeTab(tab.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex items-center gap-1.5 min-h-[48px] border-b-[3px] whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E] ${
+                className={`inline-flex shrink-0 items-center gap-1.5 min-h-[52px] border-b-[3px] whitespace-nowrap transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E] ${
                   tab.secondary
-                    ? 'ms-auto px-2.5 text-[11px] font-medium'
-                    : 'px-3.5 text-[13px] font-semibold'
+                    ? 'ms-2 sm:ms-auto px-2.5 text-[12px] font-medium'
+                    : 'px-3 sm:px-3.5 text-sm font-semibold'
                 } ${
                   active
                     ? 'border-[#0B3D2E] text-[#0B3D2E]'

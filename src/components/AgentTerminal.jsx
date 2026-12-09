@@ -263,7 +263,7 @@ export default function AgentTerminal({
               id="terminal-veg-select"
               value={selectedVegId}
               onChange={(e) => onSelectVegId(e.target.value)}
-              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             >
               {vegetables.map((veg) => (
                 <option key={veg.id} value={veg.id}>
@@ -308,7 +308,7 @@ export default function AgentTerminal({
               max="500"
               value={lotQuintals}
               onChange={(e) => onLotQuintalsChange(Math.max(1, Math.min(500, Number(e.target.value) || 1)))}
-              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             />
           </div>
 
@@ -327,7 +327,7 @@ export default function AgentTerminal({
                 onOriginChange(nextOrigin)
                 runAgent(selectedVegId, lotQuintals, nextOrigin)
               }}
-              className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+              className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
             >
               {DISPATCH_ORIGINS.map((origin) => (
                 <option key={origin.id} value={origin.id}>
@@ -340,7 +340,7 @@ export default function AgentTerminal({
           <div className="md:col-span-2 flex items-center gap-2">
             <button
               type="submit"
-              className="flex-1 min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
+              className="flex-1 min-h-[52px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
             >
               <PlayIcon className="w-3.5 h-3.5" />
               <span>{t('terminal.runAgent')}</span>
@@ -445,7 +445,7 @@ export default function AgentTerminal({
       {/* Main Structured 12-Col Terminal Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* CENTERPIECE: Dark Terminal Agent Log (#101828) */}
-        <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[3px] flex flex-col min-h-[380px]">
+        <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[3px] flex flex-col min-h-[260px] lg:min-h-[380px]">
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <TerminalIcon className="w-4 h-4 text-[#0B3D2E]" />
@@ -473,7 +473,7 @@ export default function AgentTerminal({
 
           <div
             dir="ltr"
-            className="flex-1 p-4 font-mono text-[12px] leading-relaxed overflow-y-auto space-y-2.5 text-left"
+            className="flex-1 p-3.5 sm:p-4 font-mono text-[13px] leading-relaxed overflow-y-auto max-h-[320px] lg:max-h-none space-y-2.5 text-left"
             aria-live="polite"
           >
             {visibleLogs.length === 0 ? (
@@ -541,7 +541,7 @@ export default function AgentTerminal({
         {/* RIGHT STACK: Decision Report + Financial Comparison Table */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* DECISION REPORT (Editorial Summary Block) */}
-          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E7EC]">
               <span className="section-label">{t('terminal.decisionReport')}</span>
               {analysisSnapshot ? (
@@ -569,7 +569,7 @@ export default function AgentTerminal({
                     <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
                       <span>{t('terminal.recommended')}</span>
                     </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B3D2E] leading-tight">
+                    <h2 className="font-serif text-[22px] sm:text-3xl font-bold tracking-[-0.025em] text-[#0B3D2E] leading-tight">
                       {t('terminal.sellAt', { mandi: analysisSnapshot.best.mandi })}
                     </h2>
                     <p className="text-xs text-[#475467] mt-1 flex items-center gap-1.5 flex-wrap">
@@ -582,7 +582,7 @@ export default function AgentTerminal({
 
                   <div className="sm:text-right border-t sm:border-t-0 sm:border-l border-[#E4E7EC] pt-3 sm:pt-0 sm:pl-5 shrink-0">
                     <span className="section-label block">{t('terminal.netAdvantageVs', { mandi: analysisSnapshot.baseline.mandi })}</span>
-                    <div className="font-mono text-3xl sm:text-4xl font-bold text-[#15803D] tabular-nums tracking-tight mt-0.5">
+                    <div className="font-mono text-[28px] sm:text-4xl font-bold text-[#15803D] tabular-nums tracking-tight mt-0.5 break-words">
                       <Ltr>{formatSignedINR(displayedProfitGain)}</Ltr>
                     </div>
                     <span className="font-mono text-[11px] text-[#475467] tabular-nums block mt-0.5">
@@ -767,7 +767,7 @@ export default function AgentTerminal({
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[760px] border-collapse text-left">
+                <table className="sticky-first-col w-full min-w-[680px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
@@ -865,7 +865,7 @@ export default function AgentTerminal({
                 <span className="section-label">{t('terminal.costBreakdown')}</span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[900px] border-collapse text-left">
+                <table className="sticky-first-col w-full min-w-[820px] border-collapse text-left">
                   <thead>
                     <tr className="border-b border-[#E4E7EC] bg-[#F7F8F7] text-[10px] font-mono uppercase tracking-wider text-[#475467]">
                       <th className="py-2.5 px-3 font-semibold">{t('terminal.mandi')}</th>
@@ -915,7 +915,7 @@ export default function AgentTerminal({
                       id="what-if-mandi"
                       value={whatIfMandi}
                       onChange={(e) => setWhatIfMandi(e.target.value)}
-                      className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                      className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm font-medium text-[#101828] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
                     >
                       {mandis.map((mandi) => (
                         <option key={mandi} value={mandi}>{mandi}</option>
@@ -935,7 +935,7 @@ export default function AgentTerminal({
                       value={whatIfDelta}
                       onChange={(e) => setWhatIfDelta(Number(e.target.value))}
                       aria-valuetext={`${whatIfDelta} rupees per quintal`}
-                      className="w-full min-h-[48px] accent-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
+                      className="w-full min-h-[52px] accent-[#0B3D2E] cursor-pointer touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -951,7 +951,7 @@ export default function AgentTerminal({
                         step="50"
                         value={whatIfDelta}
                         onChange={(e) => setWhatIfDelta(Math.max(-500, Math.min(500, Number(e.target.value) || 0)))}
-                        className="w-full min-h-[48px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
+                        className="w-full min-h-[52px] px-3 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] font-mono text-base sm:text-sm font-semibold text-[#101828] tabular-nums focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF]"
                       />
                     </div>
                     <button

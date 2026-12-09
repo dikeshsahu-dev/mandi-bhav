@@ -33,7 +33,7 @@ export default function HelpCentre({ onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-40 bg-[#101828]/60 p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-40 bg-[#101828]/60 p-2 sm:p-6 overflow-y-auto overscroll-contain"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose()

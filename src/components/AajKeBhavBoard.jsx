@@ -115,7 +115,7 @@ export default function AajKeBhavBoard({
         <AvailabilityForm onSubmitAvailability={onSubmitAvailability} />
       ) : null}
 
-      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-4">
+      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-3.5 sm:p-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">{t('tab.board')}</span>
@@ -145,7 +145,7 @@ export default function AajKeBhavBoard({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t('board.searchPlaceholder')}
-              className="w-full min-h-[48px] pl-9 pr-9 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
+              className="w-full min-h-[52px] pl-9 pr-12 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] placeholder:text-[#475467] focus:outline-none focus:border-[#0B3D2E] focus:bg-[#FFFFFF] transition-colors"
             />
             {searchQuery ? (
               <button
@@ -155,15 +155,15 @@ export default function AajKeBhavBoard({
                 setFavouritesOnly(false)
               }}
                 aria-label={t('board.clearSearch')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-[4px] text-[#475467] hover:text-[#101828] cursor-pointer"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-[#475467] hover:text-[#101828] cursor-pointer"
               >
-                <CloseIcon className="w-3.5 h-3.5" />
+                <CloseIcon className="w-4 h-4" />
               </button>
             ) : null}
           </div>
 
-          <div className="md:col-span-6 flex flex-wrap items-center gap-2 md:justify-end">
-            <span className="inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
+          <div className="md:col-span-6 tab-scroll scroll-affordance flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible md:justify-end pb-1 md:pb-0 -mx-3.5 px-3.5 sm:mx-0 sm:px-0">
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#475467] mr-1">
               <SlidersIcon className="w-3.5 h-3.5" />
               <span>{t('board.mandiFilter')}</span>
             </span>
@@ -174,7 +174,7 @@ export default function AajKeBhavBoard({
                   key={mandi}
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
-                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
+                  className={`shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-[4px] text-sm font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -189,7 +189,7 @@ export default function AajKeBhavBoard({
       </div>
 
       {cards.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-8 text-center space-y-2.5">
+        <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-6 sm:p-8 text-center space-y-2.5">
           <span className="section-label block">{t('board.noMatch')}</span>
           <p className="font-serif text-lg font-bold text-[#101828]">
             {favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}

@@ -71,7 +71,7 @@ export default function GovDataPanel() {
   }[status]
 
   return (
-    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4 space-y-3">
+    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="section-label block">{t('gov.section')}</span>
@@ -138,7 +138,7 @@ export default function GovDataPanel() {
           type="button"
           onClick={handleFetch}
           disabled={!apiKey || fetching}
-          className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
         >
           {fetching ? t('gov.fetching') : t('gov.fetch')}
         </button>
@@ -149,7 +149,7 @@ export default function GovDataPanel() {
 
       {targetRecords.length > 0 ? (
         <div className="overflow-x-auto border border-[#E4E7EC] rounded-[3px]">
-          <table className="w-full min-w-[760px] border-collapse text-left">
+          <table className="sticky-first-col gov-table w-full min-w-[680px] border-collapse text-left">
             <thead>
               <tr className="bg-[#0B3D2E] text-white text-[11px] font-mono uppercase">
                 <th className="px-3 py-2.5">{t('gov.commodity')}</th>

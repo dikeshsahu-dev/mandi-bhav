@@ -27,16 +27,16 @@ export default function PriceTicker({ quotes }) {
       return (
         <div
           key={`${veg.id}-${suffix}`}
-          className="inline-flex items-center gap-2 px-4 py-1.5 border-r border-white/15 shrink-0 font-mono"
+          className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 border-r border-white/15 shrink-0 font-mono"
         >
           <VegetableIcon vegetable={veg} className="w-4 h-4 shrink-0" />
           <span className="text-[11px] font-semibold tracking-wider text-white">
             <Ltr>{veg.code}</Ltr>
           </span>
-          <span className="text-[11px] text-white/80 font-sans">
+          <span className="text-[12px] text-white/80 font-sans">
             {veg.hindi} · {entry.mandi}
           </span>
-          <span className="text-xs font-medium text-white tabular-nums">
+          <span className="text-[13px] font-medium text-white tabular-nums">
             <Ltr>
               {formatINR(entry.minPrice)}–{formatINR(entry.maxPrice)}
             </Ltr>
@@ -63,9 +63,9 @@ export default function PriceTicker({ quotes }) {
       aria-label={t('ticker.featuredRates')}
     >
       <div className="flex items-stretch">
-        <div className="shrink-0 bg-[#0B3D2E] px-3 py-1.5 flex items-center gap-2 border-r border-white/15 z-10">
+        <div className="shrink-0 max-w-[40vw] bg-[#0B3D2E] px-2.5 sm:px-3 py-2 flex items-center gap-2 border-r border-white/15 z-10">
           <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white truncate">
             {t('ticker.featuredRates')}
           </span>
         </div>

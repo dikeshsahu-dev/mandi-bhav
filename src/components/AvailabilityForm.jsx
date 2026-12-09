@@ -4,8 +4,8 @@ import { PRICE_UNITS } from '../utils/units'
 import VegetableIcon from './VegetableIcon'
 
 const inputClass =
-  'w-full min-h-[48px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]'
-const labelClass = 'block text-xs font-semibold text-[#101828] mb-1.5'
+  'w-full min-h-[52px] px-3 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-base sm:text-sm text-[#101828] focus:outline-none focus:border-[#0B3D2E]'
+const labelClass = 'block text-sm font-semibold text-[#101828] mb-1.5'
 
 export default function AvailabilityForm({ onSubmitAvailability }) {
   const { t } = useLanguage()
@@ -47,7 +47,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
   return (
     <section
       aria-label={t('avail.title')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-3"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-3.5 sm:px-4 py-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -58,7 +58,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="w-full sm:w-auto min-h-[52px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
         >
           + {t('avail.button')}
         </button>
@@ -165,7 +165,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[48px] px-5 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+              className="w-full sm:w-auto min-h-[52px] px-5 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('avail.submit')}
             </button>

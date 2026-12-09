@@ -5,7 +5,7 @@ import Ltr from './Ltr'
 export function LanguageSelect({ id = 'language-select' }) {
   const { language, setLanguage, languages, t } = useLanguage()
   return (
-    <div className="inline-flex items-center gap-1.5">
+    <div className="inline-flex items-center gap-1.5 flex-1 min-w-0 sm:flex-none">
       <GlobeIcon className="w-4 h-4 text-[#0B3D2E] shrink-0" />
       <label htmlFor={id} className="sr-only">
         {t('header.language')}
@@ -15,7 +15,7 @@ export function LanguageSelect({ id = 'language-select' }) {
         value={language}
         onChange={(e) => setLanguage(e.target.value)}
         aria-label={t('header.language')}
-        className="min-h-[48px] px-2 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus:border-[#0B3D2E]"
+        className="min-h-[48px] flex-1 min-w-0 sm:flex-none px-2 rounded-[4px] bg-[#FFFFFF] border border-[#E4E7EC] text-sm font-medium text-[#101828] cursor-pointer focus:outline-none focus:border-[#0B3D2E]"
       >
         {languages.map((lang) => (
           <option key={lang.code} value={lang.code}>
