@@ -7,6 +7,8 @@
     <link rel="apple-touch-icon" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0B2A4A" />
+    <link rel="canonical" href="https://mandi-bhav-drab.vercel.app/" />
+    <meta name="robots" content="index, follow" />
     <meta
       name="description"
       content="DigiMandi - Sabji ka Sensex. Mandi Bhav and Mandi Agent for farmers and mandi agents across Chhattisgarh. Agent-entered prices, demo data."
@@ -19,7 +21,7 @@
       content="Kisaan ke liye mandi bhav, kharcha kaat ke shudh kamai aur awaaz agent. Mandi prices, net earnings after costs, and a voice agent for farmers. Demo data."
     />
     <meta property="og:url" content="https://mandi-bhav-drab.vercel.app/" />
-    <meta property="og:image" content="https://mandi-bhav-drab.vercel.app/favicon.svg" />
+    <meta property="og:image" content="https://mandi-bhav-drab.vercel.app/logo.svg" />
     <meta property="og:locale" content="hi_IN" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="DigiMandi | Sabji ka Sensex | मंडी भाव और सही बेचने का फैसला" />
@@ -27,16 +29,66 @@
       name="twitter:description"
       content="Kisaan ke liye mandi bhav aur kharcha kaat ke shudh kamai. Mandi prices and net earnings for farmers. Demo data."
     />
-    <meta name="twitter:image" content="https://mandi-bhav-drab.vercel.app/favicon.svg" />
+    <meta name="twitter:image" content="https://mandi-bhav-drab.vercel.app/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Oriya:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mandi-bhav-drab.vercel.app/#website",
+            "url": "https://mandi-bhav-drab.vercel.app/",
+            "name": "DigiMandi",
+            "alternateName": "Sabji ka Sensex",
+            "inLanguage": ["hi", "en", "cg", "mr", "or", "bn", "pa", "gu", "te", "ta", "kn", "ml", "as", "ur"],
+            "description": "Mandi bhav, kharcha kaat ke shudh kamai aur awaaz agent, Chhattisgarh ke kisaanon ke liye. Demo data."
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://mandi-bhav-drab.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is modal price in a mandi?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Modal price is the rate at which most of the produce was sold that day. DigiMandi shows minimum, modal and maximum price per quintal for every vegetable." }
+              },
+              {
+                "@type": "Question",
+                "name": "Is DigiMandi data real mandi data?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Prices are entered by mandi agents on the platform. The demo shows sample data, clearly labelled. Always confirm the fresh rate with the agent before selling, because mandi prices keep changing." }
+              },
+              {
+                "@type": "Question",
+                "name": "What does verified agent mean?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A verified agent has completed identity verification on the platform, so farmers can see their contact number and call or WhatsApp them. Verified agent does not mean verified price." }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I contact DigiMandi?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Write to support@digimandi.in, or use the Feedback and missing-mandi request options in the website footer." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <title>DigiMandi | Sabji ka Sensex</title>
   </head>
   <body class="bg-[#F0F9FF] text-[#101828] antialiased selection:bg-[#0B2A4A] selection:text-white">
+    <noscript>
+      <div style="max-width:640px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;color:#0B2A4A">
+        <h1>DigiMandi | Sabji ka Sensex</h1>
+        <p>Chhattisgarh ke kisaanon ke liye mandi bhav, kharcha kaat ke shudh kamai, mandi tulna aur awaaz agent. Mandi prices, net earnings after transport and commission, mandi comparison and a voice agent for farmers, in 14 languages. Prices shown are demo data; confirm the fresh rate with the agent before selling.</p>
+        <p>Is website ke liye JavaScript chahiye. Kripya browser me JavaScript chalu karein.</p>
+        <p>Sampark / Contact: <a href="mailto:support@digimandi.in">support@digimandi.in</a></p>
+      </div>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
