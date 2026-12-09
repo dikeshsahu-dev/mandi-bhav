@@ -1,6 +1,9 @@
 import { useLanguage } from '../i18n/LanguageContext'
+import { formatDateDMY } from '../utils/format'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
-import { ArrowRightIcon, ShieldCheckIcon, SproutIcon, TagIcon, TrendLineIcon } from './Icons'
+import { ArrowRightIcon, SproutIcon, TagIcon } from './Icons'
+import LogoMark from './LogoMark'
+import Ltr from './Ltr'
 
 export default function RoleEntry({
   onSelectRole,
@@ -13,29 +16,35 @@ export default function RoleEntry({
 
   return (
     <div className="app-shell-enter min-h-screen bg-[#FFFFFF] text-[#101828] flex flex-col">
-      <header className="bg-[#0B3D2E] text-white border-b border-[#06281D]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-[4px] border border-white/25 bg-[#083023] flex items-center justify-center shrink-0">
-              <TrendLineIcon className="w-5 h-5 text-[#E8590C]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <span className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.025em] leading-none">
-                  Sabji ka Sensex
-                </span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full border border-[#E8590C] text-[#FFD8A8] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none">
-                  DEMO
-                </span>
-              </div>
-              <p className="text-[11px] text-white/75 mt-1 tracking-wide">
-                Bhilai &middot; Raipur &middot; Durg
-              </p>
-            </div>
+      <header className="bg-[#FFFFFF]">
+        <div className="border-b border-[#E4E7EC]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#475467]">
+            <span className="font-mono tabular-nums">
+              <Ltr>{formatDateDMY()}</Ltr>
+              <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
+            </span>
+            <span className="font-medium">Bhilai &middot; Durg &middot; Raipur</span>
+            <span
+              data-latin
+              className="inline-flex items-center px-1.5 py-0.5 rounded-[3px] border border-[#101828] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none"
+            >
+              DEMO
+            </span>
           </div>
         </div>
-        <div className="bg-[#FFFFFF] border-b border-[#E4E7EC]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center gap-3">
+          <LogoMark className="w-12 h-12 sm:w-16 sm:h-16 shrink-0" />
+          <div className="min-w-0">
+            <span className="block font-serif text-4xl sm:text-6xl font-bold tracking-[-0.02em] leading-none text-[#0B3D2E]">
+              Sabji ka Sensex
+            </span>
+            <span className="block text-[11px] sm:text-xs text-[#475467] mt-2 font-medium">
+              Bhilai &middot; Durg &middot; Raipur
+            </span>
+          </div>
+        </div>
+        <div className="bg-[#F7F8F7] border-y border-[#E4E7EC]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
             <LanguageSelect id="entry-language-select" />
             <AccessibilityControls
               textScale={textScale}
@@ -45,70 +54,86 @@ export default function RoleEntry({
             />
           </div>
         </div>
+        <div className="double-rule" aria-hidden="true" />
       </header>
 
-      <main className="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <h1 className="entry-rise font-serif text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#0B3D2E] text-center leading-tight">
-          {t('entry.title')}
-        </h1>
-        <p className="entry-rise entry-delay-1 text-base text-[#475467] text-center mt-3">{t('entry.subtitle')}</p>
+      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <div className="lg:col-span-5">
+            <h1 className="entry-rise font-serif text-4xl sm:text-5xl font-bold tracking-[-0.02em] text-[#101828] leading-[1.08]">
+              {t('entry.title')}
+            </h1>
+            <p className="entry-rise entry-delay-1 text-base sm:text-lg text-[#475467] leading-relaxed mt-4 max-w-md">
+              {t('entry.subtitle')}
+            </p>
+          </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <button
-            type="button"
-            onClick={() => onSelectRole('farmer')}
-            className="entry-card entry-delay-2 text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition duration-200 hover:border-[#0B3D2E] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
-          >
-            <span className="w-12 h-12 rounded-[6px] bg-[#0B3D2E] text-white flex items-center justify-center">
-              <SproutIcon className="w-6 h-6" />
-            </span>
-            <span className="block text-xl font-semibold text-[#101828] mt-4">
-              {t('entry.farmerTitle')}
-            </span>
-            <span className="block text-sm text-[#475467] leading-relaxed mt-2 flex-1">
-              {t('entry.farmerDesc')}
-            </span>
-            <span className="mt-5 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold">
-              {t('entry.farmerButton')}
-              <ArrowRightIcon className="w-4 h-4" />
-            </span>
-          </button>
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <button
+              type="button"
+              onClick={() => onSelectRole('farmer')}
+              className="entry-card entry-delay-2 text-left bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] p-5 sm:p-6 flex gap-4 sm:gap-6 cursor-pointer transition-colors hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            >
+              <span className="font-mono text-2xl sm:text-3xl font-bold text-[#0B3D2E] tabular-nums leading-none pt-1">
+                <Ltr>01</Ltr>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <SproutIcon className="w-5 h-5 text-[#0B3D2E] shrink-0" />
+                  <span className="font-serif text-2xl font-bold text-[#101828] leading-tight">
+                    {t('entry.farmerTitle')}
+                  </span>
+                </span>
+                <span className="block text-sm text-[#475467] leading-relaxed mt-2">
+                  {t('entry.farmerDesc')}
+                </span>
+                <span className="mt-4 inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold">
+                  {t('entry.farmerButton')}
+                  <ArrowRightIcon className="w-4 h-4" />
+                </span>
+              </span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => onSelectRole('agent')}
-            className="entry-card entry-delay-3 text-left bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 min-h-[220px] flex flex-col cursor-pointer transition duration-200 hover:border-[#0B3D2E] hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
-          >
-            <span className="w-12 h-12 rounded-[6px] bg-[#0B3D2E] text-white flex items-center justify-center relative">
-              <TagIcon className="w-6 h-6" />
-              <ShieldCheckIcon className="w-4 h-4 absolute -bottom-1 -right-1 text-[#E8590C]" />
-            </span>
-            <span className="block text-xl font-semibold text-[#101828] mt-4">
-              {t('entry.agentTitle')}
-            </span>
-            <span className="block text-sm text-[#475467] leading-relaxed mt-2 flex-1">
-              {t('entry.agentDesc')}
-            </span>
-            <span className="mt-5 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold">
-              {t('entry.agentButton')}
-              <ArrowRightIcon className="w-4 h-4" />
-            </span>
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => onSelectRole('agent')}
+              className="entry-card entry-delay-3 text-left bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] p-5 sm:p-6 flex gap-4 sm:gap-6 cursor-pointer transition-colors hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            >
+              <span className="font-mono text-2xl sm:text-3xl font-bold text-[#0B3D2E] tabular-nums leading-none pt-1">
+                <Ltr>02</Ltr>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2">
+                  <TagIcon className="w-5 h-5 text-[#0B3D2E] shrink-0" />
+                  <span className="font-serif text-2xl font-bold text-[#101828] leading-tight">
+                    {t('entry.agentTitle')}
+                  </span>
+                </span>
+                <span className="block text-sm text-[#475467] leading-relaxed mt-2">
+                  {t('entry.agentDesc')}
+                </span>
+                <span className="mt-4 inline-flex items-center gap-1.5 min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold">
+                  {t('entry.agentButton')}
+                  <ArrowRightIcon className="w-4 h-4" />
+                </span>
+              </span>
+            </button>
 
-        <div className="mt-6 text-center">
-          <button
-            type="button"
-            onClick={() => onSelectRole('visitor')}
-            className="min-h-[48px] px-3 text-sm font-medium text-[#475467] underline underline-offset-4 hover:text-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
-          >
-            {t('entry.viewOnly')}
-          </button>
+            <div>
+              <button
+                type="button"
+                onClick={() => onSelectRole('visitor')}
+                className="min-h-[48px] px-1 text-sm font-medium text-[#475467] underline underline-offset-4 hover:text-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[3px]"
+              >
+                {t('entry.viewOnly')}
+              </button>
+            </div>
+          </div>
         </div>
       </main>
 
       <footer className="border-t border-[#E4E7EC] py-3 px-4 sm:px-6">
-        <p className="max-w-5xl mx-auto text-center text-xs text-[#475467]">
+        <p className="max-w-6xl mx-auto text-center text-xs text-[#475467]">
           {t('entry.demoLine')}
         </p>
       </footer>

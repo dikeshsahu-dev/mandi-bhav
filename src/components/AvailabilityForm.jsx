@@ -46,7 +46,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
   return (
     <section
       aria-label={t('avail.title')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] px-4 py-3"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -57,7 +57,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+          className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
         >
           + {t('avail.button')}
         </button>
@@ -163,7 +163,7 @@ export default function AvailabilityForm({ onSubmitAvailability }) {
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="w-full sm:w-auto min-h-[48px] px-5 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="w-full sm:w-auto min-h-[48px] px-5 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('avail.submit')}
             </button>

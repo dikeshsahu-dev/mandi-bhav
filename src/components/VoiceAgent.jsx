@@ -339,11 +339,11 @@ export default function VoiceAgent({
         <div
           role="dialog"
           aria-label={t('voice.title')}
-          className="fixed bottom-24 right-4 sm:right-5 z-40 w-[min(92vw,384px)] bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden"
+          className="fixed bottom-24 right-4 sm:right-5 z-40 w-[min(92vw,384px)] bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden"
         >
           <div className="bg-[#0B3D2E] text-white px-4 py-3 flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 font-semibold text-sm">
-              <VolumeIcon className="w-4 h-4 text-[#E8590C]" />
+              <VolumeIcon className="w-4 h-4 text-[#0B3D2E]" />
               {t('voice.title')}
             </span>
             <button
@@ -354,7 +354,7 @@ export default function VoiceAgent({
                 window.requestAnimationFrame(() => micButtonRef.current?.focus())
               }}
               aria-label={t('voice.closePanel')}
-              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <CloseIcon className="w-4 h-4" />
             </button>
@@ -400,7 +400,7 @@ export default function VoiceAgent({
               <a
                 href={`tel:+91${phoneDigits(callAgent.phone)}`}
                 aria-label={`${t('voice.callNow')}: ${callAgent.name}, ${callAgent.phone}`}
-                className="min-h-[56px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                className="min-h-[56px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-base font-semibold flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
               >
                 <PhoneIcon className="w-5 h-5" />
                 <span>
@@ -419,7 +419,7 @@ export default function VoiceAgent({
                   key={labelKey}
                   type="button"
                   onClick={() => askQuestion(query)}
-                  className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#0B3D2E] hover:bg-[#FFFFFF] hover:border-[#0B3D2E] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                  className="w-full min-h-[48px] px-3 rounded-[4px] text-left text-sm font-medium text-[#0B3D2E] hover:bg-[#FFFFFF] hover:border-[#0B3D2E] border border-transparent cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                 >
                   {t(labelKey)}
                 </button>
@@ -440,7 +440,7 @@ export default function VoiceAgent({
               />
               <button
                 type="submit"
-                className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
               >
                 {t('voice.ask')}
               </button>
@@ -450,7 +450,7 @@ export default function VoiceAgent({
               <button
                 type="button"
                 onClick={stopConversation}
-                className="w-full min-h-[48px] px-4 rounded-[6px] border border-[#B91C1C] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#B91C1C] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                className="w-full min-h-[48px] px-4 rounded-[3px] border border-[#B91C1C] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#B91C1C] text-sm font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
               >
                 {t('voice.stop')}
               </button>

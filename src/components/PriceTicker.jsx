@@ -28,7 +28,7 @@ export default function PriceTicker({ quotes }) {
           key={`${veg.id}-${suffix}`}
           className="inline-flex items-center gap-2 px-4 py-1.5 border-r border-white/15 shrink-0 font-mono"
         >
-          <span className="text-[11px] font-semibold tracking-wider text-[#FFA94D]">
+          <span className="text-[11px] font-semibold tracking-wider text-white">
             <Ltr>{veg.code}</Ltr>
           </span>
           <span className="text-[11px] text-white/80 font-sans">
@@ -62,8 +62,8 @@ export default function PriceTicker({ quotes }) {
     >
       <div className="flex items-stretch">
         <div className="shrink-0 bg-[#0B3D2E] px-3 py-1.5 flex items-center gap-2 border-r border-white/15 z-10">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E8590C]" aria-hidden="true" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FFD8A8]">
+          <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
             {t('ticker.featuredRates')}
           </span>
         </div>

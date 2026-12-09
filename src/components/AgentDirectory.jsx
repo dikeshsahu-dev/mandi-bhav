@@ -33,7 +33,7 @@ export default function AgentDirectory({
 
   return (
     <section aria-label={t('directory.heading')} className="space-y-4">
-      <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
+      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-4">
         <div className="pb-3 border-b border-[#E4E7EC]">
           <span className="section-label block">{t('tab.directory')}</span>
           <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
@@ -70,7 +70,7 @@ export default function AgentDirectory({
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
                   aria-pressed={active}
-                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -86,7 +86,7 @@ export default function AgentDirectory({
 
       <div
         role="note"
-        className="bg-[#FFF1E6] border border-[#E8590C] rounded-[6px] px-4 py-3 text-xs text-[#101828]"
+        className="bg-[#F7F8F7] border border-[#0B3D2E] rounded-[3px] px-4 py-3 text-xs text-[#101828]"
       >
         <strong className="font-mono uppercase tracking-wider text-[11px] mr-1.5">
           DEMO:
@@ -95,7 +95,7 @@ export default function AgentDirectory({
       </div>
 
       {filteredAgents.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center space-y-3">
+        <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-8 text-center space-y-3">
           <p className="text-sm font-medium text-[#101828]">{t('directory.noResults')}</p>
           <button
             type="button"
@@ -103,7 +103,7 @@ export default function AgentDirectory({
               onSearchChange('')
               onSelectMandi('All')
             }}
-            className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold cursor-pointer transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             {t('directory.clearFilters')}
           </button>
@@ -115,7 +115,7 @@ export default function AgentDirectory({
             return (
               <article
                 key={agent.id}
-                className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition duration-200 hover:border-[#0B3D2E]/40 hover:-translate-y-px"
+                className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-4 flex flex-col justify-between transition duration-200 hover:border-[#0B3D2E]/40 hover:-translate-y-px"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
@@ -159,7 +159,7 @@ export default function AgentDirectory({
                   {agent.verified ? (
                     <p className="mt-3 font-mono text-base font-bold tracking-wide text-[#0B3D2E] tabular-nums">
                       <Ltr>{agent.phone}</Ltr>
-                      <span className="ms-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-semibold text-[10px] align-middle">
+                      <span className="ms-2 px-1.5 py-0.5 rounded-[4px] bg-[#F7F8F7] text-[#101828] border border-[#0B3D2E]/40 font-semibold text-[10px] align-middle">
                         DEMO
                       </span>
                     </p>
@@ -175,7 +175,7 @@ export default function AgentDirectory({
                   <a
                     href={`tel:+91${digits}`}
                     aria-label={`${t('directory.call')}: ${agent.name}, ${agent.phone}`}
-                    className="min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    className="min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     <PhoneIcon className="w-4 h-4" />
                     <span>{t('directory.call')}</span>
@@ -185,7 +185,7 @@ export default function AgentDirectory({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`WhatsApp: ${agent.name}, ${agent.phone}`}
-                    className="min-h-[48px] px-3 rounded-[6px] border border-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    className="min-h-[48px] px-3 rounded-[3px] border border-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#0B3D2E] text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     <MessageCircleIcon className="w-4 h-4" />
                     <span>{t('directory.whatsapp')}</span>

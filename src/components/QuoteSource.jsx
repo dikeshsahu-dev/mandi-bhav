@@ -38,7 +38,7 @@ export default function QuoteSource({ entry, compact = false }) {
           className={`inline-flex items-center px-1.5 py-0.5 rounded-[4px] border font-semibold text-[10px] ${
             staleLevel === 'veryStale'
               ? 'bg-[#B91C1C] border-[#B91C1C] text-white'
-              : 'bg-[#FFF1E6] border-[#E8590C] text-[#101828]'
+              : 'bg-[#FFFFFF] border-[#B91C1C] text-[#B91C1C]'
           }`}
         >
           {t(staleLevel === 'veryStale' ? 'price.veryStale' : 'price.stale')}

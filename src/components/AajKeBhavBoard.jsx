@@ -115,7 +115,7 @@ export default function AajKeBhavBoard({
         <AvailabilityForm onSubmitAvailability={onSubmitAvailability} />
       ) : null}
 
-      <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-4">
+      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">{t('tab.board')}</span>
@@ -174,7 +174,7 @@ export default function AajKeBhavBoard({
                   key={mandi}
                   type="button"
                   onClick={() => onSelectMandi(mandi)}
-                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                  className={`min-h-[48px] px-3 rounded-[4px] text-xs font-medium border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -189,7 +189,7 @@ export default function AajKeBhavBoard({
       </div>
 
       {cards.length === 0 ? (
-        <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-8 text-center space-y-2.5">
+        <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-8 text-center space-y-2.5">
           <span className="section-label block">{t('board.noMatch')}</span>
           <p className="font-serif text-lg font-bold text-[#101828]">
             {favouritesOnly && !searchQuery ? t('board.noFavourites') : <>{t('board.noMatch')} &ldquo;{searchQuery}&rdquo;</>}
@@ -204,14 +204,14 @@ export default function AajKeBhavBoard({
                 onSearchChange('')
                 setFavouritesOnly(false)
               }}
-              className="inline-flex items-center min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="inline-flex items-center min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('board.showAll')}
             </button>
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-3 print-board">
           {cards.map(({ vegetable, entry }) => (
             <PriceCard
               key={entry.id}

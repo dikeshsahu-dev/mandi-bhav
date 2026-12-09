@@ -37,7 +37,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
 
   return (
     <section aria-label={t('compare.heading')} className="space-y-4">
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
         <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E4E7EC]">
           <div>
             <span className="section-label block">{t('tab.compare')}</span>
@@ -50,7 +50,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
             <button
               type="button"
               onClick={() => onAnalyzeInTerminal(selectedVeg.id)}
-              className="min-h-[48px] px-3.5 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-3.5 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <span>{t('compare.simulateProfit')}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -69,7 +69,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                   type="button"
                   onClick={() => setSelectedVegId(veg.id)}
                   aria-pressed={active}
-                  className={`flex items-center justify-between min-h-[48px] px-3 rounded-[4px] border text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                  className={`flex items-center justify-between min-h-[48px] px-3 rounded-[4px] border text-left transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -78,7 +78,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                   <span className="text-xs font-medium truncate">{veg.hindi}</span>
                   <span
                     className={`font-mono text-[10px] font-semibold ${
-                      active ? 'text-[#FFD8A8]' : 'text-[#475467]'
+                      active ? 'text-white/85' : 'text-[#475467]'
                     }`}
                   >
                     <Ltr>{veg.code}</Ltr>
@@ -91,7 +91,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
       </div>
 
       {highest ? (
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <span className="section-label block">{t('compare.bestRateLabel')}</span>
@@ -123,7 +123,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
           </div>
         </div>
       ) : (
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-6 text-center">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-6 text-center">
           <p className="text-sm font-medium text-[#101828]">{t('compare.noQuotes')}</p>
           <p className="text-xs text-[#475467] mt-1">
 {t('compare.noQuotesSub')}
@@ -132,7 +132,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
       )}
 
       {comparedMandis.length > 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+        <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
           <div className="px-4 py-3 border-b border-[#E4E7EC] flex items-center justify-between">
             <span className="section-label">{t('compare.tableTitle')}</span>
             <span className="font-mono text-[11px] text-[#475467]"><Ltr>{selectedVeg.code}</Ltr></span>
@@ -162,6 +162,9 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       ? Number(((diffFromHighest / highest.midPrice) * 100).toFixed(1))
                       : 0
                   const meta = MANDI_DETAILS[entry.mandi]
+                  const heatSpan = highest && lowest ? highest.midPrice - lowest.midPrice : 0
+                  const heat = heatSpan > 0 ? (entry.midPrice - lowest.midPrice) / heatSpan : 1
+                  const heatBg = `rgba(11, 61, 46, ${(0.03 + heat * 0.17).toFixed(3)})`
                   const isUp = entry.changePct > 0.04
                   const isDown = entry.changePct < -0.04
 
@@ -170,7 +173,7 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       key={entry.id}
                       className={
                         isHighest
-                          ? 'bg-[#FFF1E6] border-s-4 border-s-[#E8590C]'
+                          ? 'bg-[#FFFFFF] border-s-4 border-s-[#E8590C]'
                           : 'bg-[#FFFFFF] hover:bg-[#F7F8F7]'
                       }
                     >
@@ -200,7 +203,10 @@ export default function MandiCompare({ quotes, vegetables, onAnalyzeInTerminal }
                       <td className="py-3.5 px-4 text-right text-[#101828] whitespace-nowrap">
                         <Ltr>{formatINR(entry.minPrice)} – {formatINR(entry.maxPrice)}</Ltr>
                       </td>
-                      <td className="py-3.5 px-4 text-right font-bold text-[#0B3D2E] whitespace-nowrap">
+                      <td
+                        className="py-3.5 px-4 text-right font-bold text-[#0B3D2E] whitespace-nowrap"
+                        style={{ backgroundColor: heatBg }}
+                      >
                         <Ltr>{formatINR(entry.midPrice)}</Ltr>
                       </td>
                       <td

@@ -36,7 +36,7 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
       aria-label={ariaLabel}
       aria-pressed={textScale === value}
       title={ariaLabel}
-      className={`min-w-[48px] min-h-[48px] px-2 rounded-[4px] border font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${textClass} ${
+      className={`min-w-[48px] min-h-[48px] px-2 rounded-[4px] border font-semibold cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${textClass} ${
         textScale === value
           ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
           : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -63,7 +63,7 @@ export function AccessibilityControls({ textScale, onTextScale, highContrast, on
         aria-pressed={highContrast}
         aria-label={t('a11y.contrast')}
         title={t('a11y.contrast')}
-        className={`inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+        className={`inline-flex items-center gap-1.5 min-h-[48px] px-3 rounded-[4px] border text-sm font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
           highContrast
             ? 'bg-[#101828] text-white border-[#101828]'
             : 'bg-[#FFFFFF] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'

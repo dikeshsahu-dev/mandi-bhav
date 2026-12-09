@@ -103,7 +103,7 @@ export default function VerifyAgent({ mandis,
 
   return (
     <section aria-label={t('verify.heading')} className="max-w-2xl mx-auto space-y-4">
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
         <span className="section-label block">{t('tab.verify')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
           {t('verify.heading')}
@@ -111,12 +111,12 @@ export default function VerifyAgent({ mandis,
         <p className="text-xs text-[#475467] mt-1">{t('verify.sub')}</p>
       </div>
 
-      <div className="bg-[#FFF1E6] border border-[#E8590C] rounded-[6px] px-4 py-3 text-xs text-[#101828]">
+      <div className="bg-[#F7F8F7] border border-[#0B3D2E] rounded-[3px] px-4 py-3 text-xs text-[#101828]">
         <strong className="font-mono uppercase tracking-wider text-[11px] mr-1.5">DEMO FLOW:</strong>
         Offline simulated check. Only a masked ID string is stored in your browser&apos;s local storage.
       </div>
 
-      <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-3">
+      <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-3">
         <div className="grid grid-cols-3 gap-2">
           {STEPS.map((s) => {
             const completed = effectiveStep > s.id || (effectiveStep === 3 && s.id === 3)
@@ -145,7 +145,7 @@ export default function VerifyAgent({ mandis,
       {effectiveStep === 1 ? (
         <form
           onSubmit={handleStep1Next}
-          className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4"
+          className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-5 space-y-4"
           noValidate
         >
           <div>
@@ -175,7 +175,7 @@ export default function VerifyAgent({ mandis,
                   key={m}
                   type="button"
                   onClick={() => setMandi(m)}
-                  className={`min-h-[48px] rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                  className={`min-h-[48px] rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     mandi === m
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -199,7 +199,7 @@ export default function VerifyAgent({ mandis,
                   setGovIdInput('')
                   setError('')
                 }}
-                className={`min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                className={`min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                   idType === 'aadhaar'
                     ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                     : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -215,7 +215,7 @@ export default function VerifyAgent({ mandis,
                   setGovIdInput('')
                   setError('')
                 }}
-                className={`min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                className={`min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                   idType === 'license'
                     ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                     : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -261,7 +261,7 @@ export default function VerifyAgent({ mandis,
 
           <button
             type="submit"
-            className="w-full min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
+            className="w-full min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
           >
             <span>Continue to Step 2</span>
             <ArrowRightIcon className="w-4 h-4" />
@@ -272,7 +272,7 @@ export default function VerifyAgent({ mandis,
       {effectiveStep === 2 ? (
         <form
           onSubmit={handleStep2Verify}
-          className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4"
+          className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-5 space-y-4"
           noValidate
         >
           <div className="bg-[#F7F8F7] border border-[#E4E7EC] rounded-[4px] p-3.5 space-y-1">
@@ -348,14 +348,14 @@ export default function VerifyAgent({ mandis,
                 setError('')
                 setStep(1)
               }}
-              className="min-h-[48px] px-3 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <ArrowLeftIcon className="w-3.5 h-3.5" />
               <span>{t('verify.backShort')}</span>
             </button>
             <button
               type="submit"
-              className="col-span-2 min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="col-span-2 min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <CheckIcon className="w-4 h-4" />
               <span>{t('verify.issueBadge')}</span>
@@ -366,7 +366,7 @@ export default function VerifyAgent({ mandis,
 
       {effectiveStep === 3 && agentProfile?.isVerified ? (
         <div className="space-y-4">
-          <div className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4">
+          <div className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-5 space-y-4">
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#E4E7EC]">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-[4px] bg-[#0B3D2E] text-white flex items-center justify-center shrink-0">
@@ -381,7 +381,7 @@ export default function VerifyAgent({ mandis,
                   </h3>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full border border-[#E8590C] text-[#E8590C] font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0">
+              <span className="px-2 py-0.5 rounded-[3px] border border-[#101828] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider shrink-0">
                 {t('verify.demoBadge')}
               </span>
             </div>
@@ -408,7 +408,7 @@ export default function VerifyAgent({ mandis,
             <button
               type="button"
               onClick={onGoPost}
-              className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <span>{t('verify.postBhav')}</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
@@ -416,7 +416,7 @@ export default function VerifyAgent({ mandis,
             <button
               type="button"
               onClick={handleResetVerification}
-              className="min-h-[48px] px-4 rounded-[6px] bg-[#FFFFFF] border border-[#E4E7EC] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-4 rounded-[3px] bg-[#FFFFFF] border border-[#E4E7EC] hover:bg-[#F7F8F7] text-[#101828] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
               <span>{t('verify.resetId')}</span>

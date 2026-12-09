@@ -42,17 +42,17 @@ export default function MarketStrip({ quotes }) {
   return (
     <section
       aria-label={t('market.index')}
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] px-4 py-3"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] border-t-[3px] border-t-[#0B3D2E] rounded-[3px] px-4 py-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
         <div className="min-w-0">
           <span className="section-label block">{t('market.index')}</span>
           <div className="mt-1 flex flex-wrap items-baseline gap-2">
-            <span className="font-mono text-2xl font-bold tabular-nums text-[#0B3D2E]">
+            <span className="font-mono text-4xl font-bold tabular-nums text-[#101828] leading-none">
               <Ltr>{index.value.toLocaleString('en-IN')}</Ltr>
             </span>
             <span
-              className={`font-mono text-sm font-semibold tabular-nums ${
+              className={`font-mono text-base font-bold tabular-nums ${
                 isUp ? 'text-[#15803D]' : 'text-[#B91C1C]'
               }`}
             >
@@ -68,21 +68,21 @@ export default function MarketStrip({ quotes }) {
           <Sparkline data={index.history} isPositive={isUp} formatValue={(value) => Math.round(value).toLocaleString('en-IN')} />
         </div>
 
-        <div className="grid grid-cols-2 gap-3 min-w-0">
+        <div className="grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#E4E7EC] [&>*]:px-3 [&>*:first-child]:ps-0">
           <Movers title={t('market.gainers')} items={index.gainers} tone="text-[#15803D]" />
           <Movers title={t('market.losers')} items={index.losers} tone="text-[#B91C1C]" />
         </div>
 
         <div className="min-w-0 lg:text-right">
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] border text-xs font-semibold ${
               status.isOpen
-                ? 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'
-                : 'border-[#E8590C] text-[#101828] bg-[#FFF1E6]'
+                ? 'border-[#15803D] text-[#15803D] bg-[#FFFFFF]'
+                : 'border-[#B91C1C] text-[#B91C1C] bg-[#FFFFFF]'
             }`}
           >
             <span
-              className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-[#15803D]' : 'bg-[#E8590C]'}`}
+              className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-[#15803D]' : 'bg-[#B91C1C]'}`}
               aria-hidden="true"
             />
             {t(status.isOpen ? 'market.open' : 'market.closed')}

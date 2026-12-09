@@ -183,7 +183,7 @@ export default function AgentTerminal({
       {/* Control / Dispatch Bar */}
       <form
         onSubmit={handleRunClick}
-        className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4"
+        className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E4E7EC]">
           <div>
@@ -243,7 +243,7 @@ export default function AgentTerminal({
                       onLotQuintalsChange(preset)
                       runAgent(selectedVegId, preset, originId)
                     }}
-                    className={`min-h-[48px] min-w-[48px] px-1.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                    className={`min-h-[48px] min-w-[48px] px-1.5 rounded-[4px] font-mono text-[10px] border cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                       Number(lotQuintals) === preset
                         ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                         : 'bg-[#F7F8F7] text-[#475467] border-[#E4E7EC] hover:text-[#101828]'
@@ -293,7 +293,7 @@ export default function AgentTerminal({
           <div className="md:col-span-2 flex items-center gap-2">
             <button
               type="submit"
-              className="flex-1 min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
+              className="flex-1 min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2 focus:ring-offset-[#FFFFFF]"
             >
               <PlayIcon className="w-3.5 h-3.5" />
               <span>{t('terminal.runAgent')}</span>
@@ -303,7 +303,7 @@ export default function AgentTerminal({
               onClick={handleClear}
               title={t('terminal.clearLog')}
               aria-label={t('terminal.clearLog')}
-              className="min-h-[48px] min-w-[48px] px-2.5 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E]"
+              className="min-h-[48px] min-w-[48px] px-2.5 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-[#475467] hover:text-[#101828] inline-flex items-center justify-center transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E]"
             >
               <RotateCcwIcon className="w-3.5 h-3.5" />
             </button>
@@ -314,10 +314,10 @@ export default function AgentTerminal({
       {/* Main Structured 12-Col Terminal Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* CENTERPIECE: Dark Terminal Agent Log (#101828) */}
-        <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[6px] flex flex-col min-h-[380px]">
+        <div className="lg:col-span-5 bg-[#101828] border border-[#101828] rounded-[3px] flex flex-col min-h-[380px]">
           <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <TerminalIcon className="w-4 h-4 text-[#E8590C]" />
+              <TerminalIcon className="w-4 h-4 text-[#0B3D2E]" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
                 {t('terminal.agentLog')}
               </span>
@@ -329,7 +329,7 @@ export default function AgentTerminal({
               <span
                 className={`px-2 py-0.5 rounded-[4px] border text-[10px] font-semibold uppercase tracking-wider ${
                   status === 'running'
-                    ? 'border-[#E8590C] text-[#FFA94D]'
+                    ? 'border-white text-white'
                     : status === 'complete'
                       ? 'border-[#15803D] bg-[#15803D] text-white'
                       : 'border-white/20 text-[#98A2B3]'
@@ -370,10 +370,10 @@ export default function AgentTerminal({
                     <div className="min-w-0 flex-1">
                       {isTool ? (
                         <div className="flex items-start gap-1.5">
-                          <span className="px-1.5 py-0.5 rounded-[4px] bg-[#E8590C]/20 border border-[#E8590C]/60 text-[#FFA94D] text-[10px] font-semibold shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-[4px] bg-white/10 border border-white/40 text-white text-[10px] font-semibold shrink-0">
                             {line.tag}
                           </span>
-                          <span className="text-[#FFD8A8] break-words">{line.text}</span>
+                          <span className="text-white break-words">{line.text}</span>
                         </div>
                       ) : isSuccess ? (
                         <div className="flex items-start gap-1.5">
@@ -410,7 +410,7 @@ export default function AgentTerminal({
         {/* RIGHT STACK: Decision Report + Financial Comparison Table */}
         <div className="lg:col-span-7 flex flex-col gap-4">
           {/* DECISION REPORT (Editorial Summary Block) */}
-          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E4E7EC]">
               <span className="section-label">{t('terminal.decisionReport')}</span>
               {analysisSnapshot ? (
@@ -435,7 +435,7 @@ export default function AgentTerminal({
               <div className="pt-4 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#FFF1E6] border border-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#F7F8F7] border border-[#E4E7EC] text-[#101828] font-mono text-[10px] font-semibold uppercase tracking-wider mb-2">
                       <span>{t('terminal.recommended')}</span>
                     </div>
                     <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#0B3D2E] leading-tight">
@@ -462,7 +462,7 @@ export default function AgentTerminal({
 
 
                 {confidence ? (
-                  <div className="rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] px-4 py-3">
+                  <div className="rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7] px-4 py-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="section-label">{t('terminal.confidence')}</span>
                       <span className="font-mono text-xl font-bold tabular-nums text-[#0B3D2E]">
@@ -470,7 +470,7 @@ export default function AgentTerminal({
                       </span>
                     </div>
                     <div
-                      className="mt-2 h-2 rounded-full bg-[#E4E7EC] overflow-hidden"
+                      className="mt-2 h-2 rounded-[2px] bg-[#E4E7EC] overflow-hidden"
                       role="img"
                       aria-label={`${t('terminal.confidence')}: ${confidence.score}%`}
                     >
@@ -503,7 +503,7 @@ export default function AgentTerminal({
                 ) : null}
 
                 {analysisSnapshot.rows.length > 1 ? (
-                  <div className="rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3">
+                  <div className="rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3">
                     <span className="section-label block">{t('terminal.whyNotTitle')}</span>
                     <ul className="mt-2 space-y-2 text-sm leading-relaxed text-[#101828]">
                       {analysisSnapshot.rows.slice(1).map((row) => (
@@ -526,7 +526,7 @@ export default function AgentTerminal({
                       }))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 min-h-[48px] px-4 rounded-[6px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                      className="mt-3 min-h-[48px] px-4 rounded-[3px] border border-[#0B3D2E] text-[#0B3D2E] text-sm font-semibold inline-flex items-center gap-1.5 hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                     >
                       <ShareIcon className="w-4 h-4" />
                       {t('terminal.shareDecision')}
@@ -553,14 +553,14 @@ export default function AgentTerminal({
                         <span className="font-mono font-bold text-[#0B3D2E] tabular-nums">
                           <Ltr>{mandiAgent.phone}</Ltr>
                         </span>
-                        <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#FFF1E6] text-[#101828] border border-[#E8590C]/40 font-mono font-semibold text-[10px]">
+                        <span className="ml-2 px-1.5 py-0.5 rounded-[4px] bg-[#F7F8F7] text-[#101828] border border-[#E4E7EC] font-mono font-semibold text-[10px]">
                           DEMO
                         </span>
                       </div>
                       <a
                         href={`tel:+91${phoneDigits(mandiAgent.phone)}`}
                         aria-label={`${t('directory.call')}: ${mandiAgent.name}, ${mandiAgent.phone}`}
-                        className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                        className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-sm font-semibold inline-flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                       >
                         <PhoneIcon className="w-4 h-4" />
                         <span>{t('directory.call')}</span>
@@ -584,7 +584,7 @@ export default function AgentTerminal({
                   <button
                     type="button"
                     onClick={() => onOpenBoardForVeg(analysisSnapshot.vegetable.hindi)}
-                    className="inline-flex items-center gap-1 min-h-[48px] px-2 font-mono text-[11px] font-semibold text-[#0B3D2E] hover:underline cursor-pointer whitespace-normal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
+                    className="inline-flex items-center gap-1 min-h-[48px] px-2 font-mono text-[11px] font-semibold text-[#0B3D2E] hover:underline cursor-pointer whitespace-normal text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
                   >
                     <span>{t('terminal.inspectBoard', { code: analysisSnapshot.vegetable.code })}</span><span aria-hidden="true" className="shrink-0">&rarr;</span>
                   </button>
@@ -594,7 +594,7 @@ export default function AgentTerminal({
           </div>
 
           {/* MANDI COMPARISON (Financial Table) */}
-          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
             <div className="px-4 py-3 border-b border-[#E4E7EC] flex flex-wrap items-center justify-between gap-2">
               <span className="section-label">{t('terminal.comparisonTitle')}</span>
               {isDecisionReady ? (
@@ -692,7 +692,7 @@ export default function AgentTerminal({
           </div>
 
           {isDecisionReady ? (
-            <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+            <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
               <div className="px-4 py-3 border-b border-[#E4E7EC]">
                 <span className="section-label">{t('terminal.costBreakdown')}</span>
               </div>
@@ -722,7 +722,7 @@ export default function AgentTerminal({
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.commissionTotal)}</Ltr></td>
                         <td className="py-3 px-3 text-right text-[#B91C1C]"><Ltr>-{formatINR(row.spoilageTotal)}</Ltr></td>
                         <td className="py-3 px-3 text-right font-sans">
-                          <span className={`inline-flex px-2 py-1 rounded-[4px] border text-[11px] font-semibold ${row.spoilageRisk === 'high' ? 'border-[#B91C1C] text-[#B91C1C] bg-[#F7F8F7]' : row.spoilageRisk === 'medium' ? 'border-[#E8590C] text-[#101828] bg-[#FFF1E6]' : 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'}`}>
+                          <span className={`inline-flex px-2 py-1 rounded-[4px] border text-[11px] font-semibold ${row.spoilageRisk === 'high' ? 'border-[#B91C1C] text-[#B91C1C] bg-[#F7F8F7]' : row.spoilageRisk === 'medium' ? 'border-[#93370D] text-[#93370D] bg-[#FFFFFF]' : 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]'}`}>
                             {t(`risk.${row.spoilageRisk}`)} <Ltr>({row.spoilagePct}%)</Ltr>
                           </span>
                         </td>
@@ -767,7 +767,7 @@ export default function AgentTerminal({
                       value={whatIfDelta}
                       onChange={(e) => setWhatIfDelta(Number(e.target.value))}
                       aria-valuetext={`${whatIfDelta} rupees per quintal`}
-                      className="w-full min-h-[48px] accent-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
+                      className="w-full min-h-[48px] accent-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
                     />
                   </div>
                   <div className="flex gap-2">
@@ -789,7 +789,7 @@ export default function AgentTerminal({
                     <button
                       type="button"
                       onClick={() => setWhatIfDelta(0)}
-                      className="min-h-[48px] px-3 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                      className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] hover:bg-[#F7F8F7] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                     >
                       {t('terminal.whatIfReset')}
                     </button>
@@ -809,7 +809,7 @@ export default function AgentTerminal({
         </div>
       </div>
 
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="section-label">{t('terminal.history')}</span>
           {decisionHistory.length > 0 ? (
@@ -819,7 +819,7 @@ export default function AgentTerminal({
                 setDecisionHistory([])
                 saveDecisionHistory([])
               }}
-              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] text-sm font-semibold text-[#B91C1C] hover:border-[#B91C1C] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('terminal.historyClear')}
             </button>
@@ -828,7 +828,7 @@ export default function AgentTerminal({
         {decisionHistory.length === 0 ? (
           <p className="text-sm text-[#475467] mt-2">{t('terminal.historyEmpty')}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
             {decisionHistory.map((item) => (
               <li key={item.id} className="px-3 py-3 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
                 <span className="text-sm text-[#101828]">

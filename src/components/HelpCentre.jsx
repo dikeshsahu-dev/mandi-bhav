@@ -43,11 +43,11 @@ export default function HelpCentre({ onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={t('help.title')}
-        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] shadow-none overflow-hidden"
+        className="max-w-3xl mx-auto bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] shadow-none overflow-hidden"
       >
         <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#E4E7EC] bg-[#0B3D2E] text-white">
           <div className="flex items-start gap-3 min-w-0">
-            <HelpIcon className="w-6 h-6 text-[#FFD8A8] shrink-0" />
+            <HelpIcon className="w-6 h-6 text-white shrink-0" />
             <div>
               <h2 className="font-serif text-2xl font-bold leading-tight">{t('help.title')}</h2>
               <p className="text-sm text-white/80 mt-1">{t('help.sub')}</p>
@@ -65,10 +65,10 @@ export default function HelpCentre({ onClose }) {
         </div>
 
         <div className="p-5 space-y-5">
-          <div className="divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+          <div className="divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
             {FAQS.map(([questionKey, answerKey]) => (
               <details key={questionKey} className="group bg-[#FFFFFF]">
-                <summary className="min-h-[48px] px-4 py-3 font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C]">
+                <summary className="min-h-[48px] px-4 py-3 font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
                   {t(questionKey)}
                 </summary>
                 <p className="px-4 pb-4 text-sm leading-relaxed text-[#475467]">{t(answerKey)}</p>
@@ -85,7 +85,7 @@ export default function HelpCentre({ onClose }) {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[48px] flex items-center px-3 rounded-[4px] border border-[#E4E7EC] bg-[#F7F8F7] text-sm font-medium text-[#0B3D2E] hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    className="min-h-[48px] flex items-center px-3 rounded-[4px] border border-[#E4E7EC] bg-[#F7F8F7] text-sm font-medium text-[#0B3D2E] hover:border-[#0B3D2E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     {t(labelKey)}
                   </a>

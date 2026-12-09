@@ -36,7 +36,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid #E8590C;
+    outline: 3px solid #0B3D2E;
     outline-offset: 2px;
   }
 }
@@ -136,8 +136,11 @@ html.high-contrast main :where(button[aria-pressed='true'], a[href^='tel:']) {
   color: #FFFFFF !important;
 }
 
+html.high-contrast header,
 html.high-contrast header * {
-  border-color: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
 }
 
 html.high-contrast .section-label {
@@ -327,5 +330,68 @@ a:active {
   button:active,
   a:active {
     transform: none;
+  }
+}
+
+
+/* ---- Gazette theme (Round 6) ---- */
+/* Newspaper double rule: thin line over thick line */
+.double-rule {
+  border-top: 1px solid #101828;
+  box-shadow: 0 3px 0 -1px #101828;
+  height: 4px;
+}
+
+/* Display headings in Fraunces; Noto fallbacks keep Indic scripts intact */
+h1, h2, h3 {
+  font-family:
+    'Fraunces', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi',
+    'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Nastaliq Urdu', Georgia, serif;
+}
+
+/* All numbers/prices in IBM Plex Mono */
+.tabular-nums {
+  font-family:
+    'IBM Plex Mono', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi',
+    'Noto Sans Gujarati', 'Noto Sans Oriya', 'Noto Sans Tamil', 'Noto Sans Telugu',
+    'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Nastaliq Urdu', ui-monospace,
+    monospace;
+}
+
+/* Print: one-page rate sheet */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body {
+    background: #FFFFFF;
+    font-size: 11px;
+  }
+  .ticker-container,
+  .skip-link,
+  button,
+  input,
+  select,
+  details {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .print-board {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .print-board article {
+    break-inside: avoid;
+    border: 1px solid #101828 !important;
+    padding: 6px 8px !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

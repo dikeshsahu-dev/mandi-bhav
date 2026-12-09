@@ -71,7 +71,7 @@ export default function GovDataPanel() {
   }[status]
 
   return (
-    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-4 space-y-3">
+    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-4 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="section-label block">{t('gov.section')}</span>
@@ -83,8 +83,8 @@ export default function GovDataPanel() {
         </span>
       </div>
 
-      <details className="border border-[#E4E7EC] rounded-[6px] bg-[#F7F8F7]">
-        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8590C]">
+      <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F7F8F7]">
+        <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">
           {t('gov.stepsTitle')}
         </summary>
         <div className="px-3 pb-3 space-y-3">
@@ -93,7 +93,7 @@ export default function GovDataPanel() {
             href="https://data.gov.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B3D2E] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="inline-flex min-h-[48px] items-center px-3 rounded-[4px] border border-[#0B3D2E] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             {t('gov.getKey')}
           </a>
@@ -116,7 +116,7 @@ export default function GovDataPanel() {
               type="button"
               onClick={handleSaveKey}
               disabled={!keyInput.trim()}
-              className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               {t('gov.saveKey')}
             </button>
@@ -124,7 +124,7 @@ export default function GovDataPanel() {
               <button
                 type="button"
                 onClick={handleRemoveKey}
-                className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
               >
                 {t('gov.removeKey')}
               </button>
@@ -138,7 +138,7 @@ export default function GovDataPanel() {
           type="button"
           onClick={handleFetch}
           disabled={!apiKey || fetching}
-          className="min-h-[48px] px-4 rounded-[6px] bg-[#E8590C] text-[#101828] text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-bold disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
         >
           {fetching ? t('gov.fetching') : t('gov.fetch')}
         </button>
@@ -148,7 +148,7 @@ export default function GovDataPanel() {
       </div>
 
       {targetRecords.length > 0 ? (
-        <div className="overflow-x-auto border border-[#E4E7EC] rounded-[6px]">
+        <div className="overflow-x-auto border border-[#E4E7EC] rounded-[3px]">
           <table className="w-full min-w-[760px] border-collapse text-left">
             <thead>
               <tr className="bg-[#0B3D2E] text-white text-[11px] font-mono uppercase">
@@ -191,7 +191,7 @@ export default function GovDataPanel() {
           </table>
         </div>
       ) : (
-        <p className="text-xs text-[#475467] border border-dashed border-[#E4E7EC] rounded-[6px] px-3 py-3">
+        <p className="text-xs text-[#475467] border border-dashed border-[#E4E7EC] rounded-[3px] px-3 py-3">
           {t('gov.demoStill')}
         </p>
       )}

@@ -200,7 +200,7 @@ export default function BhavDaaloForm({
 
   return (
     <section aria-label={t('post.heading')} className="max-w-2xl mx-auto space-y-4">
-      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] p-5">
+      <div className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-5">
         <span className="section-label block">{t('tab.post')}</span>
         <h2 className="font-serif text-2xl font-bold tracking-[-0.02em] text-[#0B3D2E] mt-1">
           {t('post.heading')}
@@ -212,10 +212,10 @@ export default function BhavDaaloForm({
         <div
           role="status"
           aria-live="polite"
-          className="success-banner bg-[#0B3D2E] text-white rounded-[6px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
+          className="success-banner bg-[#0B3D2E] text-white rounded-[3px] px-4 py-3 flex items-center justify-between gap-3 border border-[#06281D]"
         >
           <div className="text-sm leading-relaxed">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#FFD8A8] block font-semibold">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-white block font-semibold">
               {t('post.publishedTitle')}
             </span>
             <span className="mt-0.5 block">
@@ -230,7 +230,7 @@ export default function BhavDaaloForm({
             type="button"
             onClick={onDismissPublished}
             aria-label={t('post.dismiss')}
-            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="min-w-[48px] min-h-[48px] inline-flex items-center justify-center rounded-[4px] text-white/85 hover:text-white hover:bg-[#083023] cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -238,13 +238,13 @@ export default function BhavDaaloForm({
       ) : null}
 
       {agentProfile?.isVerified ? (
-        <div className="bg-[#0B3D2E] text-white rounded-[6px] p-4 border border-[#06281D] flex items-center justify-between gap-3">
+        <div className="bg-[#0B3D2E] text-white rounded-[3px] p-4 border border-[#06281D] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-9 h-9 rounded-[4px] bg-[#083023] border border-white/20 flex items-center justify-center shrink-0">
-              <ShieldCheckIcon className="w-5 h-5 text-[#E8590C]" />
+              <ShieldCheckIcon className="w-5 h-5 text-[#0B3D2E]" />
             </div>
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-wider font-semibold text-[#FFD8A8]">
+              <p className="font-mono text-[10px] uppercase tracking-wider font-semibold text-white">
                 VERIFIED MANDI AGENT &middot; सत्यापित एजेंट
               </p>
               <p className="text-xs text-white font-medium mt-0.5 break-words">
@@ -253,14 +253,14 @@ export default function BhavDaaloForm({
               </p>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded-[4px] bg-[#E8590C] text-[#101828] font-mono text-[10px] font-semibold shrink-0">
+          <span className="px-2 py-0.5 rounded-[4px] bg-[#0B3D2E] text-white font-mono text-[10px] font-semibold shrink-0">
             VERIFIED
           </span>
         </div>
       ) : (
-        <div className="bg-[#FFF1E6] border border-[#E8590C] rounded-[6px] p-3.5 flex items-center justify-between gap-3">
+        <div className="bg-[#FFFFFF] border-s-4 border-s-[#B91C1C] border-y border-e border-[#E4E7EC] rounded-[3px] p-3.5 flex items-center justify-between gap-3">
           <div className="flex items-start gap-2.5 min-w-0">
-            <AlertIcon className="w-4 h-4 text-[#E8590C] mt-0.5 shrink-0" />
+            <AlertIcon className="w-4 h-4 text-[#B91C1C] mt-0.5 shrink-0" />
             <div className="text-xs text-[#101828] leading-snug">
               <span className="font-semibold block">{t('post.verifyRequiredTitle')}</span>
               <span className="text-[11px] text-[#475467]">
@@ -271,7 +271,7 @@ export default function BhavDaaloForm({
           <button
             type="button"
             onClick={onGoVerify}
-            className="min-h-[48px] px-3 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="min-h-[48px] px-3 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             {t('tab.verify')}
           </button>
@@ -280,7 +280,7 @@ export default function BhavDaaloForm({
 
       <form
         onSubmit={handleSubmit}
-        className="bg-[#FFFFFF] rounded-[6px] border border-[#E4E7EC] p-5 space-y-4"
+        className="bg-[#FFFFFF] rounded-[3px] border border-[#E4E7EC] p-5 space-y-4"
         noValidate
       >
         <fieldset disabled={!agentProfile?.isVerified} className="space-y-4 min-w-0">
@@ -315,7 +315,7 @@ export default function BhavDaaloForm({
                   key={m}
                   type="button"
                   onClick={() => setMandi(m)}
-                  className={`min-h-[48px] px-2 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] ${
+                  className={`min-h-[48px] px-2 rounded-[4px] text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] ${
                     active
                       ? 'bg-[#0B3D2E] text-white border-[#0B3D2E]'
                       : 'bg-[#F7F8F7] text-[#101828] border-[#E4E7EC] hover:border-[#0B3D2E]'
@@ -332,13 +332,13 @@ export default function BhavDaaloForm({
               type="button"
               onClick={() => setShowAddMandi((value) => !value)}
               aria-expanded={showAddMandi}
-              className="min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+              className="min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
             >
               + {t('post.addMandi')}
             </button>
           </div>
           {showAddMandi ? (
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
               <div>
                 <label htmlFor="new-mandi-name" className="block text-xs font-semibold text-[#101828] mb-1.5">
                   {t('post.mandiName')}
@@ -364,10 +364,10 @@ export default function BhavDaaloForm({
                 />
               </div>
               <div className="flex gap-2 sm:col-span-2">
-                <button type="button" onClick={handleAddMandi} className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                <button type="button" onClick={handleAddMandi} className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
                   {t('post.saveAdd')}
                 </button>
-                <button type="button" onClick={() => setShowAddMandi(false)} className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                <button type="button" onClick={() => setShowAddMandi(false)} className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
                   {t('post.cancel')}
                 </button>
               </div>
@@ -398,12 +398,12 @@ export default function BhavDaaloForm({
             type="button"
             onClick={() => setShowAddVegetable((value) => !value)}
             aria-expanded={showAddVegetable}
-            className="mt-2 min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="mt-2 min-h-[48px] px-3 rounded-[4px] text-xs font-semibold border border-dashed border-[#0B3D2E] text-[#0B3D2E] bg-[#FFFFFF] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             + {t('post.addVegetable')}
           </button>
           {showAddVegetable ? (
-            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[6px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-[3px] border border-[#E4E7EC] bg-[#F7F8F7] p-3">
               <div>
                 <label htmlFor="new-veg-hindi" className="block text-xs font-semibold text-[#101828] mb-1.5">
                   {t('post.vegHindiName')}
@@ -429,10 +429,10 @@ export default function BhavDaaloForm({
                 />
               </div>
               <div className="flex gap-2 sm:col-span-2">
-                <button type="button" onClick={handleAddVegetable} className="min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                <button type="button" onClick={handleAddVegetable} className="min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] text-white text-sm font-semibold cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
                   {t('post.saveAdd')}
                 </button>
-                <button type="button" onClick={() => setShowAddVegetable(false)} className="min-h-[48px] px-4 rounded-[6px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]">
+                <button type="button" onClick={() => setShowAddVegetable(false)} className="min-h-[48px] px-4 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]">
                   {t('post.cancel')}
                 </button>
               </div>
@@ -450,7 +450,7 @@ export default function BhavDaaloForm({
               <button
                 type="button"
                 onClick={handleUseCurrentAsHint}
-                className="min-h-[48px] px-2 font-mono font-semibold text-[#0B3D2E] hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C] rounded-[4px]"
+                className="min-h-[48px] px-2 font-mono font-semibold text-[#0B3D2E] hover:underline cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[4px]"
               >
                 {t('post.copyCurrent')}
               </button>
@@ -607,7 +607,7 @@ export default function BhavDaaloForm({
 
         <button
           type="submit"
-          className="w-full min-h-[48px] px-4 rounded-[6px] bg-[#0B3D2E] hover:bg-[#083023] active:bg-[#052118] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
+          className="w-full min-h-[48px] px-4 rounded-[3px] bg-[#0B3D2E] hover:bg-[#083023] active:bg-[#052118] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0B3D2E] focus:ring-offset-2"
         >
           <CheckIcon className="w-4 h-4" />
           <span>
@@ -624,7 +624,7 @@ export default function BhavDaaloForm({
         {submissions.length === 0 ? (
           <p className="text-sm text-[#475467] mt-2">{t('submissions.empty')}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[6px] overflow-hidden">
+          <ul className="mt-3 divide-y divide-[#E4E7EC] border border-[#E4E7EC] rounded-[3px] overflow-hidden">
             {submissions.map((submission) => {
               const staleLevel = submissionStaleLevel(submission)
               return (
@@ -636,7 +636,7 @@ export default function BhavDaaloForm({
                       {' · '}{t('compare.modal')} <Ltr>{formatINR(submission.modalPrice)}</Ltr>
                       {' · '}{t('submissions.submittedAt')} <Ltr>{formatUpdatedAt(submission.submittedAt)}</Ltr>
                     </span>
-                    <span className={`inline-flex mt-1.5 px-2 py-1 rounded-[4px] border font-mono text-[10px] font-semibold ${staleLevel === 'fresh' ? 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]' : 'border-[#B91C1C] text-[#B91C1C] bg-[#FFF1E6]'}`}>
+                    <span className={`inline-flex mt-1.5 px-2 py-1 rounded-[4px] border font-mono text-[10px] font-semibold ${staleLevel === 'fresh' ? 'border-[#15803D] text-[#15803D] bg-[#F7F8F7]' : 'border-[#B91C1C] text-[#B91C1C] bg-[#FFFFFF]'}`}>
                       {t(staleLevel === 'fresh' ? 'submissions.fresh' : staleLevel === 'stale' ? 'submissions.stale' : 'submissions.expired')}
                     </span>
                     {staleLevel !== 'fresh' ? (
@@ -646,7 +646,7 @@ export default function BhavDaaloForm({
                   <button
                     type="button"
                     onClick={() => onCorrectSubmission?.(submission)}
-                    className="min-h-[48px] px-3 rounded-[6px] border border-[#0B3D2E] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+                    className="min-h-[48px] px-3 rounded-[3px] border border-[#0B3D2E] text-sm font-semibold text-[#0B3D2E] hover:bg-[#F7F8F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
                   >
                     {t('submissions.correct')}
                   </button>

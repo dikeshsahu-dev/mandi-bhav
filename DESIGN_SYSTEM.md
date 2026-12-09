@@ -12,3 +12,8 @@ Fraunces for headings, Inter for body text, IBM Plex Mono for numbers and Noto f
 - Source and freshness sit beside every price.
 - Urdu uses RTL layout with LTR-isolated numbers, ranges, dates and phone numbers.
 - Text size, high contrast, skip link, focus rings, ARIA labels and reduced motion are supported.
+
+
+## Gazette theme (Round 6)
+
+Institutional market terminal: newspaper masthead with IST date line, edition line, Fraunces nameplate, Devanagari म chart-bars logo mark, double rule, underline section tabs. Marigold `#E8590C` appears in only three places: logo mark, voice mic button, highest-bhav marker. Sharp 2-4px radius, 1px borders, tables over cards, range bars on price rows, heatmap cells in Compare, print stylesheet for a one-page rate sheet.

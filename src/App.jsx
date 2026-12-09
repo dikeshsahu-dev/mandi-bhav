@@ -59,7 +59,7 @@ function ScreenFallback({ label }) {
     <div
       role="status"
       aria-live="polite"
-      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[6px] px-4 py-8 text-center text-sm font-medium text-[#475467]"
+      className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] px-4 py-8 text-center text-sm font-medium text-[#475467]"
     >
       {label}
     </div>
@@ -384,8 +384,7 @@ export default function App() {
       <a href="#main-content" className="skip-link">
         {t('header.skipToContent')}
       </a>
-      <div className="sticky top-0 z-20">
-        <Header
+      <Header
           role={role}
           onChangeRole={() => setShowEntry(true)}
           activeTab={effectiveTab}
@@ -404,6 +403,7 @@ export default function App() {
           onOpenNotifications={handleOpenNotifications}
           onOpenHelp={() => setHelpOpen(true)}
         />
+      <div className="sticky top-0 z-20 print:hidden">
         <PriceTicker quotes={quotes} />
       </div>
 
@@ -417,7 +417,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleOpenNotifications}
-            className="w-full text-left rounded-[6px] border border-[#E8590C] bg-[#FFF1E6] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
+            className="w-full text-left rounded-[3px] border-s-4 border-s-[#0B3D2E] border-y border-e border-[#E4E7EC] bg-[#EEF4F1] px-4 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
           >
             {t('notif.banner', { count: unreadCount(availabilityRequests) })}
           </button>
@@ -533,17 +533,43 @@ export default function App() {
         />
       ) : null}
 
-      <footer className="border-t border-[#E4E7EC] bg-[#FFFFFF] py-3 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-[#475467]">
-          <span>{t('footer.demo')}</span>
-          <button
-            type="button"
-            onClick={() => setHelpOpen(true)}
-            className="min-h-[48px] px-3 rounded-[4px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8590C]"
-          >
-            {t('common.help')}
-          </button>
-          <span className="font-mono text-[11px] text-[#475467]">{t('footer.rates')}</span>
+      <footer className="border-t-[3px] border-t-[#0B3D2E] bg-[#FFFFFF] px-4 sm:px-6 print:hidden">
+        <div className="max-w-7xl mx-auto py-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-[#475467]">
+          <div>
+            <p className="font-serif text-lg font-bold text-[#0B3D2E] leading-none">Sabji ka Sensex</p>
+            <p className="mt-2 leading-relaxed">{t('footer.demo')}</p>
+            <p className="font-mono text-[11px] mt-2">{t('footer.rates')}</p>
+          </div>
+          <nav aria-label="AGMARKNET, e-NAM, data.gov.in, IMD" className="flex flex-col gap-1">
+            {[
+              ['AGMARKNET', 'https://agmarknet.gov.in'],
+              ['e-NAM', 'https://enam.gov.in'],
+              ['data.gov.in', 'https://data.gov.in'],
+              ['IMD', 'https://mausam.imd.gov.in'],
+            ].map(([name, url]) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-[48px] font-medium text-[#0B3D2E] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E] rounded-[3px]"
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
+          <div className="flex flex-col items-start gap-2">
+            <button
+              type="button"
+              onClick={() => setHelpOpen(true)}
+              className="min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-semibold text-[#0B3D2E] hover:border-[#0B3D2E] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+            >
+              {t('common.help')}
+            </button>
+            <span className="font-mono text-[11px] tabular-nums">
+              Bhilai &middot; Durg &middot; Raipur
+            </span>
+          </div>
         </div>
       </footer>
 
