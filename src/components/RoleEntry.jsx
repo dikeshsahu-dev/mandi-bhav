@@ -1,5 +1,4 @@
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatDateDMY } from '../utils/format'
 import { AccessibilityControls, LanguageSelect } from './AccessibilityBar'
 import { ArrowRightIcon, SproutIcon, TagIcon } from './Icons'
 import BrandLockup from './BrandLockup'
@@ -18,21 +17,6 @@ export default function RoleEntry({
   return (
     <div className="app-shell-enter min-h-screen bg-[#FFFFFF] text-[#1A1A1A] flex flex-col">
       <header className="bg-[#FFFFFF] text-[#1A1A1A]">
-        <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
-          <div className="app-container py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
-            <span className="font-mono tabular-nums">
-              <Ltr>{formatDateDMY()}</Ltr>
-              <span data-latin className="ms-1.5 font-semibold tracking-[0.12em]">IST</span>
-            </span>
-            <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
-            <span
-              data-latin
-              className="inline-flex items-center px-1.5 py-0.5 rounded-full border border-[#5B9CC4] bg-[#FFFFFF] text-[#0B5F94] font-mono text-[10px] font-semibold uppercase tracking-[0.12em] leading-none"
-            >
-              DEMO
-            </span>
-          </div>
-        </div>
         <div className="app-container pt-4 sm:pt-5 pb-4">
           <BrandLockup variant="stacked" size="lg" animate edition={t('brand.edition')} />
         </div>

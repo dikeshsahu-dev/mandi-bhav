@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { formatChangePct, formatIstDateDMY } from '../utils/format'
+import { formatChangePct } from '../utils/format'
 import Ltr from './Ltr'
 import BrandLockup from './BrandLockup'
 import LiveClock from './LiveClock'
@@ -43,7 +43,6 @@ export default function Header({
   activeTab,
   onChangeTab,
   marketAvgChange,
-  hasDemoEntries,
   hasUserEdits,
   isOnline,
   agentProfile,
@@ -69,35 +68,9 @@ export default function Header({
   const isUp = marketAvgChange >= 0
   const tabs =
     role === 'agent' ? AGENT_TABS : role === 'visitor' ? VISITOR_TABS : FARMER_TABS
-  const todayLabel = formatIstDateDMY()
 
   return (
     <header className="bg-[#FFFFFF] text-[#1A1A1A]">
-      {/* iGOD top line: date, edition, role/source */}
-      <div className="bg-[#EAF6FD] border-b border-[#DDDDDD]">
-        <div className="app-container py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#595959]">
-          <span className="inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-            <span className="font-mono tabular-nums whitespace-nowrap">
-              <Ltr>{todayLabel}</Ltr>
-            </span>
-            <LiveClock className="text-[#0B5F94]" />
-          </span>
-          <span className="font-medium hidden min-[480px]:inline">{t('brand.edition')}</span>
-          <span className="inline-flex items-center gap-2">
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full border border-[#5B9CC4] bg-[#FFFFFF] text-[#0B5F94] font-mono text-[10px] font-semibold leading-none">
-              {t(hasDemoEntries ? 'board.sourceDemo' : 'board.sourceAgent')}
-            </span>
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full border border-[#DDDDDD] bg-[#FFFFFF] text-[#595959] font-mono text-[10px] font-semibold leading-none">
-              {role === 'agent'
-                ? t('header.roleAgent')
-                : role === 'visitor'
-                  ? t('header.roleVisitor')
-                  : t('header.roleFarmer')}
-            </span>
-          </span>
-        </div>
-      </div>
-
       {/* Masthead nameplate */}
       <div className="app-container pt-3 sm:pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
@@ -110,6 +83,7 @@ export default function Header({
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
+          <LiveClock className="text-[11px] text-[#0B5F94]" />
           <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-[#5B9CC4] bg-[#EAF6FD]">
             <span data-latin className="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#0B5F94]">
               SABJI INDEX
