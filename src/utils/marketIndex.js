@@ -11,17 +11,36 @@ export function latestQuotePerVegetable(quotes = []) {
   }).filter(Boolean)
 }
 
+// Sensex-style points: 1000 points = a Rs 3,000/quintal average modal level
+// (the seed mandis average close to that), so a costlier mandi sits above
+// 1000 and a cheaper one below. Yesterday's average level is the base, so
+// pointsChange tracks the overall growth % exactly.
+const REFERENCE_MODAL = 3000
+
+function yesterdayModal(entry) {
+  const series = Array.isArray(entry.history7d) ? entry.history7d : []
+  const yesterday = Number(series[series.length - 2])
+  return Number.isFinite(yesterday) && yesterday > 0 ? yesterday : getQuoteModal(entry)
+}
+
 export function buildSabjiIndex(quotes = [], mandi = 'All') {
   const scoped = mandi && mandi !== 'All' ? quotes.filter((quote) => quote.mandi === mandi) : quotes
   const latest = latestQuotePerVegetable(scoped)
   if (latest.length === 0) {
-    return { value: 1000, changePct: 0, history: [1000, 1000], gainers: [], losers: [], gainersCount: 0, losersCount: 0, vegetableCount: 0, mandi: mandi || 'All' }
+    return { value: 1000, indexPoints: 1000, previousPoints: 1000, pointsChange: 0, changePct: 0, history: [1000, 1000], gainers: [], losers: [], topGainer: null, topLoser: null, gainersCount: 0, losersCount: 0, vegetableCount: 0, mandi: mandi || 'All' }
   }
 
   const changePct = Number(
     (latest.reduce((sum, item) => sum + item.changePct, 0) / latest.length).toFixed(1),
   )
-  const value = Math.round(1000 * (1 + changePct / 100))
+  const avgModal = latest.reduce((sum, item) => sum + getQuoteModal(item.entry), 0) / latest.length
+  const avgYesterdayModal =
+    latest.reduce((sum, item) => sum + yesterdayModal(item.entry), 0) / latest.length
+  const levelFactor = Math.min(2, Math.max(0.5, avgModal / REFERENCE_MODAL))
+  const previousPoints = Math.round(1000 * (avgYesterdayModal / REFERENCE_MODAL))
+  const indexPoints = Math.round(previousPoints * (1 + changePct / 100))
+  const pointsChange = indexPoints - previousPoints
+  const value = indexPoints
 
   const history = Array.from({ length: 7 }, (_, dayIndex) => {
     const ratios = latest
@@ -32,17 +51,23 @@ export function buildSabjiIndex(quotes = [], mandi = 'All') {
         return first > 0 && current > 0 ? current / first : null
       })
       .filter((ratio) => ratio !== null)
-    if (ratios.length === 0) return 1000
-    return Math.round(1000 * (ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length))
+    if (ratios.length === 0) return Math.round(1000 * levelFactor)
+    return Math.round(1000 * levelFactor * (ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length))
   })
+  history[history.length - 1] = indexPoints
 
   const ranked = [...latest].sort((a, b) => b.changePct - a.changePct)
   return {
     value,
+    indexPoints,
+    previousPoints,
+    pointsChange,
     changePct,
     history,
     gainers: ranked.filter((item) => item.changePct > 0).slice(0, 2),
     losers: ranked.filter((item) => item.changePct < 0).slice(-2).reverse(),
+    topGainer: ranked[0].changePct > 0 ? ranked[0] : null,
+    topLoser: ranked[ranked.length - 1].changePct < 0 ? ranked[ranked.length - 1] : null,
     gainersCount: ranked.filter((item) => item.changePct > 0).length,
     losersCount: ranked.filter((item) => item.changePct < 0).length,
     vegetableCount: latest.length,

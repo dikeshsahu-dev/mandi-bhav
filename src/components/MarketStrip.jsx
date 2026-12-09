@@ -6,25 +6,23 @@ import Ltr from './Ltr'
 import Sparkline from './Sparkline'
 import { mandiName, vegName } from '../utils/localizedNames'
 
-function Movers({ title, items, tone }) {
-  const { t, language } = useLanguage()
-  if (items.length === 0) return null
+function TopMover({ title, item, tone }) {
+  const { language } = useLanguage()
   return (
     <div className="min-w-0">
       <span className="section-label block text-[10px]">{title}</span>
-      <ul className="mt-1 space-y-0.5">
-        {items.map(({ vegetable, changePct }) => (
-          <li key={vegetable.id} className="flex items-center justify-between gap-2 text-xs">
-            <span className="truncate font-medium text-[#111827]">
-              {vegName(vegetable, language)}
-            </span>
-            <span className={`font-mono font-semibold tabular-nums ${tone}`}>
-              <Ltr>{formatChangePct(changePct)}</Ltr>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <span className="sr-only">{t('common.perQuintal')}</span>
+      {item ? (
+        <p className="mt-1 flex items-center justify-between gap-2 text-xs">
+          <span className="truncate font-medium text-[#111827]">
+            {vegName(item.vegetable, language)}
+          </span>
+          <span className={`font-mono font-semibold tabular-nums ${tone}`}>
+            <Ltr>{formatChangePct(item.changePct)}</Ltr>
+          </span>
+        </p>
+      ) : (
+        <p className="mt-1 text-xs font-medium text-[#111827]">—</p>
+      )}
     </div>
   )
 }
@@ -51,7 +49,10 @@ export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
           <span className="section-label block">{t('market.index')} · {scopeLabel}</span>
           <div className="mt-1 flex flex-wrap items-baseline gap-2">
             <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-[#111827] leading-none">
-              <Ltr>{index.value.toLocaleString('en-IN')}</Ltr>
+              <Ltr>{index.indexPoints.toLocaleString('en-IN')}</Ltr>
+            </span>
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#111827]">
+              {t('market.points')}
             </span>
             <span
               className={`font-mono text-base font-bold tabular-nums ${
@@ -59,7 +60,9 @@ export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
               }`}
             >
               <Ltr>
-                {isUp ? '▲' : '▼'} {formatChangePct(index.changePct)}
+                {isUp ? '▲' : '▼'} {formatChangePct(index.changePct)} (
+                {index.pointsChange > 0 ? '+' : ''}
+                {index.pointsChange.toLocaleString('en-IN')})
               </Ltr>
             </span>
           </div>
@@ -74,8 +77,8 @@ export default function MarketStrip({ quotes, selectedMandi = 'All' }) {
         </div>
 
         <div className="col-span-2 lg:col-span-1 grid grid-cols-2 gap-0 min-w-0 divide-x divide-[#111827]/30 [&>*]:px-3 [&>*:first-child]:ps-0">
-          <Movers title={t('market.gainers')} items={index.gainers} tone="text-[#15803D]" />
-          <Movers title={t('market.losers')} items={index.losers} tone="text-[#B91C1C]" />
+          <TopMover title={t('market.topGainer')} item={index.topGainer} tone="text-[#15803D]" />
+          <TopMover title={t('market.topLoser')} item={index.topLoser} tone="text-[#B91C1C]" />
         </div>
 
         <div className="col-span-2 lg:col-span-1 min-w-0 lg:text-right flex flex-wrap items-center gap-x-3 gap-y-1 lg:block">

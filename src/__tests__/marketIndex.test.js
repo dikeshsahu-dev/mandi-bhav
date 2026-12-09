@@ -48,3 +48,41 @@ describe('sabji index per mandi', () => {
     expect(index.vegetableCount).toBe(0)
   })
 })
+
+describe('sabji index points', () => {
+  it('points follow yesterday price level and overall growth', () => {
+    const quotes = [
+      quote(0, 'Raipur', 1100, 1000),
+      quote(1, 'Raipur', 900, 1000),
+      quote(2, 'Raipur', 1200, 1000),
+    ]
+    const index = buildSabjiIndex(quotes, 'Raipur')
+    expect(index.previousPoints).toBe(333) // avg yesterday 1000 vs reference 3000
+    expect(index.indexPoints).toBe(355) // 333 * 1.067
+    expect(index.pointsChange).toBe(22)
+    expect(index.value).toBe(index.indexPoints)
+    expect(index.history[index.history.length - 1]).toBe(index.indexPoints)
+    expect(index.topGainer.vegetable.id).toBe(VEGETABLES[2].id)
+    expect(index.topGainer.changePct).toBe(20)
+    expect(index.topLoser.vegetable.id).toBe(VEGETABLES[1].id)
+    expect(index.topLoser.changePct).toBe(-10)
+  })
+
+  it('costlier mandi sits above 1000 points, reference level at 1000', () => {
+    const reference = buildSabjiIndex([quote(0, 'Raipur', 3000, 3000)], 'Raipur')
+    expect(reference.indexPoints).toBe(1000)
+    expect(reference.pointsChange).toBe(0)
+    expect(reference.topGainer).toBeNull()
+    expect(reference.topLoser).toBeNull()
+    const costlier = buildSabjiIndex([quote(0, 'Raipur', 3600, 3600)], 'Raipur')
+    expect(costlier.indexPoints).toBe(1200)
+  })
+
+  it('unknown mandi returns neutral points and no top movers', () => {
+    const index = buildSabjiIndex([], 'Jagdalpur')
+    expect(index.indexPoints).toBe(1000)
+    expect(index.pointsChange).toBe(0)
+    expect(index.topGainer).toBeNull()
+    expect(index.topLoser).toBeNull()
+  })
+})
