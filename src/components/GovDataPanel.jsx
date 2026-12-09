@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import {
   clearGovApiKey,
@@ -22,14 +22,21 @@ function loadCache() {
   return { records: [], fetchedAt: null }
 }
 
-export default function GovDataPanel() {
+export default function GovDataPanel({ govFilter = null, onClearGovFilter }) {
   const { t } = useLanguage()
   const [apiKey, setApiKey] = useState(() => loadGovApiKey())
   const [keyInput, setKeyInput] = useState('')
   const [status, setStatus] = useState(() => (loadGovApiKey() ? 'ready' : 'no-key'))
   const [cache, setCache] = useState(loadCache)
   const [fetching, setFetching] = useState(false)
-  const targetRecords = filterTargetMarkets(cache.records)
+  const targetRecords = govFilter
+    ? cache.records.filter(
+        (record) =>
+          record.market.toLowerCase().includes(govFilter.market.toLowerCase()) &&
+          (!govFilter.district ||
+            record.district.toLowerCase().includes(govFilter.district.toLowerCase())),
+      )
+    : filterTargetMarkets(cache.records)
 
   const handleSaveKey = () => {
     const saved = saveGovApiKey(keyInput)
@@ -46,7 +53,13 @@ export default function GovDataPanel() {
 
   const handleFetch = async () => {
     setFetching(true)
-    const result = await fetchGovPrices({ apiKey, state: 'Chhattisgarh', limit: 100 })
+    const result = await fetchGovPrices({
+      apiKey,
+      state: 'Chhattisgarh',
+      district: govFilter?.district,
+      market: govFilter?.market,
+      limit: 100,
+    })
     setFetching(false)
     setStatus(result.status)
     if (result.status === 'ok') {
@@ -60,6 +73,13 @@ export default function GovDataPanel() {
     }
   }
 
+  const fetchRef = useRef(handleFetch)
+  fetchRef.current = handleFetch
+  useEffect(() => {
+    if (govFilter && apiKey) fetchRef.current()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [govFilter?.nonce])
+
   const statusText = {
     'no-key': t('gov.noKey'),
     ready: t('gov.ready'),
@@ -71,7 +91,7 @@ export default function GovDataPanel() {
   }[status]
 
   return (
-    <section aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4 space-y-3">
+    <section id="gov-data-panel" aria-label={t('gov.title')} className="bg-[#FFFFFF] border border-[#E4E7EC] rounded-[3px] p-3.5 sm:p-4 space-y-3 scroll-mt-24">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <span className="section-label block">{t('gov.section')}</span>
@@ -82,6 +102,21 @@ export default function GovDataPanel() {
           AGMARKNET
         </span>
       </div>
+
+      {govFilter ? (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-s-4 border-s-[#0B3D2E] border-y border-e border-[#E4E7EC] bg-[#EEF4F1] px-3 py-2">
+          <p className="text-sm font-semibold text-[#101828]">
+            {t('cgDir.selectedForGov', { market: govFilter.market, district: govFilter.district })}
+          </p>
+          <button
+            type="button"
+            onClick={onClearGovFilter}
+            className="inline-flex items-center min-h-[48px] px-3 rounded-[3px] border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B3D2E]"
+          >
+            {t('cgDir.clearFilter')}
+          </button>
+        </div>
+      ) : null}
 
       <details className="border border-[#E4E7EC] rounded-[3px] bg-[#F7F8F7]">
         <summary className="min-h-[48px] px-3 py-3 text-sm font-semibold text-[#101828] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B3D2E]">

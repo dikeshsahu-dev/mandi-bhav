@@ -456,6 +456,7 @@ export default function App() {
             role={role}
             preferredPlace={preferredPlace}
             onPreferredPlaceChange={(place) => setPreferredPlace(savePreferredPlace(place))}
+            onAddMandi={handleAddMandi}
           />
         ) : null}
 
